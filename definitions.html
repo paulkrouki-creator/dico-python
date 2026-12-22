@@ -1,1062 +1,1226 @@
-
-<u><b>abs(x, /) :</b></u>
-
-Retourne la valeur absolue de l'argument.
-Le type de retour est généralement le même que celui d'entrée.
-
-<b>Paramètres :</b>
-
-    x : nombre entier, flottant ou complexe
-
-<u><b>round(number, ndigits=None) :</b></u>
-
-Arrondit un nombre à un nombre de décimales donné.
-La valeur de retour est un entier si ndigits est omis ou vaut None. 
-Sinon, la valeur de retour est du même type que le nombre. 
-ndigits peut être négatif.
-
-<b>Paramètres :</b>
-
-    number : nombre à arrondir
-
-    ndigits : nombre de décimales à conserver
-
-<u><b>pow(base, exp, mod=None) :</b></u>
-
-Calcule une puissance.
-Équivalent à base ** exp. Si mod est fourni, rend (base ** exp) % mod de manière plus efficace.
-
-<b>Paramètres :</b>
-
-    base : nombre de départ
-    exp : exposant
-    mod : modulo optionnel
-
-<u><b>divmod(x, y, /)</b></u>
-
-Retourne simultanément le quotient entier et le reste dans le tuple (x//y, x%y).
-
-<b>Paramètres :</b>
-
-    x : dividende
-    y : diviseur
-
-<u><b>sum(iterable, /, start=0)</b></u>
-
-Renvoie la somme d'une valeur initiale (par défaut : 0) et d'un itérable de nombres. Si l'itérable est vide, renvoie la valeur initiale.
-
-<b>Paramètres :</b>
-
-    iterable : itérable de nombres
-    start : valeur initiale
-
-
-<u><b>min(*args, key=None, défaut=None)</b></u>
-
-Avec un seul argument itérable, retourne son plus petit élément. Avec deux arguments ou plus, retourne le plus petit argument.
-L'argument key permet de comparer les éléments selon une fonction.
-L'argument défaut donne une valeur par défaut si l'itérable est vide.
-
-<b>Paramètres :</b>
-
-   *args ou un itérable
-    key : fonction de comparaison
-    défaut : valeur de secours
-
-
-<u><b>max(*args, key=None, défaut=None)</b></u>
-
-Avec un seul argument itérable, retourne son plus grand élément. Avec deux arguments ou plus, retourne le plus grand argument.
-L'argument key permet de comparer les éléments selon une fonction.
-L'argument défaut donne une valeur par défaut si l'itérable est vide.
-
-<b>Paramètres :</b>
-
-   *args ou un itérable
-    key : fonction de comparaison
-    défaut : valeur de secours
-
-
-<u><b>int(x=0, base=10)</b></u>
-
-Convertit un nombre ou une chaîne de caractères en entier, ou renvoie 0 si aucun argument n'est fourni. Pour les nombres à virgule flottante, int tronque vers zéro.
-Si x n'est pas un nombre ou si une base est spécifiée, alors x doit être une chaîne de caractères, un ensemble d'octets ou une instance de tableau d'octets représentant un entier littéral dans la base spécifiée. L'entier littéral peut être précédé de '+' ou '-' et entouré d'espaces. La base par défaut est 10. Les bases valides sont 0 et 2 à 36. La base 0 signifie que la base de la chaîne est interprétée comme un entier littéral.
-
-<b>Paramètres :</b>
-
-    x : valeur à convertir
-    base : base numérique pour les chaînes et autre
-
-
-<u><b>float(x=0, /) :</b></u>
-
-Convertit une chaîne ou un entier en nombre flottant.
-
-<b>Paramètres :</b>
-
-    x : valeur à convertir
-
-<u><b>complex(real=0, imag=0) :</b></u>
-
-Crée un nombre complexe d'une partie réelle et d'une partie imaginaire facultative. Ceci est équivalent à (real + imag*1j), où imag vaut 0 par défaut.
-
-<b>Paramètres :</b>
-
-    real : partie réelle
-    imag : partie imaginaire
-
-
-<u><b>str(...) :</b></u>
-
-str(object='')
-str(bytes_or_buffer[, encoding[, errors]])
-
-Convertit un objet en chaîne de caractères : 
-Si encoding ou errors est spécifié, alors l'objet doit contenir des données binaires (des octets) qui seront décodées selon l'encodage et la gestion d'erreur indiqués.
-Sinon convertit d'autres types en str.
-
-<b>Paramètres :</b>
-
-    object : objet à convertir
-    bytes_or_buffer : données binaires à décoder
-    encoding : encodage utilisé pour décoder
-    errors : gestion des erreurs de décodage
-
-
-<u><b>bool(x) :</b></u>
-
-Convertit une valeur en booléen selon sa valeur de vérité.
-
-<b>Paramètres :</b>
-
-    x : valeur à évaluer
-
-<u><b>bytes(...)</b></u>
-
-Crée un objet binaire immuable.
-
-bytes() → crée une séquence vide (b'')
-
-bytes(int) → crée un nombre (int) d'octets initialisés à 0
-
-bytes(iterable_of_ints) → crée des octets à partir d'un itérable d'entiers entre 0 et 255.
-
-bytes(string, encoding[, errors]) → encode une chaîne de caractères en octets.
-
-bytes(bytes_or_buffer) → crée une copie immuable d'un objet compatible avec l'API buffer (par exemple bytearray).
-
-<b>Paramètres :</b>
-
-    int : nombre d'octets à créer
-    iterable_of_ints : iterable d'entier entre 0 et 255
-    string : chaine à encoder
-    encoding : encodage
-    errors : gestion des erreurs
-    bytes_or_buffer : objet à copier
-
-
-<u><b>bytearray(...)</b></u>
-
-Crée un tableau binaire modifiable.
-
-bytearray() → tableau d'octets vide (bytearray(b'')).
-
-bytearray(int) → crée un nombre (int) d'octets initialisés à 0
-
-bytearray(iterable_of_ints) → à partir d'entiers entre 0 et 255.
-
-bytearray(string, encoding[, errors]) → encode une chaîne de caractères.
-
-bytearray(bytes_or_buffer) → crée une copie modifiable.
-
-
-<b>Paramètres :</b>
-
-    int : nombre d'octets à créer initialisés à 0
-    iterable_of_ints : iterable d'entier entre 0 et 255
-    string : chaine à encoder
-    encoding : encodage
-    errors : gestion des erreurs
-    bytes_or_buffer : objet à copier
-
-
-<u><b>len(obj, /)</b></u>
-
-Retourne le nombre d'éléments contenus dans un conteneur.
-
-<b>Paramètres :</b>
-
-    obj : collection ou séquence
-
-<u><b>sorted(iterable, /, *, key=None, reverse=False)</b></u>
-
- Renvoie une nouvelle liste où les anciens éléments sonts triés par ordre croissant.
- Une fonction de tri personnalisée peut être fournie pour définir l'ordre de tri, et l'option reverse  peut être activée pour obtenir un résultat trié par ordre décroissant.
-
-<b>Paramètres :</b>
-
-    iterable : données à trier
-    key : fonction de tri
-    reverse : ordre décroissant
-
-<u><b>reversed(sequence, /)</b></u>
-
-Inverse l'ordre des élements d'un iterateur.
-
-<b>Paramètres :</b>
-
-    sequence : séquence
-
-<u><b>enumerate(iterable, start=0)</b></u>
-
-Retourne un objet enumerate.
-Parcourt un itérable tout en récupérant à la fois l'indice et la valeur et génère des tuples (indice, valeur). Par défaut, l'énumération débute à l'élément 0.
-
-<b>Paramètres :</b>
-
-    iterable : données
-    start : indice initial
-
-<u><b>zip(*iterables, strict=False)</b></u>
-
-Retourne un objet zip.
-L'objet zip génère des tuples de longueur n, où n est le nombre d'itérables passés comme arguments positionnels à zip(). Le i-ème élément de chaque tuple provient du i-ème itérable passé à zip(). Ce processus se poursuit jusqu'à épuisement de l'argument le plus court.
-Si strict est vrai et que l'un des arguments est épuisé avant les autres, une exception ValueError est levée.
-
-<b>Paramètres :</b>
-
-   *iterables : séquences à combiner
-    strict : vérifie les longueurs
-
-<u><b>map(func, *iterables)</b></u>
-
-Retourne un objet map.
-Crée un itérateur qui calcule la fonction en utilisant les arguments de chacun des itérables. S'arrête lorsque le plus court itérable est épuisé.
-
-<b>Paramètres :</b>
-
-    func : fonction à appliquer
-    *iterables : données
-
-<u><b>filter(function, iterable)</b></u>
-
-Retourne un objet filter.
-Renvoie un itérateur contenant les éléments de l'itérable pour lesquels function(item) renvoie True. Si function est None, seuls les éléments évalués comme vrais sont conservés.
-
-<b>Paramètres :</b>
-
-    function : fonction ou None
-    iterable : données
-
-
-<u><b>all(iterable, /)</b></u>
-
-Retourne True si tous les éléments sont vrais.
-
-<b>Paramètres :</b>
-
-    iterable : séquence testée
-
-
-<u><b>any(iterable)</b></u>
-
-Retourne True si au moins un élément est vrai.
-
-<b>Paramètres :</b>
-
-    iterable : séquence testée
-
-
-
-<u><b>list(iterable=())</b></u>
-
-Crée une liste.
-
-list() → liste vide.
-
-list(iterable) → crée une liste à partir d'un itérable.
-
-<b>Paramètres :</b>
-
-    iterable : données initiales
-
-
-<u><b>tuple(iterable=())</b></u>
-
-Crée un tuple.
-
-tuple() → tuple vide.
-
-tuple(iterable) → crée un tuple à partir d'un itérable.
-
-<b>Paramètres :</b>
-
-    iterable : données initiales
-
-
-<u><b>set(iterable=())</b></u>
-
-Crée un ensemble d'éléments uniques.
-
-set() → ensemble vide.
-
-set(iterable) → éléments uniques issus d'un itérable.
-
-<b>Paramètres :</b>
-
-    iterable : données initiales
-
-
-<u><b>frozenset(iterable=())</b></u>
-
-Crée un ensemble immuable.
-
-frozenset() → ensemble vide.
-
-frozenset(iterable) → ensemble immuable contenant les éléments uniques.
-
-<b>Paramètres :</b>
-
-    iterable : données initiales
-
-
-<u><b>dict(**kwargs)</b></u>
-
-Crée un dictionnaire.
-
-dict() → dictionnaire vide.
-
-dict(mapping) → copie un dictionnaire ou un objet de type mapping.
-
-dict(iterable) → à partir de couples (clé, valeur).
-
-dict(**kwargs) → à partir d'arguments nommés.
-
-<b>Paramètres :</b>
-
-    mapping : dictionnaire ou objet mapping
-    iterable : couples (clé, valeur)
-  **kwargs : clés nommées
-
-
-Fonctions d'entrée/sortie
-
-<u><b>print(*objects, sep=' ', end='\n', file=None, flush=False)</b></u>
-
-Affiche des données.
-
-<b>Paramètres :</b>
-
-   *objects : objets à afficher
-    sep : séparateur
-    end : terminaison
-    file : flux cible
-    flush : vidage immédiat du tampon
-
-
-<u><b>input(prompt='')</b></u>
-
-Lit une saisie utilisateur.
-
-<b>Paramètres :</b>
-
-prompt : message affiché
-
-
-<u><b>open(file, mode='r', buffering=-1, encoding=None, errors=None)</b></u>
-
-Ouvre un fichier.
-
-<b>Paramètres :</b>
-
-    file : chemin du fichier
-    mode : mode d'accès
-    buffering : gestion du tampon
-    encoding : encodage
-    errors : gestion des erreurs
-
-
-Fonctions d'inspection
-
-<u><b>type(...)</b></u>
-
-type(object) → Retourne le type de l'objet.
-
-type(name, bases, dict, **kwds) → Fonction qui crée une classe avec 3 arguments (et 1 supplémentaire) : une chaine qui définie le nom de la classe, un tuple qui donne le nom des classes parentes (héritage) et enfin un dictionnaire qui donne les attributs à la classe.
-
-<b>Paramètres :</b>
-
-    object : objet à analyser
-    name : nom de la classe
-    bases : tuple contenant les classes parentes (héritage).
-    dict : dictionnaire contenant les attributs et méthodes de la classe
-  **kwds : arguments supplémentaires
-
-
-
-<u><b>isinstance(obj, classinfo)</b></u>
-
-Vérifie si un objet est une instance d'un type ou d'un tuple de types.
-
-<b>Paramètres :</b>
-
-    obj : objet
-    classinfo : type ou tuple de types
-
-
-<u><b>issubclass(cls, classinfo)</b></u>
-
-Vérifie si une classe hérite d'une autre.
-
-<b>Paramètres :</b>
-
-    cls : classe
-    classinfo : classe parente ou tuple de classes
-
-
-<u><b>id(obj)</b></u>
-
-Retourne l'identifiant unique d'un objet.
-
-<b>Paramètres :</b>
-
-    obj : objet concerné
-
-
-<u><b>hash(obj)</b></u>
-
-Retourne la valeur de hachage d'un objet hashable.
-
-<b>Paramètres :</b>
-
-    obj : objet hashable
-
-
-Fonctions sur les attributs
-
-<u><b>getattr(obj, name, default=None)</b></u>
-
-Récupère un attribut.
-
-<b>Paramètres :</b>
-
-    obj : objet cible
-    name : nom de l'attribut
-    default : valeur de secours
-
-
-<u><b>setattr(obj, name, value)</b></u>
-
-Modifie ou crée un attribut.
-
-<b>Paramètres :</b>
-
-    obj : objet cible
-    name : nom de l'attribut
-    value : nouvelle valeur
-
-
-<u><b>hasattr(obj, name)</b></u>
-
-Vérifie l'existence d'un attribut.
-
-<b>Paramètres :</b>
-
-    obj : objet
-    name : attribut recherché
-
-
-<u><b>delattr(obj, name)</b></u>
-
-Supprime un attribut.
-
-<b>Paramètres :</b>
-
-    obj : objet
-    name : attribut
-
-
-Fonctions d'itération
-
-<u><b>iter(object, sentinel=None)</b></u>
-
-Crée un itérateur.
-
-iter(iterable) → retourne un itérateur sur un objet itérable.
-iter(callable, sentinel) → appelle callable jusqu'à ce que sentinel soit renvoyé.
-
-<b>Paramètres :</b>
-
-    object : objet itérable ou fonction
-    sentinel : valeur d'arrêt
-
-
-<u><b>next(iterator, default=None)</b></u>
-
-Retourne l'élément suivant d'un itérateur.
-
-Si l'itérateur est terminé :
-
- default=None → lève StopIteration
- autre valeur de default → retourne cette valeur
-
-<b>Paramètres :</b>
-
-    iterator : itérateur
-    default : valeur renvoyée si terminé
-
-
-<u><b>repr(obj)</b></u>
-
-Retourne une représentation technique de l'objet.
-
-<b>Paramètres :</b>
-
-    obj : objet à représenter
-
-
-<u><b>ascii(obj)</b></u>
-
-Retourne la représentation de repr() en échappant les caractères non ASCII.
-
-<b>Paramètres :</b>
-
-    obj : objet
-
-
-<u><b>format(value, format_spec='')</b></u>
-
-Formate une valeur selon une spécification de format.
-
-<b>Paramètres :</b>
-
-    value : donnée
-    format_spec : spécification de format
-
-
-<u><b>bin(x)</b></u>
-
-Convertit un entier en chaîne binaire.
-
-<b>Paramètres :</b>
-
-    x : entier
-
-
-<u><b>oct(x)</b></u>
-
-Convertit un entier en chaîne octale (base 8).
-
-<b>Paramètres :</b>
-
-    x : entier
-
-
-<u><b>hex(x)</b></u>
-
-Convertit un entier en chaîne hexadécimale (base 16).
-
-<b>Paramètres :</b>
-
-    x : entier
-
-
-<u><b>eval(expression, globals=None, locals=None)</b></u>
-
-Évalue une expression Python et retourne son résultat.
-
-<b>Paramètres :</b>
-
-    expression : code à évaluer
-    globals : variables globales
-    locals : variables locales
-
-
-<u><b>exec(object, globals=None, locals=None)</b></u>
-
-Exécute dynamiquement du code Python.
-
-<b>Paramètres :</b>
-
-    object : code source
-    globals : contexte global
-    locals : contexte local
-
-
-<u><b>compile(source, filename, mode)</b></u>
-
-Compile du code Python.
-
-<b>Paramètres :</b>
-
-    source : code
-    filename : nom logique
-    mode : 'exec', 'eval' ou 'single'
-
-
-Fonctions liées aux classes
-
-<u><b>super(type, object=None)</b></u>
-
-Accède à la classe parente.
-
-<b>Paramètres :</b>
-
-    type : classe courante
-    object : instance
-
-
-<u><b>property(fget=None, fset=None, fdel=None, doc=None)</b></u>
-
-Crée une propriété permettant de contrôler l'accès à un attribut.
-
-<b>Paramètres :</b>
-
-    fget : getter
-    fset : setter
-    fdel : deleter
-    doc : documentation
-
-
-<u><b>classmethod(function)</b></u>
-
-Transforme une méthode en méthode de classe.
-
-<b>Paramètres :</b>
-
-    function : méthode concernée
-
-
-<u><b>staticmethod(function)</b></u>
-
-Transforme une méthode en méthode statique.
-
-<b>Paramètres :</b>
-
-    function : méthode concernée
-
-
-
-<u><b>help(object=None)</b></u>
-
-Affiche la documentation.
-
-<b>Paramètres :</b>
-
-    object : élément documenté
-
-
-<u><b>dir(object=None)</b></u>
-
-Retourne la liste des noms définis pour un objet.
-
-<b>Paramètres :</b>
-
-    object : objet à inspecter
-
-
-<u><b>vars(object=None)</b></u>
-
-Retourne le dictionnaire des attributs d'un objet class.
-
-<b>Paramètres :</b>
-
-    object : objet cible
-
-
-<u><b>callable(obj)</b></u>
-
-Indique si un objet est appelable.
-
-<b>Paramètres :</b>
-
-    obj : objet testé
-
-
-<u><b>breakpoint(*args, **kwargs)</b></u>
-
-Déclenche le débogueur configuré par Python.
-
-<b>Paramètres :</b>
-
-    *args, **kwargs : transmis au débogueur
-
-<u><b>copyright()</b></u>
-
-Affiche les informations de copyright de Python.
-
-<u><b>credits()</b></u>
-
-Affiche les crédits du projet Python.
-
-<u><b>license()</b></u>
-
-Affiche la licence de Python.
-
-<u><b>chr(i, /)</b></u>
-
-Retourne la chaîne de caractères correspondant au point de code Unicode donné.
-
-<b>Paramètres :</b>
-
-    i : entier représentant un point de code Unicode
-
-<u><b>range(...)</b></u>
-
-range(stop) 
-range(start, stop[, step]) 
-
-Crée une séquence immuable d'entiers.
-
-<b>Paramètres :</b>
-
-    start : valeur de départ (par défaut : 0)
-    stop : valeur de fin (exclue)
-    step : pas entre les valeurs (par défaut : 1)
-
-<u><b>globals()</b></u>
-
-Retourne le dictionnaire contenant les variables et objets définis dans l'espace de noms global.
-
-<u><b>locals()</b></u>
-
-Retourne un dictionnaire représentant l'espace de noms local courant.
-
-<u><b>memoryview(object)</b></u>
-
-Crée une vue mémoire sur un objet compatible avec l'API buffer, permettant d'accéder aux données binaires sans les copier.
-
-<b>Paramètres :</b>
-
-    object : objet compatible avec l'API buffer
-
-<u><b>object()</b></u>
-
-Crée une nouvelle instance de l'objet de base de Python.
-
-<u><b>ord(c, /)</b></u>
-
-Retourne le point de code Unicode correspondant à un caractère.
-
-<b>Paramètres :</b>
-
-    c : caractère Unicode de longueur 1
-
-<u><b>slice(...)</b></u>
-
-slice(stop)
-slice(start, stop[, step])
-
-Crée un objet représentant une tranche, utilisable notamment pour extraire une partie d'une séquence.
-
-<b>Paramètres :</b>
-
-    start : indice de début
-    stop : indice de fin (exclu)
-    step : pas entre les indices
-
-<u><b>aiter(async_iterable, /)</b></u>
-
-Retourne un itérateur asynchrone.
-
-aiter(async_iterable) → renvoie l'itérateur asynchrone associé à un objet asynchrone. Équivalent à l'appel de la méthode spéciale __aiter__().
-
-<b>Paramètres :</b>
-
-    async_iterable : objet itérable asynchrone
-
-
-<u><b>anext(...)</b></u>
-
-Retourne l'élément suivant d'un itérateur asynchrone.
-
-anext(async_iterator, /) → renvoie le prochain élément de l'itérateur asynchrone. Si l'itération est terminée, une exception StopAsyncIteration est levée.
-
-anext(async_iterator, default, /) → renvoie default si l'itérateur est épuisé au lieu de lever une exception.
-
-<b>Paramètres :</b>
-
-    async_iterator : itérateur asynchrone
-
-    default : valeur retournée si l'itérateur est terminé
-
-
-<u><b>import(name, globals=None, locals=None, fromlist=(), level=0)</b></u>
-
-Importe un module.
-
-__import__(name) → importe le module dont le nom est indiqué. Cette fonction est utilisée en interne par l'instruction import, mais peut également être appelée directement.
-
-__import__(name, globals, locals, fromlist, level) → permet de contrôler le comportement de l'import, notamment pour les imports relatifs et les modules importés avec from ... import ....
-
-<b>Paramètres :</b>
-
-    name : nom du module à importer
-
-    globals : dictionnaire des variables globales
-
-    locals : dictionnaire des variables locales
-
-    fromlist : noms des objets à importer depuis le module
-
-    level : niveau d'import relatif (0 pour un import absolu)
-
-
-
-<u><b>+  (addition) :</b></u>
-Opérateur arithmétique qui effectue une addition entre deux nombres ou une concaténation de deux chaînes de caractères.<a href="#" onclick="rechercheRapide(' + ', 3, wholeWord=false)">🔎</a> 
-Il se place entre deux éléments.
-
-<u><b>- (soustraction) :</b></u>
-Opérateur arithmétique qui effectue une soustraction entre deux nombres.<a href="#" onclick="rechercheRapide('5 - ', 3, wholeWord=false)">🔎</a>
-
-<u><b>* (multiplication) :</b></u>
-Opérateur arithmétique qui effectue une multiplication entre deux nombres ou répète une chaîne de caractères un nombre de fois donné.<a href="#" onclick="rechercheRapide(' * ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>** (puissance) :</b></u>
-Opérateur arithmétique qui calcule la puissance d'un nombre.<a href="#" onclick="rechercheRapide(' ** ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>/ (division) :</b></u>
-Opérateur arithmétique qui effectue une division et rend un résultat de type float.<a href="#" onclick="rechercheRapide('/', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>// (division entière) :</b></u>
-Opérateur arithmétique qui rend le quotient entier d'une division euclidienne sous forme de int.<a href="#" onclick="rechercheRapide(' // ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>% (modulo) :</b></u>
-Opérateur arithmétique qui rend le reste d'une division euclidienne sous forme de int.<a href="#" onclick="rechercheRapide(' % ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>& (ET logique) :</b></u>
-Opérateur logique qui effectue un ET logique bit à bit.<a href="#" onclick="rechercheRapide('&', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Le tableau ci-dessous illustre son fonctionnement : 
-
-<table>
- <tr>
-  <th>  &  </th>
-  <th>  0  </th>
-  <th>  1  </th>
- </tr>
- <tr>
-  <th>  0  </th>
-  <td>  0  </td>
-  <td>  0  </td>
- </tr>
- <tr>
-  <th>  1  </th>
-  <td>  0  </td>
-  <td>  1  </td>
- </tr>
-</table>
-
-<u><b>| (OU logique) :</b></u>
-Opérateur logique qui effectue un OU logique bit à bit.<a href="#" onclick="rechercheRapide('|', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Le tableau ci-dessous illustre son fonctionnement : 
-
-<table>
- <tr>
-  <th>  |  </th>
-  <th>  0  </th>
-  <th>  1  </th>
- </tr>
- <tr>
-  <th>  0  </th>
-  <td>  0  </td>
-  <td>  1  </td>
- </tr>
- <tr>
-  <th>  1  </th>
-  <td>  1  </td>
-  <td>  1  </td>
- </tr>
-</table>
-
-<u><b>^ (XOR logique) :</b></u>
-Opérateur logique qui effectue un OU exclusif logique bit à bit.<a href="#" onclick="rechercheRapide('^', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Le tableau ci-dessous illustre son fonctionnement : 
-
-<table>
- <tr>
-  <th>  ^  </th>
-  <th>  0  </th>
-  <th>  1  </th>
- </tr>
- <tr>
-  <th>  0  </th>
-  <td>  0  </td>
-  <td>  1  </td>
- </tr>
- <tr>
-  <th>  1  </th>
-  <td>  1  </td>
-  <td>  0  </td>
- </tr>
-</table>
-
-<u><b>~ (NON logique) :</b></u>
-Opérateur logique qui inverse les bits d'un nombre.<a href="#" onclick="rechercheRapide('~', 3, wholeWord=false)">🔎</a>
-Il se place devant son élément.
-En pratique il effectue l'opération -(x+1).
-
-<u><b><< :</b></u>
-Opérateur logique qui décale les bits d'un nombre vers la gauche.<a href="#" onclick="rechercheRapide('&lt;&lt;', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Chaque décalage à gauche équivaut à multiplier le nombre par 2.
-
-<u><b>>> :</b></u>
-Opérateur logique qui décale les bits d'un nombre vers la droite.<a href="#" onclick="rechercheRapide('&gt;&gt;', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Chaque décalage à droite équivaut à diviser le nombre par 2, tout en omettant les parties décimales et en mettant à 0 si le résultat est négatif.
-
-<u><b>== (égalité) :</b></u>
-Opérateur de comparaison qui vérifie si deux valeurs sont égales. Rend un booléen.<a href="#" onclick="rechercheRapide(' == ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>!= (différent de) :</b></u>
-Opérateur de comparaison qui vérifie si deux valeurs sont différentes. Rend un booléen.<a href="#" onclick="rechercheRapide(' != ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>< (inférieur) :</b></u>
-Opérateur de comparaison qui vérifie si une valeur est inférieure à une autre. Rend un booléen.<a href="#" onclick="rechercheRapide(' &lt; ', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>> (supérieur) :</b></u>
-Opérateur de comparaison qui vérifie si une valeur est supérieure à une autre. Rend un booléen.<a href="#" onclick="rechercheRapide('&gt;', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b><= (inférieur ou égal) :</b></u>
-Opérateur de comparaison qui vérifie si une valeur est inférieure ou égale à une autre. Rend un booléen.<a href="#" onclick="rechercheRapide('&lt;=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>>= (supérieur ou égal) :</b></u>
-Opérateur de comparaison qui vérifie si une valeur est supérieure ou égale à une autre.<a href="#" onclick="rechercheRapide('&gt;=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>= (affectation) :</b></u>
-Opérateur d'affectation qui affecte une valeur à une variable.<a href="#" onclick="rechercheRapide('=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>+= :</b></u>
-Opérateur d'affectation qui ajoute une valeur à une variable puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('+=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>-= :</b></u>
-Opérateur d'affectation qui soustrait une valeur à une variable puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('-=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>*= :</b></u>
-Opérateur d'affectation qui multiplie une variable par une valeur puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('*=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>**= :</b></u>
-Opérateur d'affectation qui élève une variable à une puissance puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('**=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>/= :</b></u>
-Opérateur d'affectation qui divise une variable par une valeur puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('/=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>//= :</b></u>
-Opérateur d'affectation qui effectue une division entière puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('//=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>%= :</b></u>
-Opérateur d'affectation qui effectue un modulo puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('%=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>&= :</b></u>
-Opérateur d'affectation qui effectue un ET logique bit à bit puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('&=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>^= :</b></u>
-Opérateur d'affectation qui effectue un OU exclusif logique bit à bit puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('^=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>|= :</b></u>
-Opérateur d'affectation qui effectue un OU logique bit à bit puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('|=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b><<= :</b></u>
-Opérateur d'affectation qui effectue un décalage binaire à gauche puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('&lt;&lt;=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>>>= :</b></u>
-Opérateur d'affectation qui effectue un décalage binaire à droite puis réaffecte le résultat.<a href="#" onclick="rechercheRapide('&gt;&gt;=', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>:= (walrus) :</b></u>
-
-Permet d'assigner une valeur à une variable dans une expression. <a href="#" onclick="rechercheRapide(':=', 3, wholeWord=false)">🔎</a>
-Walrus veut dire morse en français. Vous faites le rapprochement ? <a href="https://www.docstring.fr/media/contentblocks/Copilot_20251003_101306-1920x1024.webp">🔎</a>
-
-<u><b>and :</b></u>
-Opérateur booléen qui rend True si les deux expressions sont vraies.<a href="#" onclick="rechercheRapide('and', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Le tableau ci-dessous illustre son fonctionnement : 
-
-<table>
- <tr>
-  <th>and</th>
-  <th> True </th>
-  <th> False </th>
- </tr>
- <tr>
-  <th> True </th>
-  <td> True </td>
-  <td> False </td>
- </tr>
- <tr>
-  <th> False </th>
-  <td> False </td>
-  <td> False </td>
- </tr>
-</table>
-
-<u><b>or :</b></u>
-Opérateur booléen qui rend True si au moins une expression est vraie.<a href="#" onclick="rechercheRapide('or', 3, wholeWord=false)">🔎</a>
-Il se place entre deux éléments.
-Le tableau ci-dessous illustre son fonctionnement : 
-
-<table>
- <tr>
-  <th>or</th>
-  <th> True </th>
-  <th> False </th>
- </tr>
- <tr>
-  <th> True </th>
-  <td> True </td>
-  <td> True </td>
- </tr>
- <tr>
-  <th> False </th>
-  <td> True </td>
-  <td> False </td>
- </tr>
-</table>
-
-<u><b>not :</b></u>
-Opérateur booléen qui inverse la valeur booléenne d'une expression (True et False).<a href="#" onclick="rechercheRapide('not', 3, wholeWord=false)">🔎</a>
-Il se place devant son élément.
-
-<u><b>is :</b></u>
-Opérateur d'identité qui vérifie si deux noms référencent exactement le même objet.<a href="#" onclick="rechercheRapide('is', 3)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>is not :</b></u>
-Opérateur d'identité qui vérifie si deux noms ne référencent pas le même objet.<a href="#" onclick="rechercheRapide('is not', 3)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>in :</b></u>
-Opérateur d'appartenance qui vérifie l'appartenance d'un élément à une séquence ou une collection.<a href="#" onclick="rechercheRapide('in', 3)">🔎</a>
-Il se place entre deux éléments.
-
-<u><b>not in :</b></u>
-Opérateur d'appartenance qui vérifie la non-appartenance d'un élément à une séquence ou une collection.<a href="#" onclick="rechercheRapide('not in', 3)">🔎</a>
-Il se place entre deux éléments.
+<div class="scrollbar">
+<div class="column-header">
+    <div class="column-icon">📖</div>
+    <h2 class="column-title">Définitions & Mots-clés</h2>
+</div>
+
+<!-- CONDITIONS -->
+<div class="definition-item">
+    <div class="definition-term">if (si)</div>
+    <div class="definition-desc">Permet d'exécuter un bloc de code uniquement si une condition est vraie. <a href="#" onclick="rechercheRapide('if', 3)">🔎</a><br>S'utilise avant une condition pour effectuer un test.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">elif (sinon si)</div>
+    <div class="definition-desc">Permet de tester une autre condition lorsque les précédentes ne sont pas satisfaites. <a href="#" onclick="rechercheRapide('elif', 3)">🔎</a><br>S'utilise après un <code>if</code> ou un autre <code>elif</code>.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">else (sinon)</div>
+    <div class="definition-desc">Permet d'exécuter un bloc de code si aucune des conditions précédentes n'est vraie. <a href="#" onclick="rechercheRapide('else', 3)">🔎</a><br>S'utilise après un <code>if</code> ou un <code>elif</code>.
+    <br>Peut également être utilisé avec <code>try</code> : le bloc est alors exécuté uniquement si aucune exception ne survient.</div>
+</div>
+
+<!-- BOUCLES -->
+<div class="definition-item">
+    <div class="definition-term">for (pour)</div>
+    <div class="definition-desc">Permet de parcourir une séquence et d'exécuter un bloc de code pour chacun de ses éléments. <a href="#" onclick="rechercheRapide('for', 3)">🔎</a><br>S'utilise avec <code>in</code> pour parcourir les éléments.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">while (tant que)</div>
+    <div class="definition-desc">Répète un bloc de code aussi longtemps qu'une condition reste vraie. <a href="#" onclick="rechercheRapide('while', 3)">🔎</a><br>S'utilise avant une condition qui est vérifiée à chaque répétition.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">break (casser une boucle)</div>
+    <div class="definition-desc">Interrompt immédiatement la boucle en cours, même si des répétitions restent à effectuer. <a href="#" onclick="rechercheRapide('break', 3)">🔎</a><br>S'utilise à l'intérieur d'une boucle.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">continue (continuer)</div>
+    <div class="definition-desc">Ignore le reste du code de l'itération actuelle et passe directement à la suivante. <a href="#" onclick="rechercheRapide('continue', 3)">🔎</a><br>S'utilise à l'intérieur d'une boucle.</div>
+</div>
+
+<!-- FONCTIONS -->
+<div class="definition-item">
+    <div class="definition-term">def (définir)</div>
+    <div class="definition-desc">Permet de créer une fonction contenant des instructions réutilisables à différents endroits du programme. <a href="#" onclick="rechercheRapide('def', 3)">🔎</a><br>S'utilise avant le nom de la fonction et ses paramètres.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">return (retourner)</div>
+    <div class="definition-desc">Renvoie un résultat à l'endroit où la fonction a été appelée et arrête immédiatement son exécution. <a href="#" onclick="rechercheRapide('return', 3)">🔎</a><br>S'utilise à l'intérieur d'une fonction.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">lambda (fonction anonyme)</div>
+    <div class="definition-desc">Permet de créer une petite fonction sans lui donner de nom, généralement pour un traitement rapide. <a href="#" onclick="rechercheRapide('lambda', 3)">🔎</a><br>S'utilise sous la forme <code>lambda arguments: expression</code>.</div>
+</div>
+
+<!-- IMPORTATION -->
+<div class="definition-item">
+    <div class="definition-term">import (importer)</div>
+    <div class="definition-desc">Permet de charger un module Python afin d'accéder à ses fonctions, classes et variables. <a href="#" onclick="rechercheRapide('import', 3)">🔎</a><br>S'utilise avant le nom du module à importer.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">from (depuis)</div>
+    <div class="definition-desc">Permet de sélectionner des fonctions, classes ou variables précises dans un module. <a href="#" onclick="rechercheRapide('from import', 3)">🔎</a><br>S'utilise avec <code>import</code> pour cibler les éléments souhaités.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">as (comme)</div>
+    <div class="definition-desc">Permet de définir un nom alternatif pour désigner un module ou un élément importé. <a href="#" onclick="rechercheRapide('as Python', 3)">🔎</a><br>S'utilise notamment avec <code>import</code>, <code>except</code> et <code>with</code>.</div>
+</div>
+
+<!-- GESTION DES ERREURS -->
+<div class="definition-item">
+    <div class="definition-term">try (essayer)</div>
+    <div class="definition-desc">Permet de placer des instructions susceptibles de provoquer une erreur afin de pouvoir la gérer. <a href="#" onclick="rechercheRapide('try', 3)">🔎</a><br>S'utilise avec <code>except</code> et éventuellement <code>finally</code>.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">except (sauf)</div>
+    <div class="definition-desc">Permet de capturer une exception et d'exécuter des instructions adaptées pour gérer l'erreur. <a href="#" onclick="rechercheRapide('except', 3)">🔎</a><br>S'utilise après un bloc <code>try</code>.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">finally (finalement)</div>
+    <div class="definition-desc">Permet d'exécuter des instructions finales, que le bloc <code>try</code> ait provoqué une erreur ou non. <a href="#" onclick="rechercheRapide('finally', 3)">🔎</a><br>S'utilise après <code>try</code> et éventuellement <code>except</code>.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">raise (lever)</div>
+    <div class="definition-desc">Permet de déclencher volontairement une exception pour signaler une situation anormale dans le programme. <a href="#" onclick="rechercheRapide('raise', 3)">🔎</a><br>S'utilise pour signaler ou transmettre une erreur.</div>
+</div>
+
+<!-- CONTEXTE -->
+<div class="definition-item">
+    <div class="definition-term">with (avec)</div>
+    <div class="definition-desc">Permet d'utiliser une ressource en gérant automatiquement son ouverture et sa fermeture, même en cas d'erreur. <a href="#" onclick="rechercheRapide('with', 3)">🔎</a><br>S'utilise notamment avec les fichiers.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">pass (passer)</div>
+    <div class="definition-desc">Ne réalise aucune opération et permet de conserver un bloc de code vide sans provoquer d'erreur de syntaxe. <a href="#" onclick="rechercheRapide('pass', 3)">🔎</a><br>Peut être utilisé dans une fonction, une boucle ou une condition.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">del (supprimer)</div>
+    <div class="definition-desc">Permet de supprimer une référence à une variable, un élément de liste ou une entrée de dictionnaire. <a href="#" onclick="rechercheRapide('del', 3)">🔎</a><br>S'utilise devant l'élément à supprimer.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">assert (affirmer)</div>
+    <div class="definition-desc">Vérifie qu'une condition est vraie et déclenche une erreur <code>AssertionError</code> si ce n'est pas le cas. <a href="#" onclick="rechercheRapide('assert', 3)">🔎</a><br>S'utilise notamment pour vérifier des résultats lors du débogage.</div>
+</div>
+
+<!-- PROGRAMMATION AVANCÉE -->
+<div class="definition-item">
+    <div class="definition-term">class (classe)</div>
+    <div class="definition-desc">Permet de créer un modèle définissant les propriétés et les comportements communs à plusieurs objets. <a href="#" onclick="rechercheRapide('class', 3)">🔎</a><br>S'utilise avant le nom de la classe.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">yield (produire)</div>
+    <div class="definition-desc">Permet de renvoyer une valeur depuis un générateur tout en conservant son état pour la prochaine exécution. <a href="#" onclick="rechercheRapide('yield', 3)">🔎</a><br>S'utilise à l'intérieur d'une fonction génératrice.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">global (global)</div>
+    <div class="definition-desc">Permet de désigner une variable globale afin de pouvoir modifier sa valeur depuis une fonction. <a href="#" onclick="rechercheRapide('global', 3)">🔎</a><br>S'utilise à l'intérieur d'une fonction.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">nonlocal (non local)</div>
+    <div class="definition-desc">Permet de modifier une variable définie dans une fonction englobante, sans appartenir à la portée globale. <a href="#" onclick="rechercheRapide('nonlocal', 3)">🔎</a><br>S'utilise dans les fonctions imbriquées.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">async (asynchrone)</div>
+    <div class="definition-desc">Permet de déclarer une fonction asynchrone pouvant suspendre son exécution pour laisser avancer d'autres tâches. <a href="#" onclick="rechercheRapide('async', 3)">🔎</a><br>S'utilise devant <code>def</code>.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">await (attendre)</div>
+    <div class="definition-desc">Permet d'attendre le résultat d'une opération asynchrone tout en laissant la boucle d'événements gérer d'autres tâches. <a href="#" onclick="rechercheRapide('await', 3)">🔎</a><br>S'utilise dans une fonction <code>async</code>.</div>
+</div>
+
+
+
+<!-- ==================== FONCTIONS NUMÉRIQUES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">abs(x, /)</div>
+    <div class="definition-desc">Retourne la valeur absolue de l'argument. Le type de retour est généralement le même que celui d'entrée.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : nombre entier, flottant ou complexe</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">round(number, ndigits=None)</div>
+    <div class="definition-desc">Arrondit un nombre à un nombre de décimales donné. La valeur de retour est un entier si ndigits est omis ou vaut None. Sinon, elle est du même type que le nombre. ndigits peut être négatif.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        number : nombre à arrondir<br>
+        ndigits : nombre de décimales à conserver
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">pow(base, exp, mod=None)</div>
+    <div class="definition-desc">Calcule une puissance. Équivalent à base ** exp. Si mod est fourni, retourne (base ** exp) % mod de manière plus efficace.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        base : nombre de départ<br>
+        exp : exposant<br>
+        mod : modulo optionnel
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">divmod(x, y, /)</div>
+    <div class="definition-desc">Retourne simultanément le quotient entier et le reste dans le tuple (x // y, x % y).</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        x : dividende<br>
+        y : diviseur
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">sum(iterable, /, start=0)</div>
+    <div class="definition-desc">Renvoie la somme d'une valeur initiale (par défaut : 0) et des éléments d'un itérable de nombres. Si l'itérable est vide, renvoie la valeur initiale.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        iterable : itérable de nombres<br>
+        start : valeur initiale
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">min(*args, key=None, default=None)</div>
+    <div class="definition-desc">Avec un seul argument itérable, retourne son plus petit élément. Avec deux arguments ou plus, retourne le plus petit argument. key permet de personnaliser la comparaison et default définit une valeur de secours si l'itérable est vide.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        *args : arguments ou itérable<br>
+        key : fonction de comparaison<br>
+        default : valeur de secours
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">max(*args, key=None, default=None)</div>
+    <div class="definition-desc">Avec un seul argument itérable, retourne son plus grand élément. Avec deux arguments ou plus, retourne le plus grand argument. key permet de personnaliser la comparaison et default définit une valeur de secours si l'itérable est vide.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        *args : arguments ou itérable<br>
+        key : fonction de comparaison<br>
+        default : valeur de secours
+    </div>
+</div>
+
+
+<!-- ==================== CONVERSIONS DE TYPES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">int(x=0, base=10)</div>
+    <div class="definition-desc">Convertit une valeur en entier. Les nombres flottants sont tronqués vers zéro. Une chaîne peut être convertie selon une base numérique comprise entre 2 et 36. La base 0 permet de détecter automatiquement la base utilisée dans la chaîne.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        x : valeur à convertir<br>
+        base : base numérique utilisée pour les chaînes
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">float(x=0, /)</div>
+    <div class="definition-desc">Convertit une chaîne, un entier ou une autre valeur numérique en nombre flottant.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : valeur à convertir</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">complex(real=0, imag=0)</div>
+    <div class="definition-desc">Crée un nombre complexe composé d'une partie réelle et d'une partie imaginaire facultative. Équivalent à real + imag * 1j.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        real : partie réelle<br>
+        imag : partie imaginaire
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">str(object='')</div>
+    <div class="definition-desc">Convertit un objet en chaîne de caractères. Si un encodage est spécifié, les données binaires sont décodées selon cet encodage.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        object : objet à convertir<br>
+        bytes_or_buffer : données binaires à décoder<br>
+        encoding : encodage utilisé<br>
+        errors : gestion des erreurs de décodage
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">bool(x)</div>
+    <div class="definition-desc">Convertit une valeur en booléen selon sa valeur de vérité. Retourne True ou False.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : valeur à évaluer</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">bytes(...)</div>
+    <div class="definition-desc">
+        Crée un objet binaire immuable.<br><br>
+        bytes() : crée une séquence vide (b'').<br>
+        bytes(int) : crée un nombre d'octets initialisés à 0.<br>
+        bytes(iterable_of_ints) : crée des octets à partir d'entiers compris entre 0 et 255.<br>
+        bytes(string, encoding) : encode une chaîne en octets.<br>
+        bytes(bytes_or_buffer) : crée une copie immuable d'un objet compatible avec l'API buffer.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        int : nombre d'octets à créer<br>
+        iterable_of_ints : itérable d'entiers entre 0 et 255<br>
+        string : chaîne à encoder<br>
+        encoding : encodage<br>
+        errors : gestion des erreurs<br>
+        bytes_or_buffer : objet à copier
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">bytearray(...)</div>
+    <div class="definition-desc">
+        Crée un tableau binaire modifiable.<br><br>
+        bytearray() : tableau d'octets vide.<br>
+        bytearray(int) : crée un nombre d'octets initialisés à 0.<br>
+        bytearray(iterable_of_ints) : crée un tableau à partir d'entiers entre 0 et 255.<br>
+        bytearray(string, encoding) : encode une chaîne en octets.<br>
+        bytearray(bytes_or_buffer) : crée une copie modifiable.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        int : nombre d'octets à créer<br>
+        iterable_of_ints : itérable d'entiers entre 0 et 255<br>
+        string : chaîne à encoder<br>
+        encoding : encodage<br>
+        errors : gestion des erreurs<br>
+        bytes_or_buffer : objet à copier
+    </div>
+</div>
+
+
+<!-- ==================== FONCTIONS SUR LES COLLECTIONS ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">len(obj, /)</div>
+    <div class="definition-desc">Retourne le nombre d'éléments contenus dans un conteneur.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : collection ou séquence</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">sorted(iterable, /, *, key=None, reverse=False)</div>
+    <div class="definition-desc">Renvoie une nouvelle liste contenant les éléments triés par ordre croissant. Une fonction de tri personnalisée peut être fournie avec key. L'option reverse permet d'obtenir un tri décroissant.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        iterable : données à trier<br>
+        key : fonction de tri<br>
+        reverse : ordre décroissant
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">reversed(sequence, /)</div>
+    <div class="definition-desc">Retourne un itérateur parcourant les éléments d'une séquence dans l'ordre inverse.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">sequence : séquence à inverser</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">enumerate(iterable, start=0)</div>
+    <div class="definition-desc">Retourne un objet enumerate permettant de parcourir un itérable en récupérant simultanément l'indice et la valeur. Génère des tuples (indice, valeur).</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        iterable : données à parcourir<br>
+        start : indice initial
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">zip(*iterables, strict=False)</div>
+    <div class="definition-desc">Retourne un objet zip qui combine plusieurs itérables en générant des tuples. L'itération s'arrête lorsque le plus court des itérables est épuisé. Si strict=True et que les longueurs diffèrent, une exception ValueError est levée.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        *iterables : séquences à combiner<br>
+        strict : vérifie que les longueurs sont identiques
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">map(func, *iterables)</div>
+    <div class="definition-desc">Crée un itérateur qui applique une fonction aux éléments des itérables fournis. S'arrête lorsque le plus court itérable est épuisé.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        func : fonction à appliquer<br>
+        *iterables : données à parcourir
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">filter(function, iterable)</div>
+    <div class="definition-desc">Retourne un itérateur contenant les éléments pour lesquels function(item) renvoie True. Si function vaut None, seuls les éléments évalués comme vrais sont conservés.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        function : fonction ou None<br>
+        iterable : données à filtrer
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">all(iterable, /)</div>
+    <div class="definition-desc">Retourne True si tous les éléments de l'itérable sont évalués comme vrais. Retourne également True si l'itérable est vide.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : séquence testée</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">any(iterable, /)</div>
+    <div class="definition-desc">Retourne True si au moins un élément de l'itérable est évalué comme vrai. Retourne False si l'itérable est vide.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : séquence testée</div>
+</div>
+
+
+<!-- ==================== TYPES DE COLLECTIONS ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">list(iterable=())</div>
+    <div class="definition-desc">Crée une liste. list() crée une liste vide. list(iterable) crée une liste à partir d'un itérable.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : données initiales</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">tuple(iterable=())</div>
+    <div class="definition-desc">Crée un tuple. tuple() crée un tuple vide. tuple(iterable) crée un tuple à partir d'un itérable.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : données initiales</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">set(iterable=())</div>
+    <div class="definition-desc">Crée un ensemble contenant des éléments uniques. set() crée un ensemble vide. set(iterable) récupère les éléments uniques d'un itérable.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : données initiales</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">frozenset(iterable=())</div>
+    <div class="definition-desc">Crée un ensemble immuable contenant des éléments uniques. frozenset() crée un ensemble vide.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">iterable : données initiales</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">dict(**kwargs)</div>
+    <div class="definition-desc">
+        Crée un dictionnaire.<br><br>
+        dict() : dictionnaire vide.<br>
+        dict(mapping) : copie un dictionnaire ou un objet de type mapping.<br>
+        dict(iterable) : crée un dictionnaire à partir de couples (clé, valeur).<br>
+        dict(**kwargs) : crée un dictionnaire à partir d'arguments nommés.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        mapping : dictionnaire ou objet mapping<br>
+        iterable : couples (clé, valeur)<br>
+        **kwargs : clés nommées
+    </div>
+</div>
+
+
+<!-- ==================== FONCTIONS D'ENTRÉE / SORTIE ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">print(*objects, sep=' ', end='\n', file=None, flush=False)</div>
+    <div class="definition-desc">Affiche des données dans un flux de sortie, généralement la console.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        *objects : objets à afficher<br>
+        sep : séparateur entre les objets<br>
+        end : terminaison de l'affichage<br>
+        file : flux cible<br>
+        flush : force immédiatement l'écriture
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">input(prompt='')</div>
+    <div class="definition-desc">Affiche éventuellement un message puis lit une saisie utilisateur. Retourne toujours une chaîne de caractères.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">prompt : message affiché</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">open(file, mode='r', buffering=-1, encoding=None, errors=None)</div>
+    <div class="definition-desc">Ouvre un fichier et retourne un objet permettant de lire ou d'écrire son contenu.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        file : chemin du fichier<br>
+        mode : mode d'accès<br>
+        buffering : gestion du tampon<br>
+        encoding : encodage utilisé<br>
+        errors : gestion des erreurs
+    </div>
+</div>
+
+
+<!-- ==================== INSPECTION DES OBJETS ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">type(object)</div>
+    <div class="definition-desc">Retourne le type d'un objet. Avec trois arguments, type(name, bases, dict), permet également de créer dynamiquement une classe.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        object : objet à analyser<br>
+        name : nom de la classe<br>
+        bases : tuple contenant les classes parentes<br>
+        dict : dictionnaire contenant les attributs et méthodes<br>
+        **kwds : arguments supplémentaires
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">isinstance(obj, classinfo)</div>
+    <div class="definition-desc">Vérifie si un objet est une instance d'un type ou d'un tuple de types.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        obj : objet à vérifier<br>
+        classinfo : type ou tuple de types
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">issubclass(cls, classinfo)</div>
+    <div class="definition-desc">Vérifie si une classe hérite d'une autre classe ou de l'une des classes d'un tuple.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        cls : classe à vérifier<br>
+        classinfo : classe parente ou tuple de classes
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">id(obj)</div>
+    <div class="definition-desc">Retourne l'identifiant unique d'un objet pendant sa durée de vie.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : objet concerné</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">hash(obj)</div>
+    <div class="definition-desc">Retourne la valeur de hachage d'un objet hashable.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : objet hashable</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">getattr(obj, name, default=None)</div>
+    <div class="definition-desc">Récupère la valeur d'un attribut d'un objet. Si l'attribut n'existe pas, retourne default lorsqu'il est fourni.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        obj : objet cible<br>
+        name : nom de l'attribut<br>
+        default : valeur de secours
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">setattr(obj, name, value)</div>
+    <div class="definition-desc">Modifie ou crée un attribut sur un objet.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        obj : objet cible<br>
+        name : nom de l'attribut<br>
+        value : nouvelle valeur
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">hasattr(obj, name)</div>
+    <div class="definition-desc">Vérifie si un objet possède un attribut donné.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        obj : objet à vérifier<br>
+        name : attribut recherché
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">delattr(obj, name)</div>
+    <div class="definition-desc">Supprime un attribut d'un objet.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        obj : objet concerné<br>
+        name : nom de l'attribut
+    </div>
+</div>
+
+
+<!-- ==================== FONCTIONS D'ITÉRATION ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">iter(...)</div>
+    <div class="definition-desc">
+        Crée un itérateur.<br><br>
+        iter(iterable) : retourne un itérateur sur un objet itérable.<br>
+        iter(callable, sentinel) : appelle une fonction jusqu'à ce que la valeur sentinel soit renvoyée.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        iterable/callable : objet itérable ou fonction<br>
+        sentinel : valeur d'arrêt
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">next(iterator, default=None)</div>
+    <div class="definition-desc">Retourne l'élément suivant d'un itérateur. Si l'itérateur est terminé, lève StopIteration sauf si une valeur default est fournie.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        iterator : itérateur<br>
+        default : valeur renvoyée si terminé
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">aiter(async_iterable, /)</div>
+    <div class="definition-desc">Retourne l'itérateur asynchrone associé à un objet itérable asynchrone. Équivalent à l'appel de sa méthode spéciale __aiter__().</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">async_iterable : objet itérable asynchrone</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">anext(async_iterator, default)</div>
+    <div class="definition-desc">Retourne l'élément suivant d'un itérateur asynchrone. Si l'itérateur est terminé, lève StopAsyncIteration ou retourne default si cette valeur est fournie.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        async_iterator : itérateur asynchrone<br>
+        default : valeur retournée si l'itérateur est terminé
+    </div>
+</div>
+
+
+<!-- ==================== REPRÉSENTATION ET FORMATAGE ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">repr(obj)</div>
+    <div class="definition-desc">Retourne une représentation technique de l'objet, généralement destinée au débogage.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : objet à représenter</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">ascii(obj)</div>
+    <div class="definition-desc">Retourne une représentation similaire à repr(), en échappant les caractères non ASCII.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : objet à représenter</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">format(value, format_spec='', /)</div>
+    <div class="definition-desc">
+        Formate une valeur selon une spécification de format.<br><br>
+        <code>format(valeur, spécification)</code><br>
+        Est équivalent à :<br>
+        <code>f"{valeur:spécification}"</code><br>
+        Et à :<br>
+        <code>"{:spécification}".format(valeur)</code>
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        value : donnée à formater<br>
+        format_spec : spécification de format
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">bin(x)</div>
+    <div class="definition-desc">Convertit un entier en chaîne représentant son écriture binaire.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : entier</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">oct(x)</div>
+    <div class="definition-desc">Convertit un entier en chaîne représentant son écriture octale (base 8).</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : entier</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">hex(x)</div>
+    <div class="definition-desc">Convertit un entier en chaîne représentant son écriture hexadécimale (base 16).</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">x : entier</div>
+</div>
+
+
+<!-- ==================== EXÉCUTION DYNAMIQUE ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">eval(expression, globals=None, locals=None)</div>
+    <div class="definition-desc">Évalue une expression Python et retourne son résultat.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        expression : expression à évaluer<br>
+        globals : variables globales<br>
+        locals : variables locales
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">exec(object, globals=None, locals=None)</div>
+    <div class="definition-desc">Exécute dynamiquement du code Python.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        object : code source<br>
+        globals : contexte global<br>
+        locals : contexte local
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">compile(source, filename, mode)</div>
+    <div class="definition-desc">Compile du code Python en un objet code pouvant ensuite être exécuté ou évalué.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        source : code source<br>
+        filename : nom donné au code (exemple : &lt;string&gt;, essai.py)<br>
+        mode : 'exec', 'eval' ou 'single'
+    </div>
+</div>
+
+
+<!-- ==================== FONCTIONS LIÉES AUX CLASSES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">super(type, object=None)</div>
+    <div class="definition-desc">Permet d'accéder aux méthodes et attributs d'une classe parente, notamment dans le cadre de l'héritage.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        type : classe courante<br>
+        object : instance concernée
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">property(fget=None, fset=None, fdel=None, doc=None)</div>
+    <div class="definition-desc">Crée une propriété permettant de contrôler l'accès à un attribut d'une classe.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        fget : getter<br>
+        fset : setter<br>
+        fdel : deleter<br>
+        doc : documentation
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">classmethod(function)</div>
+    <div class="definition-desc">Transforme une méthode en méthode de classe. Elle reçoit la classe elle-même comme premier argument.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">function : méthode concernée</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">staticmethod(function)</div>
+    <div class="definition-desc">Transforme une méthode en méthode statique, qui ne reçoit automatiquement ni instance ni classe comme premier argument.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">function : méthode concernée</div>
+</div>
+
+
+<!-- ==================== AUTRES FONCTIONS INTÉGRÉES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">help(object=None)</div>
+    <div class="definition-desc">Affiche la documentation interactive d'un objet, d'une fonction, d'une classe ou d'un module.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">object : élément documenté</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">dir(object=None)</div>
+    <div class="definition-desc">Retourne la liste des noms d'attributs et de méthodes disponibles pour un objet.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">object : objet à inspecter</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">vars(object=None)</div>
+    <div class="definition-desc">Retourne le dictionnaire des attributs d'un objet possédant un attribut __dict__.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">object : objet cible</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">callable(obj)</div>
+    <div class="definition-desc">Indique si un objet peut être appelé comme une fonction.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">obj : objet testé</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">breakpoint(*args, **kwargs)</div>
+    <div class="definition-desc">Déclenche le débogueur configuré par Python afin de faciliter l'analyse et la correction du code.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">*args, **kwargs : arguments transmis au débogueur</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">copyright()</div>
+    <div class="definition-desc">Affiche les informations de copyright de Python.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">credits()</div>
+    <div class="definition-desc">Affiche les crédits du projet Python.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">license()</div>
+    <div class="definition-desc">Affiche les informations relatives à la licence de Python.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">chr(i, /)</div>
+    <div class="definition-desc">Retourne le caractère Unicode correspondant au point de code entier fourni.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">i : entier représentant un point de code Unicode</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">range(...)</div>
+    <div class="definition-desc">
+        Crée une séquence immuable d'entiers.<br><br>
+        <code>range(stop)</code><br>
+        <code>range(start, stop[, step])</code><br><br>
+        La valeur stop est exclue de la séquence.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        start : valeur de départ (par défaut : 0)<br>
+        stop : valeur de fin (exclue)<br>
+        step : pas entre les valeurs (par défaut : 1)
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">globals()</div>
+    <div class="definition-desc">Retourne le dictionnaire contenant les variables et objets définis dans l'espace de noms global.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">locals()</div>
+    <div class="definition-desc">Retourne un dictionnaire représentant l'espace de noms local courant.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">memoryview(object)</div>
+    <div class="definition-desc">Crée une vue mémoire sur un objet compatible avec l'API buffer, permettant d'accéder aux données binaires sans les copier.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">object : objet compatible avec l'API buffer</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">object()</div>
+    <div class="definition-desc">Crée une nouvelle instance de l'objet de base de Python.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">ord(c, /)</div>
+    <div class="definition-desc">Retourne le point de code Unicode correspondant à un caractère.</div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">c : caractère Unicode de longueur 1</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">slice(...)</div>
+    <div class="definition-desc">
+        Crée un objet représentant une tranche, utilisable notamment pour extraire une partie d'une séquence.<br><br>
+        <code>slice(stop)</code><br>
+        <code>slice(start, stop[, step])</code>
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        start : indice de début<br>
+        stop : indice de fin (exclu)<br>
+        step : pas entre les indices
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">__import__(name, globals=None, locals=None, fromlist=(), level=0)</div>
+    <div class="definition-desc">
+        Importe un module. Cette fonction est utilisée en interne par l'instruction import, mais peut également être appelée directement.<br><br>
+        Elle permet notamment de contrôler les imports relatifs et les objets importés avec <a href="#" onclick="rechercheRapide('from', 2)">from</a>.
+    </div>
+    <div class="definition-term2">Paramètres :</div>
+    <div class="definition-param">
+        name : nom du module à importer<br>
+        globals : dictionnaire des variables globales<br>
+        locals : dictionnaire des variables locales<br>
+        fromlist : noms des objets à importer depuis le module<br>
+        level : niveau d'import relatif (0 pour un import absolu)
+    </div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS ARITHMÉTIQUES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">+ (addition)</div>
+    <div class="definition-desc">Effectue une addition entre deux nombres ou une concaténation de deux chaînes de caractères. <a href="#" onclick="rechercheRapide(' + ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">- (soustraction)</div>
+    <div class="definition-desc">Effectue une soustraction entre deux nombres. <a href="#" onclick="rechercheRapide('-', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">* (multiplication)</div>
+    <div class="definition-desc">Effectue une multiplication entre deux nombres ou répète une chaîne de caractères un nombre de fois donné. <a href="#" onclick="rechercheRapide(' * ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">** (puissance)</div>
+    <div class="definition-desc">Calcule la puissance d'un nombre. <a href="#" onclick="rechercheRapide('**', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">@</div>
+    <div class="definition-desc">Effectue la multiplication matricielle de deux opérandes. <a href="#" onclick="rechercheRapide(' @ ', 3)">🔎</a><br>On peut notamment créer des matrices avec <a href="https://pypi.org/project/numpy/">NumPy</a>.
+    <br>@ permet également d'introduire les décorateurs en Python. <a href="#" onclick="rechercheRapide('décorateurs', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">/ (division)</div>
+    <div class="definition-desc">Effectue une division et retourne un résultat de type float. <a href="#" onclick="rechercheRapide('/', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">// (division entière)</div>
+    <div class="definition-desc">Effectue une division entière et retourne le quotient arrondi vers moins l'infini. <a href="#" onclick="rechercheRapide(' // ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">% (modulo)</div>
+    <div class="definition-desc">Retourne le reste d'une division. <a href="#" onclick="rechercheRapide(' % ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS BINAIRES ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">& (ET bit à bit)</div>
+    <div class="definition-desc">
+        Effectue un ET logique bit à bit entre deux nombres entiers. <a href="#" onclick="rechercheRapide('&', 3)">🔎</a><br>
+        Se place entre ses deux opérandes.<br><br>
+        Tableau de vérité :
+        <table border="0">
+            <tr>
+                <th>&</th>
+                <th>0</th>
+                <th>1</th>
+            </tr>
+            <tr>
+                <th>0</th>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <th>1</th>
+                <td>0</td>
+                <td>1</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">| (OU bit à bit)</div>
+    <div class="definition-desc">
+        Effectue un OU logique bit à bit entre deux nombres entiers. <a href="#" onclick="rechercheRapide('|', 3)">🔎</a><br>
+        Se place entre ses deux opérandes.<br><br>
+        Tableau de vérité :
+        <table border="0">
+            <tr>
+                <th>|</th>
+                <th>0</th>
+                <th>1</th>
+            </tr>
+            <tr>
+                <th>0</th>
+                <td>0</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <th>1</th>
+                <td>1</td>
+                <td>1</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">^ (XOR bit à bit)</div>
+    <div class="definition-desc">
+        Effectue un OU exclusif bit à bit entre deux nombres entiers. <a href="#" onclick="rechercheRapide('^', 3)">🔎</a><br>
+        Se place entre ses deux opérandes.<br><br>
+        Tableau de vérité :
+        <table border="0">
+            <tr>
+                <th>^</th>
+                <th>0</th>
+                <th>1</th>
+            </tr>
+            <tr>
+                <th>0</th>
+                <td>0</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <th>1</th>
+                <td>1</td>
+                <td>0</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">~ (NON bit à bit)</div>
+    <div class="definition-desc">Inverse les bits d'un nombre entier. <a href="#" onclick="rechercheRapide('~', 3)">🔎</a><br>Se place devant son opérande. En Python, cette opération équivaut à -(x + 1).</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&lt;&lt; (décalage à gauche)</div>
+    <div class="definition-desc">Décale les bits d'un nombre entier vers la gauche. <a href="#" onclick="rechercheRapide('&lt;&lt;', 3)">🔎</a><br>Se place entre ses deux opérandes. Chaque décalage à gauche équivaut à multiplier par 2.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&gt;&gt; (décalage à droite)</div>
+    <div class="definition-desc">Décale les bits d'un nombre entier vers la droite. <a href="#" onclick="rechercheRapide('&gt;&gt;', 3)">🔎</a><br>Se place entre ses deux opérandes. Pour les entiers positifs, chaque décalage à droite équivaut à une division entière par 2.</div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS DE COMPARAISON ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">== (égalité)</div>
+    <div class="definition-desc">Vérifie si deux valeurs sont égales. Retourne un booléen. <a href="#" onclick="rechercheRapide(' == ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">!= (différent de)</div>
+    <div class="definition-desc">Vérifie si deux valeurs sont différentes. Retourne un booléen. <a href="#" onclick="rechercheRapide(' != ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&lt; (inférieur)</div>
+    <div class="definition-desc">Vérifie si une valeur est strictement inférieure à une autre. Retourne un booléen. <a href="#" onclick="rechercheRapide(' &lt; ', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&gt; (supérieur)</div>
+    <div class="definition-desc">Vérifie si une valeur est strictement supérieure à une autre. Retourne un booléen. <a href="#" onclick="rechercheRapide('&gt;', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&lt;= (inférieur ou égal)</div>
+    <div class="definition-desc">Vérifie si une valeur est inférieure ou égale à une autre. Retourne un booléen. <a href="#" onclick="rechercheRapide('&lt;=', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&gt;= (supérieur ou égal)</div>
+    <div class="definition-desc">Vérifie si une valeur est supérieure ou égale à une autre. Retourne un booléen. <a href="#" onclick="rechercheRapide('&gt;=', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS D'AFFECTATION ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">= (affectation)</div>
+    <div class="definition-desc">Affecte une valeur à une variable. <a href="#" onclick="rechercheRapide('=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">+=</div>
+    <div class="definition-desc">Ajoute une valeur à une variable puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('+=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">-=</div>
+    <div class="definition-desc">Soustrait une valeur à une variable puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('-=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">*=</div>
+    <div class="definition-desc">Multiplie une variable par une valeur puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('*=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">**=</div>
+    <div class="definition-desc">Élève une variable à une puissance puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('**=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">@=</div>
+    <div class="definition-desc">Effectue une multiplication matricielle puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('@=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">/=</div>
+    <div class="definition-desc">Divise une variable par une valeur puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('/=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">//=</div>
+    <div class="definition-desc">Effectue une division entière puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('//=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">%=</div>
+    <div class="definition-desc">Effectue un modulo puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('%=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&amp;=</div>
+    <div class="definition-desc">Effectue un ET bit à bit puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('&amp;=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">^=</div>
+    <div class="definition-desc">Effectue un OU exclusif bit à bit puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('^=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">|=</div>
+    <div class="definition-desc">Effectue un OU bit à bit puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('|=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&lt;&lt;=</div>
+    <div class="definition-desc">Effectue un décalage binaire à gauche puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('&lt;&lt;=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">&gt;&gt;=</div>
+    <div class="definition-desc">Effectue un décalage binaire à droite puis réaffecte le résultat. <a href="#" onclick="rechercheRapide('&gt;&gt;=', 3)">🔎</a></div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">:= (walrus)</div>
+    <div class="definition-desc">
+        Permet d'affecter une valeur à une variable directement dans une expression. <a href="#" onclick="rechercheRapide(':=', 3)">🔎</a><br><br>
+        Walrus signifie « morse » en français. Vous faites le rapprochement ?
+        <a href="https://www.docstring.fr/media/contentblocks/Copilot_20251003_101306-1920x1024.webp">
+            🔎
+            <img class="walrus" src="https://www.docstring.fr/media/contentblocks/Copilot_20251003_101306-1920x1024.webp" width="200" height="140" alt="Morse">
+        </a>
+    </div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS BOOLÉENS ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">and</div>
+    <div class="definition-desc">
+        Opérateur booléen qui retourne True si les deux expressions sont vraies. <a href="#" onclick="rechercheRapide('and', 3)">🔎</a><br>
+        Se place entre ses deux opérandes.<br><br>
+        Tableau de vérité :
+        <table border="0">
+            <tr>
+                <th>and</th>
+                <th>True</th>
+                <th>False</th>
+            </tr>
+            <tr>
+                <th>True</th>
+                <td>True</td>
+                <td>False</td>
+            </tr>
+            <tr>
+                <th>False</th>
+                <td>False</td>
+                <td>False</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">or</div>
+    <div class="definition-desc">
+        Opérateur booléen qui retourne True si au moins une des expressions est vraie. <a href="#" onclick="rechercheRapide('or', 3)">🔎</a><br>
+        Se place entre ses deux opérandes.<br><br>
+        Tableau de vérité :
+        <table border="0">
+            <tr>
+                <th>or</th>
+                <th>True</th>
+                <th>False</th>
+            </tr>
+            <tr>
+                <th>True</th>
+                <td>True</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <th>False</th>
+                <td>True</td>
+                <td>False</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">not</div>
+    <div class="definition-desc">Opérateur booléen qui inverse la valeur de vérité d'une expression (True devient False et inversement). <a href="#" onclick="rechercheRapide('not', 3)">🔎</a><br>Se place devant son opérande.</div>
+</div>
+
+
+<!-- ==================== OPÉRATEURS D'IDENTITÉ ET D'APPARTENANCE ==================== -->
+
+<div class="definition-item">
+    <div class="definition-term">is</div>
+    <div class="definition-desc">Vérifie si deux noms référencent exactement le même objet en mémoire. <a href="#" onclick="rechercheRapide('is', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">is not</div>
+    <div class="definition-desc">Vérifie si deux noms ne référencent pas le même objet en mémoire. <a href="#" onclick="rechercheRapide('is not', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div> 
+
+<div class="definition-item">
+    <div class="definition-term">in</div>
+    <div class="definition-desc">Vérifie si un élément appartient à une séquence ou une collection. <a href="#" onclick="rechercheRapide('in', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+<div class="definition-item">
+    <div class="definition-term">not in</div>
+    <div class="definition-desc">Vérifie si un élément n'appartient pas à une séquence ou une collection. <a href="#" onclick="rechercheRapide('not in', 3)">🔎</a><br>Se place entre ses deux opérandes.</div>
+</div>
+
+
+
+</div>

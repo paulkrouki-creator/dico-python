@@ -1,1349 +1,1663 @@
+<div class="scrollbar">
 
-<u><b>Les types de données :</b></u>
+<div class="column-header">
+    <div class="column-icon">📚</div>
+    <h2 class="column-title">Introduction à Python</h2>
+</div>
 
-  En Python, les types de données permettent de représenter et de manipuler différentes catégories d’informations. Parmi les types de base, on trouve les entiers (<a href="#" onclick="rechercheRapide('int (nombres entiers):', 1)">int</a>), utilisés pour les nombres sans partie décimale ; les nombres décimaux (<a href="#" onclick="rechercheRapide('float (nombres décimaux):', 1)">float</a>) pour les valeurs décimales ; les chaînes de caractères (<a href="#" onclick="rechercheRapide('str :', 1)">str</a>) pour le texte ; et les booléens (<a href="#" onclick="rechercheRapide('bool :', 1)">bool</a>) qui prennent les valeurs True ou False (1 ou 0). Python propose également des structures de données plus complexes, comme les listes (<a href="#" onclick="rechercheRapide('list :', 1)">list</a>), qui stockent des collections ordonnées et modifiables d’éléments ; les tuples (<a href="#" onclick="rechercheRapide('tuple :', 1)">tuple</a>), similaires aux listes mais immuables ; les ensembles (<a href="#" onclick="rechercheRapide('set :', 1)">set</a>), qui contiennent des éléments uniques ; et les dictionnaires (<a href="#" onclick="rechercheRapide('dict', 1)">dict</a>), qui associent des clés à des valeurs. Grâce à cette diversité de types de données, Python permet de développer des programmes flexibles et adaptés à de nombreux besoins, tout en facilitant la gestion et l’organisation des informations.
-  On peut tester le type d'un objet avec la fonction <a href="#" onclick="rechercheRapide('type() f. ou o. :', 2)">type()</a>.
 
-<table>
-<tr>
-    <th>Type</th>
+<div class="section">
+    
+    <h3>Les mots-clés gérant des conditions :</h3>
+
+    Les mots-clés conditionnels permettent d'exécuter différentes instructions selon qu'une ou plusieurs conditions sont satisfaites.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('if', 2)">if</a></td>
+            <td>Exécute un bloc de code uniquement si une condition est vraie (si).</td>
+            <td><a href="#" onclick="rechercheRapide('if', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('elif', 2)">elif</a></td>
+            <td>Teste une nouvelle condition si les précédentes ne sont pas satisfaites (sinon si).</td>
+            <td><a href="#" onclick="rechercheRapide('elif', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('else', 2)">else</a></td>
+            <td>Exécute un bloc de code si aucune des conditions précédentes n'est vraie (sinon). Peut également être utilisé avec <code>try</code>.</td>
+            <td><a href="#" onclick="rechercheRapide('else', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    <h3>Les mots-clés qui contrôlent les boucles :</h3>
+
+    Les mots-clés de boucle permettent de répéter des instructions ou de contrôler le déroulement des répétitions.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('for', 2)">for</a></td>
+            <td>Parcourt une séquence et exécute un bloc de code pour chacun de ses éléments (pour). S'utilise avec <code>in</code>.</td>
+            <td><a href="#" onclick="rechercheRapide('for', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('while', 2)">while</a></td>
+            <td>Répète un bloc de code tant qu'une condition reste vraie (tant que).</td>
+            <td><a href="#" onclick="rechercheRapide('while', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('break', 2)">break</a></td>
+            <td>Interrompt immédiatement la boucle en cours.</td>
+            <td><a href="#" onclick="rechercheRapide('break', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('continue', 2)">continue</a></td>
+            <td>Ignore le reste de l'itération actuelle et passe directement à la suivante.</td>
+            <td><a href="#" onclick="rechercheRapide('continue', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    
+    <h3>Les mots-clés liés aux fonctions :</h3>
+
+    Les mots-clés liés aux fonctions permettent de créer des blocs d'instructions réutilisables et de gérer les valeurs qu'ils renvoient.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('def', 2)">def</a></td>
+            <td>Déclare une fonction contenant des instructions réutilisables (définir).</td>
+            <td><a href="#" onclick="rechercheRapide('def', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('return', 2)">return</a></td>
+            <td>Renvoie un résultat et arrête l'exécution de la fonction (retourner).</td>
+            <td><a href="#" onclick="rechercheRapide('return', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('lambda', 2)">lambda</a></td>
+            <td>Crée une petite fonction anonyme, généralement composée d'une seule expression.</td>
+            <td><a href="#" onclick="rechercheRapide('lambda', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('yield', 2)">yield</a></td>
+            <td>Renvoie une valeur depuis un générateur tout en conservant son état pour la prochaine exécution.</td>
+            <td><a href="#" onclick="rechercheRapide('yield', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section"> <h3>Les mots-clés importants des modules :</h3>
+
+    Les mots-clés d'importation permettent de charger des modules et de sélectionner les éléments que l'on souhaite utiliser.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('import', 2)">import</a></td>
+            <td>Charge un module Python pour accéder à ses fonctions, classes et variables.</td>
+            <td><a href="#" onclick="rechercheRapide('import', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('from', 2)">from</a></td>
+            <td>Sélectionne des éléments précis provenant d'un module. S'utilise avec <code>import</code>.</td>
+            <td><a href="#" onclick="rechercheRapide('from import', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('as', 2)">as</a></td>
+            <td>Attribue un nom alternatif à un module ou à un élément importé (comme).</td>
+            <td><a href="#" onclick="rechercheRapide('as Python', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    
+    <h3>Les mots-clés gérant les erreurs :</h3>
+
+    Les mots-clés de gestion des erreurs permettent d'intercepter les exceptions et de définir le comportement du programme lorsqu'un problème survient.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('try', 2)">try</a></td>
+            <td>Encadre des instructions susceptibles de provoquer une erreur (essayer).</td>
+            <td><a href="#" onclick="rechercheRapide('try', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('except', 2)">except</a></td>
+            <td>Intercepte une exception et permet de gérer l'erreur (sauf).</td>
+            <td><a href="#" onclick="rechercheRapide('except', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('else', 2)">else</a></td>
+            <td>Exécute un bloc de code uniquement si aucune exception ne survient dans le bloc <code>try</code> (sinon).</td>
+            <td><a href="#" onclick="rechercheRapide('else', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('finally', 2)">finally</a></td>
+            <td>Exécute des instructions finales, qu'une erreur se soit produite ou non.</td>
+            <td><a href="#" onclick="rechercheRapide('finally', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('raise', 2)">raise</a></td>
+            <td>Déclenche volontairement une exception pour signaler une situation anormale (lever).</td>
+            <td><a href="#" onclick="rechercheRapide('raise', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    
+    <h3>Les mots-clés gérant le contexte et les variables :</h3>
+
+    Ces mots-clés permettent de gérer des ressources, de modifier la portée des variables ou de laisser volontairement un bloc vide.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('with', 2)">with</a></td>
+            <td>Utilise une ressource en gérant automatiquement son ouverture et sa fermeture, même en cas d'erreur.</td>
+            <td><a href="#" onclick="rechercheRapide('with', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('pass', 2)">pass</a></td>
+            <td>Ne réalise aucune opération et permet de conserver un bloc de code vide.</td>
+            <td><a href="#" onclick="rechercheRapide('pass', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('del', 2)">del</a></td>
+            <td>Supprime une référence à une variable, un élément de liste ou une entrée de dictionnaire.</td>
+            <td><a href="#" onclick="rechercheRapide('del', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('global', 2)">global</a></td>
+            <td>Permet de modifier une variable globale depuis une fonction.</td>
+            <td><a href="#" onclick="rechercheRapide('global', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('nonlocal', 2)">nonlocal</a></td>
+            <td>Permet de modifier une variable définie dans une fonction englobante.</td>
+            <td><a href="#" onclick="rechercheRapide('nonlocal', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('assert', 2)">assert</a></td>
+            <td>Vérifie qu'une condition est vraie et déclenche une erreur <code>AssertionError</code> si elle est fausse.</td>
+            <td><a href="#" onclick="rechercheRapide('assert', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    
+    <h3>Les mots-clés orientée objet :</h3>
+
+    Ces mots-clés permettent notamment de créer des classes qui servent de modèles pour construire des objets.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('class', 2)">class</a></td>
+            <td>Définit une classe qui sert de modèle pour créer des objets (classe).</td>
+            <td><a href="#" onclick="rechercheRapide('class', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+</div>
+
+<div class="section">
+    
+    <h3>Les mots-clés asynchrone :</h3>
+
+    Ces mots-clés permettent de créer des fonctions asynchrones et d'attendre le résultat d'opérations sans bloquer inutilement l'exécution d'autres tâches.
+
+    <table border="0">
+        <tr>
+            <th>Mot-clé</th>
+            <th>Signification</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('async', 2)">async</a></td>
+            <td>Déclare une fonction asynchrone pouvant suspendre son exécution pour laisser avancer d'autres tâches.</td>
+            <td><a href="#" onclick="rechercheRapide('async', 3)">🔎</a></td>
+        </tr>
+        <tr>
+            <td><a href="#" onclick="rechercheRapide('await', 2)">await</a></td>
+            <td>Attend le résultat d'une opération asynchrone tout en permettant à d'autres tâches d'avancer.</td>
+            <td><a href="#" onclick="rechercheRapide('await', 3)">🔎</a></td>
+        </tr>
+    </table>
+
+
+    </div>
+
+
+<div class="section">
+    <h3>Les types de données :</h3>
+
+    En Python, les types de données servent à stocker des informations : nombres (<a href="#" onclick="rechercheRapide('int', 1)">int</a>, <a href="#" onclick="rechercheRapide('float', 1)">float</a>), texte (<a href="#" onclick="rechercheRapide('str', 1)">str</a>), booléens (<a href="#" onclick="rechercheRapide('bool', 1)">bool</a>), listes (<a href="#" onclick="rechercheRapide('list', 1)">list</a>), tuples (<a href="#" onclick="rechercheRapide('tuple', 1)">tuple</a>), ensembles (<a href="#" onclick="rechercheRapide('set', 1)">set</a>) et dictionnaires (<a href="#" onclick="rechercheRapide('dict', 1)">dict</a>). Chaque type permet d'organiser et de manipuler les données.
+    </br>On peut tester le type d'un objet avec la fonction <a href="#" onclick="rechercheRapide('isinstance', 2)">isinstance()</a>.
+
+    <table>
+    <tr>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Modifiable</th>
+        <th>Valeurs représentées</th>
+        <th>Indexable</th>
+        <th>Conserve l'ordre</th>
+        <th>Doublons autorisés</th>
+    </tr>
+
+    <tr>
+    <td>int</td>
+    <td>Nombre entier</td>
+    <td>Non</td>
+    <td>Entiers positifs ou négatifs</td>
+    <td>Non</td>
+    <td>—</td>
+    <td>—</td>
+    </tr>
+
+    <tr>
+    <td>float</td>
+    <td>Nombre décimal</td>
+    <td>Non</td>
+    <td>Réels</td>
+    <td>Non</td>
+    <td>—</td>
+    <td>—</td>
+    </tr>
+
+    <tr>
+    <td>complex</td>
+    <td>Nombre complexe</td>
+    <td>Non</td>
+    <td>Nombres complexes</td>
+    <td>Non</td>
+    <td>—</td>
+    <td>—</td>
+    </tr>
+
+    <tr>
+    <td>bool</td>
+    <td>Booléen</td>
+    <td>Non</td>
+    <td>Vrai ou Faux</td>
+    <td>Non</td>
+    <td>—</td>
+    <td>—</td>
+    </tr>
+
+    <tr>
+    <td>str</td>
+    <td>Chaîne de caractères</td>
+    <td>Non</td>
+    <td>Texte Unicode</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    </tr>
+
+    <tr>
+    <td>list</td>
+    <td>Liste</td>
+    <td>Oui</td>
+    <td>Objets de tout type</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    </tr>
+
+    <tr>
+    <td>tuple</td>
+    <td>Tuple</td>
+    <td>Non</td>
+    <td>Objets de tout type</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    </tr>
+
+    <tr>
+    <td>dict</td>
+    <td>Dictionnaire</td>
+    <td>Oui</td>
+    <td>Paires clé → valeur</td>
+    <td>Par clé</td>
+    <td>Oui</td>
+    <td>Clés uniques</td>
+    </tr>
+
+    <tr>
+    <td>set</td>
+    <td>Ensemble</td>
+    <td>Oui</td>
+    <td>Valeurs uniques</td>
+    <td>Non</td>
+    <td>Non</td>
+    <td>Non</td>
+    </tr>
+
+    <tr>
+    <td>frozenset</td>
+    <td>Ensemble figé</td>
+    <td>Non</td>
+    <td>Valeurs uniques</td>
+    <td>Non</td>
+    <td>Non</td>
+    <td>Non</td>
+    </tr>
+
+    <tr>
+    <td>bytes</td>
+    <td>Données binaires</td>
+    <td>Non</td>
+    <td>Octets (0-255)</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    </tr>
+
+    <tr>
+    <td>bytearray</td>
+    <td>Tableau d'octets</td>
+    <td>Oui</td>
+    <td>Octets modifiables</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    </tr>
+
+    <tr>
+    <td>range</td>
+    <td>Séquence d'entiers</td>
+    <td>Non</td>
+    <td>Suite d'entiers</td>
+    <td>Oui</td>
+    <td>Oui</td>
+    <td>Non</td>
+    </tr>
+
+    <tr>
+    <td>NoneType</td>
+    <td>Absence de valeur</td>
+    <td>Non</td>
+    <td>Aucune valeur</td>
+    <td>Non</td>
+    <td>—</td>
+    <td>—</td>
+    </tr>
+
+    </tbody>
+    </table>
+</div>
+
+
+<div class="section">
+    <h3>int (nombres entiers) :</h3>
+
+    Le type int est utilisé pour représenter les nombres entiers, c’est-à-dire les nombres sans partie décimale, comme -5, 0 ou 42. Il est couramment utilisé pour les calculs, les compteurs et les indices dans les structures de données.
+    Les variables de type int peuvent être créées directement en attribuant une valeur entière ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('int', 2)">int()</a>.
+    </br>
+    </br> Voir aussi :
+    <a href="#" onclick="rechercheRapide('L&apos;écriture scientifique', 1)">écriture scientifique</a>
+</div>
+
+<div class="section">
+    <h3>float (nombres décimaux) :</h3>
+
+    Le type float permet de représenter les nombres à virgule flottante, c’est-à-dire les nombres comportant une partie décimale, comme 3.14, -0.5 ou 2.0. Il est utilisé pour les calculs nécessitant une précision décimale.
+    Les variables de type float peuvent être créées directement en attribuant une valeur décimale ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('float()', 2)">float()</a>.
+</div>
+
+<div class="section">
+    <h3>complex (nombres complexes) :</h3>
+
+    Le type complex permet de représenter des nombres complexes composés d’une partie réelle et d’une partie imaginaire, comme (3 + 2j). Il est principalement utilisé dans les calculs scientifiques et mathématiques.
+    Les variables de type complex peuvent être créées directement en utilisant la notation complexe ou en convertissant des valeurs à l’aide de la fonction <a href="#" onclick="rechercheRapide('complex(real=0, imag=0)', 2)">complex()</a>.
+</div>
+
+<div class="section">
+    <h3>str (chaines de caractère) :</h3>
+
+    Le type str (string) est utilisé pour stocker du texte sous forme de chaînes de caractères. Les chaînes peuvent contenir des lettres, des chiffres ou des symboles, comme "Bonjour" ou "Python".
+    Les variables de type str peuvent être créées directement en utilisant des guillemets (" et " ou ' et ' ou ''' et ''' ou """ et """) ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('str(object='')', 2)">str()</a>.
+
+    </br></br> Voir aussi :
+    <a href="#" onclick="rechercheRapide('f-string', 1)">f-sting</a>
+</div>
+
+<div class="section">
+    <h3>list :</h3>
+
+    Le type list permet de stocker une collection ordonnée d’éléments. Les listes sont modifiables et peuvent contenir des données de types différents.
+    Les variables de type list peuvent être créées directement à l’aide de crochets [] ou en convertissant une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('list()', 2)">list()</a>.
+    </br>
+    </br>Voir aussi :
+    <a class="voir-aussi-list" href="#" onclick="rechercheRapide('listes en compréhension', 1)">listes en compréhension</a>
+</div>
+
+<div class="section">
+    <h3>tuple :</h3>
+
+    Le type tuple est une collection ordonnée d’éléments similaire à une liste, mais dont le contenu ne peut pas être modifié après sa création.
+    Les variables de type tuple peuvent être créées directement à l’aide de parenthèses () ou en convertissant une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('typle()', 2)">tuple()</a>.
+</div>
+
+<div class="section">
+    <h3>range :</h3>
+
+    Le type range représente une séquence de nombres générée automatiquement. Il est souvent utilisé dans les boucles pour répéter une action un certain nombre de fois.
+    Les variables de type range peuvent être créées à l’aide de la fonction <a href="#" onclick="rechercheRapide('range()', 2)">range()</a>, en précisant une valeur de départ, d’arrêt et éventuellement un pas.
+</div>
+
+<div class="section">
+    <h3>bytes :</h3>
+
+    Le type bytes permet de manipuler des données binaires sous forme d’une séquence immuable d’octets (octets non modifiables). Il est utilisé pour le traitement de fichiers ou de données réseau.
+    Les variables de type bytes peuvent être créées directement avec le préfixe b ou à l’aide de la fonction <a href="#" onclick="rechercheRapide('bytes()', 2)">bytes()</a>.
+</div>
+
+<div class="section">
+    <h3>bytearray :</h3>
+
+    Le type bytearray est similaire à bytes, mais il est modifiable. Il est utile lorsque les données binaires doivent être modifiées après leur création.
+    Les variables de type bytearray peuvent être créées à l’aide de la fonction <a href="#" onclick="rechercheRapide('bytearray()', 2)">bytearray()</a>.
+</div>
+
+<div class="section">
+    <h3>memoryview :</h3>
+
+    Le type memoryview permet d’accéder directement aux données binaires d’un objet sans les copier en mémoire, ce qui améliore les performances.
+    Les variables de type memoryview peuvent être créées à partir d’un objet binaire à l’aide de la fonction <a href="#" onclick="rechercheRapide('memoryview()', 2)">memoryview()</a>.
+</div>
+
+<div class="section">
+    <h3>dict :</h3>
+
+    Le type dict stocke des données sous forme de paires clé-valeur. Chaque clé est unique et permet d’accéder rapidement à la valeur associée.
+    Les variables de type dict peuvent être créées directement avec des accolades {} ou à l’aide de la fonction <a href="#" onclick="rechercheRapide('dict()', 2)">dict()</a>.
+</div>
+
+<div class="section">
+    <h3>bool :</h3>
+
+    Le type bool représente une valeur logique pouvant être soit True, soit False. Il est utilisé dans les conditions et les comparaisons.
+    Les variables de type bool peuvent être créées directement avec les valeurs True ou False, ou en convertissant une donnée grâce à la fonction <a href="#" onclick="rechercheRapide('bool()', 2)">bool()</a>.
+</div>
+
+<div class="section">
+    <h3>set :</h3>
+
+    Le type set permet de stocker une collection non ordonnée d’éléments uniques. Il est souvent utilisé pour supprimer les doublons ou effectuer des opérations ensemblistes.
+    Les variables de type set peuvent être créées à l’aide d’accolades {} contenant des éléments uniques ou grâce à la fonction <a href="#" onclick="rechercheRapide('set()', 2)">set()</a>.
+</div>
+
+<div class="section">
+    <h3>frozenset :</h3>
+
+    Le type frozenset est une version immuable du type set. Une fois créé, son contenu ne peut plus être modifié.
+    Les variables de type frozenset peuvent être créées à partir d’un ensemble ou d’une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('frozenset()', 2)">frozenset()</a>.
+</div>
+
+<div class="section">
+    <h3>NoneType :</h3>
+
+    Le type NoneType est le type de l’objet spécial None, qui représente l’absence de valeur ou une valeur nulle. Il est souvent utilisé pour indiquer qu’une variable n’a pas encore reçu de donnée significative ou qu’une fonction ne retourne aucun résultat particulier. Comme None est un singleton (il n’existe qu’une seule instance de cet objet), on vérifie généralement sa présence avec l’opérateur is. <a href="#" onclick="rechercheRapide('', 3)">🔎</a>L’utilisation correcte de None permet de gérer proprement les cas où une valeur est absente ou indéfinie dans un programme.
+</div>
+
+<div class="section">
+    <h3>map :</h3>
+</div>
+
+<div class="section">
+    <h3>enummerate :</h3>
+</div>
+
+<div class="section">
+    <h3>zip :</h3>
+</div>
+
+<div class="section">
+    <h3>slice :</h3>
+</div>
+
+<div class="section">
+    <h3>Le formatage :</h3>
+
+    En Python, le formatage permet d'insérer des valeurs dans une chaîne de caractères et de manipuler ces valeurs.
+    </br><u>Sa syntaxe :</u>
+    </br>
+    </br><b><code>format(valeur, spécification)</code></b>
+    </br>
+    </br>Est l'équivalent de :
+    </br>
+    </br><b><code>f"{valeur:spécification}" <span class="py-comment"># f-string</span></code></b>
+    </br>
+    </br>Et de :
+    </br>
+    </br><b><code>"{:spécification}".format(valeur)</code></b>
+    </br>
+    </br><h4>Tableau récapitulatif des fonctionnalitées du formatage</h4>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Spécification</th>
+                <th>Exemple Python</th>
+                <th>Résultat</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+                <tr><td><code>10</code></td><td><code>format(42, "10")</code></td><td><code>'        42'</code></td><td>Largeur minimale</td></tr>
+                <tr><td><code>&lt;10</code></td><td><code>format("A", "&lt;10")</code></td><td><code>'A         '</code></td><td>Alignement à gauche</td></tr>
+                <tr><td><code>&gt;10</code></td><td><code>format("A", "&gt;10")</code></td><td><code>'         A'</code></td><td>Alignement à droite</td></tr>
+                <tr><td><code>^10</code></td><td><code>format("A", "^10")</code></td><td><code>'    A     '</code></td><td>Centrage</td></tr>
+                <tr><td><code>*&gt;10</code></td><td><code>format("A", "*&gt;10")</code></td><td><code>'*********A'</code></td><td>Remplissage personnalisé</td></tr>
+                <tr><td><code>05</code></td><td><code>format(42, "05")</code></td><td><code>'00042'</code></td><td>Compléter avec des zéros</td></tr>
+                <tr><td><code>+</code></td><td><code>format(42, "+")</code></td><td><code>'+42'</code></td><td>Afficher le signe</td></tr>
+                <tr><td><code>,</code></td><td><code>format(1000000, ",")</code></td><td><code>'1,000,000'</code></td><td>Séparateur des milliers</td></tr>
+                <tr><td><code>_</code></td><td><code>format(1000000, "_")</code></td><td><code>'1_000_000'</code></td><td>Séparateur avec soulignés</td></tr>
+                <tr><td><code>.2f</code></td><td><code>format(3.14159, ".2f")</code></td><td><code>'3.14'</code></td><td>2 décimales</td></tr>
+                <tr><td><code>.4f</code></td><td><code>format(3.14159, ".4f")</code></td><td><code>'3.1416'</code></td><td>4 décimales</td></tr>
+                <tr><td><code>f</code></td><td><code>format(15, "f")</code></td><td><code>'15.000000'</code></td><td>Notation décimale fixe</td></tr>
+                <tr><td><code>e</code></td><td><code>format(1000, "e")</code></td><td><code>'1.000000e+03'</code></td><td>Notation scientifique</td></tr>
+                <tr><td><code>E</code></td><td><code>format(1000, "E")</code></td><td><code>'1.000000E+03'</code></td><td>Scientifique en majuscules</td></tr>
+                <tr><td><code>g</code></td><td><code>format(0.000123, "g")</code></td><td><code>'0.000123'</code></td><td>Format général</td></tr>
+                <tr><td><code>%</code></td><td><code>format(0.15, "%")</code></td><td><code>'15.000000%'</code></td><td>Pourcentage</td></tr>
+                <tr><td><code>b</code></td><td><code>format(42, "b")</code></td><td><code>'101010'</code></td><td>Binaire</td></tr>
+                <tr><td><code>#b</code></td><td><code>format(42, "#b")</code></td><td><code>'0b101010'</code></td><td>Binaire avec préfixe</td></tr>
+                <tr><td><code>o</code></td><td><code>format(42, "o")</code></td><td><code>'52'</code></td><td>Octal</td></tr>
+                <tr><td><code>#o</code></td><td><code>format(42, "#o")</code></td><td><code>'0o52'</code></td><td>Octal avec préfixe</td></tr>
+                <tr><td><code>x</code></td><td><code>format(255, "x")</code></td><td><code>'ff'</code></td><td>Hexadécimal minuscule</td></tr>
+                <tr><td><code>X</code></td><td><code>format(255, "X")</code></td><td><code>'FF'</code></td><td>Hexadécimal majuscule</td></tr>
+                <tr><td><code>#x</code></td><td><code>format(255, "#x")</code></td><td><code>'0xff'</code></td><td>Hexadécimal avec préfixe</td></tr>
+                <tr><td><code>c</code></td><td><code>format(65, "c")</code></td><td><code>'A'</code></td><td>Caractère Unicode</td></tr>
+                <tr><td><code>.3</code></td><td><code>format("Python", ".3")</code></td><td><code>'Pyt'</code></td><td>Précision sur une chaîne</td></tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="section">
+    <h3>Les fonctions :</h3>
+
+    Une fonction est un bloc de code réutilisable qui effectue une tâche spécifique.
+    Elle peut prendre des arguments et retourner une valeur.
+    Elle n’est pas associée à un objet ou une classe.
+    Des fonctions sont préintegrées à python : pas besoin de les importer. Elles sont dites natives.
+    On peut en créer des personnalisés avec le mot-clé <a href="#" onclick="rechercheRapide('def', 2)">def</a>.
+</div>
+
+<div class="section">
+    <h3>Les fonctions natives (built-ins) :</h3>
+
+    <table border="0">
+        <tr>
+            <th>Fonction</th>
+            <th>Description</th>
+            <th></th>
+        </tr>
+
+        <tr><td><a href="#" onclick="rechercheRapide('abs', 2)">abs()</a></td><td>Renvoie la valeur absolue d'un nombre.</td><td><a href="#" onclick="rechercheRapide('abs', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('aiter', 2)">aiter()</a></td><td>Renvoie un itérateur asynchrone pour l'itérable asynchrone donné.</td><td><a href="#" onclick="rechercheRapide('aiter', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('all', 2)">all()</a></td><td>Renvoie True si tous les éléments d'un objet itérable sont vrais.</td><td><a href="#" onclick="rechercheRapide('all', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('anext', 2)">anext()</a></td><td>Renvoie l'élément suivant d'un itérateur asynchrone.</td><td><a href="#" onclick="rechercheRapide('anext', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('any', 2)">any()</a></td><td>Renvoie True si au moins un élément d'un objet itérable est vrai.</td><td><a href="#" onclick="rechercheRapide('any', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('ascii', 2)">ascii()</a></td><td>Renvoie une version lisible d'un objet en échappant les caractères non ASCII.</td><td><a href="#" onclick="rechercheRapide('ascii', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('bin', 2)">bin()</a></td><td>Convertit un nombre en binaire.</td><td><a href="#" onclick="rechercheRapide('bin', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('bool', 2)">bool()</a></td><td>Renvoie la valeur booléenne de l'objet spécifié.</td><td><a href="#" onclick="rechercheRapide('bool', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('bytearray', 2)">bytearray()</a></td><td>Renvoie un tableau d'octets.</td><td><a href="#" onclick="rechercheRapide('bytearray', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('bytes', 2)">bytes()</a></td><td>Renvoie un objet octets.</td><td><a href="#" onclick="rechercheRapide('bytes', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('callable', 2)">callable()</a></td><td>Renvoie True si l'objet est appelable.</td><td><a href="#" onclick="rechercheRapide('callable', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('chr', 2)">chr()</a></td><td>Renvoie le caractère correspondant au code Unicode spécifié.</td><td><a href="#" onclick="rechercheRapide('chr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('classmethod', 2)">classmethod()</a></td><td>Convertit une méthode en méthode de classe.</td><td><a href="#" onclick="rechercheRapide('classmethod', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('compile', 2)">compile()</a></td><td>Compile du code source en objet exécutable.</td><td><a href="#" onclick="rechercheRapide('compile', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('complex', 2)">complex()</a></td><td>Renvoie un nombre complexe.</td><td><a href="#" onclick="rechercheRapide('complex', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('delattr', 2)">delattr()</a></td><td>Supprime un attribut d'un objet.</td><td><a href="#" onclick="rechercheRapide('delattr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('dict', 2)">dict()</a></td><td>Renvoie un dictionnaire.</td><td><a href="#" onclick="rechercheRapide('dict', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('dir', 2)">dir()</a></td><td>Liste les propriétés et méthodes d'un objet.</td><td><a href="#" onclick="rechercheRapide('dir', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('divmod', 2)">divmod()</a></td><td>Renvoie le quotient et le reste d'une division.</td><td><a href="#" onclick="rechercheRapide('divmod', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('enumerate', 2)">enumerate()</a></td><td>Renvoie un objet enumerate à partir d'un itérable.</td><td><a href="#" onclick="rechercheRapide('enumerate', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('eval', 2)">eval()</a></td><td>Évalue et exécute une expression.</td><td><a href="#" onclick="rechercheRapide('eval', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('exec', 2)">exec()</a></td><td>Exécute du code Python.</td><td><a href="#" onclick="rechercheRapide('exec', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('filter', 2)">filter()</a></td><td>Filtre les éléments d'un itérable.</td><td><a href="#" onclick="rechercheRapide('filter', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('float', 2)">float()</a></td><td>Renvoie un nombre à virgule flottante.</td><td><a href="#" onclick="rechercheRapide('float', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('format', 2)">format()</a></td><td>Formate une valeur.</td><td><a href="#" onclick="rechercheRapide('format', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('frozenset', 2)">frozenset()</a></td><td>Renvoie un ensemble immuable.</td><td><a href="#" onclick="rechercheRapide('frozenset', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('getattr', 2)">getattr()</a></td><td>Renvoie la valeur d'un attribut.</td><td><a href="#" onclick="rechercheRapide('getattr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('globals', 2)">globals()</a></td><td>Renvoie le dictionnaire des symboles globaux.</td><td><a href="#" onclick="rechercheRapide('globals', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('hasattr', 2)">hasattr()</a></td><td>Indique si un objet possède un attribut.</td><td><a href="#" onclick="rechercheRapide('hasattr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('hash', 2)">hash()</a></td><td>Renvoie la valeur de hachage d'un objet.</td><td><a href="#" onclick="rechercheRapide('hash', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('help', 2)">help()</a></td><td>Affiche l'aide intégrée.</td><td><a href="#" onclick="rechercheRapide('help', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td><td>Convertit un nombre en hexadécimal.</td><td><a href="#" onclick="rechercheRapide('hex', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('id', 2)">id()</a></td><td>Renvoie l'identifiant d'un objet.</td><td><a href="#" onclick="rechercheRapide('id', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('input', 2)">input()</a></td><td>Permet la saisie utilisateur.</td><td><a href="#" onclick="rechercheRapide('input', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('int', 2)">int()</a></td><td>Renvoie un nombre entier.</td><td><a href="#" onclick="rechercheRapide('int', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('isinstance', 2)">isinstance()</a></td><td>Teste si un objet est une instance d'une classe.</td><td><a href="#" onclick="rechercheRapide('isinstance', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('issubclass', 2)">issubclass()</a></td><td>Teste si une classe est une sous-classe d'une obj.</td><td><a href="#" onclick="rechercheRapide('issubclass', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('iter', 2)">iter()</a></td><td>Renvoie un itérateur.</td><td><a href="#" onclick="rechercheRapide('iter', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('len', 2)">len()</a></td><td>Renvoie la longueur d'un objet.</td><td><a href="#" onclick="rechercheRapide('len', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('list', 2)">list()</a></td><td>Renvoie une liste.</td><td><a href="#" onclick="rechercheRapide('list', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('locals', 2)">locals()</a></td><td>Renvoie le dictionnaire des symboles locaux.</td><td><a href="#" onclick="rechercheRapide('locals', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('map', 2)">map()</a></td><td>Applique une fonction à chaque élément d'un itérable.</td><td><a href="#" onclick="rechercheRapide('map', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('max', 2)">max()</a></td><td>Renvoie le plus grand élément.</td><td><a href="#" onclick="rechercheRapide('max', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('memoryview', 2)">memoryview()</a></td><td>Renvoie une vue mémoire.</td><td><a href="#" onclick="rechercheRapide('memoryview', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('min', 2)">min()</a></td><td>Renvoie le plus petit élément.</td><td><a href="#" onclick="rechercheRapide('min', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('next', 2)">next()</a></td><td>Renvoie l'élément suivant d'un itérateur.</td><td><a href="#" onclick="rechercheRapide('next', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('object', 2)">object()</a></td><td>Crée un nouvel objet.</td><td><a href="#" onclick="rechercheRapide('object', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('oct', 2)">oct()</a></td><td>Convertit un nombre en octal.</td><td><a href="#" onclick="rechercheRapide('oct', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('open', 2)">open()</a></td><td>Ouvre un fichier.</td><td><a href="#" onclick="rechercheRapide('open', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('ord', 2)">ord()</a></td><td>Renvoie le code Unicode d'un caractère.</td><td><a href="#" onclick="rechercheRapide('ord', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('pow', 2)">pow()</a></td><td>Calcule une puissance.</td><td><a href="#" onclick="rechercheRapide('pow', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('print', 2)">print()</a></td><td>Affiche sur la sortie standard.</td><td><a href="#" onclick="rechercheRapide('print', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('property', 2)">property()</a></td><td>Crée une propriété.</td><td><a href="#" onclick="rechercheRapide('property', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('range', 2)">range()</a></td><td>Renvoie une séquence de nombres.</td><td><a href="#" onclick="rechercheRapide('range', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('repr', 2)">repr()</a></td><td>Renvoie une représentation lisible d'un objet.</td><td><a href="#" onclick="rechercheRapide('repr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('reversed', 2)">reversed()</a></td><td>Renvoie un itérateur inversé.</td><td><a href="#" onclick="rechercheRapide('reversed', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('round', 2)">round()</a></td><td>Arrondit un nombre.</td><td><a href="#" onclick="rechercheRapide('round', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('set', 2)">set()</a></td><td>Renvoie un ensemble.</td><td><a href="#" onclick="rechercheRapide('set', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('setattr', 2)">setattr()</a></td><td>Définit un attribut d'un objet.</td><td><a href="#" onclick="rechercheRapide('setattr', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('slice', 2)">slice()</a></td><td>Renvoie un objet tranche.</td><td><a href="#" onclick="rechercheRapide('slice', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('sorted', 2)">sorted()</a></td><td>Renvoie une liste triée.</td><td><a href="#" onclick="rechercheRapide('sorted', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('staticmethod', 2)">staticmethod()</a></td><td>Convertit une méthode en méthode statique.</td><td><a href="#" onclick="rechercheRapide('staticmethod', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('str', 2)">str()</a></td><td>Renvoie une chaîne de caractères.</td><td><a href="#" onclick="rechercheRapide('str', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('sum', 2)">sum()</a></td><td>Calcule la somme des éléments d'un itérable.</td><td><a href="#" onclick="rechercheRapide('sum', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('super', 2)">super()</a></td><td>Renvoie un objet représentant la classe parente.</td><td><a href="#" onclick="rechercheRapide('super', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('tuple', 2)">tuple()</a></td><td>Renvoie un tuple.</td><td><a href="#" onclick="rechercheRapide('tuple', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('type', 2)">type()</a></td><td>Renvoie le type d'un objet.</td><td><a href="#" onclick="rechercheRapide('type', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('vars', 2)">vars()</a></td><td>Renvoie le dictionnaire __dict__ d'un objet.</td><td><a href="#" onclick="rechercheRapide('vars', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('zip', 2)">zip()</a></td><td>Combine plusieurs itérateurs en un seul.</td><td><a href="#" onclick="rechercheRapide('zip', 3)">🔎</a></td></tr>
+        <tr><td><a href="#" onclick="rechercheRapide('__import__', 2)">__import__()</a></td><td>Importe un module de manière dynamique à partir de son nom.</td><td><a href="#" onclick="rechercheRapide('__import__', 3)">🔎</a></td></tr>
+    </table>
+</div>
+
+<div class="section">
+    <h3>Les méthodes :</h3>
+
+    Une méthode est une fonction qui est associée à un objet (instance d’une classe) ou à une classe.
+    Elle est définie dans le corps d’une classe.
+    Elle prend toujours self (pour une méthode d’instance) comme premier argument, qui représente l’instance de la classe.
+    Elle peut accéder et modifier les attributs de l’objet.
+
+    Elles sont répertoriées dans deux familles :
+    <a href="#" onclick="rechercheRapide('Les méthodes ordinaires :', 1)">Les méthodes ordinaires</a>
+    <a href="#" onclick="rechercheRapide('Les méthodes spéciales (dunder) :', 1)">Les méthodes spéciales (dunder)</a>
+</div>
+
+<div class="section">
+        <h3>Les méthodes ordinaires :</h3>
+
+    Elles s'appliquent à des types spécifique comme str ou list.
+
+    <b>Méthodes de str</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
     <th>Description</th>
-    <th>Modifiable</th>
-    <th>Valeurs représentées</th>
-    <th>Indexable</th>
-    <th>Conserve l'ordre</th>
-    <th>Doublons autorisés</th>
-</tr>
-
-<tr>
-<td>int</td>
-<td>Nombre entier</td>
-<td>Non</td>
-<td>Entiers positifs ou négatifs</td>
-<td>Non</td>
-<td>—</td>
-<td>—</td>
-</tr>
-
-<tr>
-<td>float</td>
-<td>Nombre décimal</td>
-<td>Non</td>
-<td>Réels</td>
-<td>Non</td>
-<td>—</td>
-<td>—</td>
-</tr>
-
-<tr>
-<td>complex</td>
-<td>Nombre complexe</td>
-<td>Non</td>
-<td>Nombres complexes</td>
-<td>Non</td>
-<td>—</td>
-<td>—</td>
-</tr>
-
-<tr>
-<td>bool</td>
-<td>Booléen</td>
-<td>Non</td>
-<td>Vrai ou Faux</td>
-<td>Non</td>
-<td>—</td>
-<td>—</td>
-</tr>
-
-<tr>
-<td>str</td>
-<td>Chaîne de caractères</td>
-<td>Non</td>
-<td>Texte Unicode</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Oui</td>
-</tr>
-
-<tr>
-<td>list</td>
-<td>Liste</td>
-<td>Oui</td>
-<td>Objets de tout type</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Oui</td>
-</tr>
-
-<tr>
-<td>tuple</td>
-<td>Tuple</td>
-<td>Non</td>
-<td>Objets de tout type</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Oui</td>
-</tr>
-
-<tr>
-<td>dict</td>
-<td>Dictionnaire</td>
-<td>Oui</td>
-<td>Paires clé → valeur</td>
-<td>Par clé</td>
-<td>Oui</td>
-<td>Clés uniques</td>
-</tr>
-
-<tr>
-<td>set</td>
-<td>Ensemble</td>
-<td>Oui</td>
-<td>Valeurs uniques</td>
-<td>Non</td>
-<td>Non</td>
-<td>Non</td>
-</tr>
-
-<tr>
-<td>frozenset</td>
-<td>Ensemble figé</td>
-<td>Non</td>
-<td>Valeurs uniques</td>
-<td>Non</td>
-<td>Non</td>
-<td>Non</td>
-</tr>
-
-<tr>
-<td>bytes</td>
-<td>Données binaires</td>
-<td>Non</td>
-<td>Octets (0-255)</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Oui</td>
-</tr>
-
-<tr>
-<td>bytearray</td>
-<td>Tableau d'octets</td>
-<td>Oui</td>
-<td>Octets modifiables</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Oui</td>
-</tr>
-
-<tr>
-<td>range</td>
-<td>Séquence d'entiers</td>
-<td>Non</td>
-<td>Suite d'entiers</td>
-<td>Oui</td>
-<td>Oui</td>
-<td>Non</td>
-</tr>
-
-<tr>
-<td>NoneType</td>
-<td>Absence de valeur</td>
-<td>Non</td>
-<td>Aucune valeur</td>
-<td>Non</td>
-<td>—</td>
-<td>—</td>
-</tr>
-
-</tbody>
-</table>
-
-
-
-<u><b>int (nombres entiers) :</b></u>
-
- Le type int est utilisé pour représenter les nombres entiers, c’est-à-dire les nombres sans partie décimale, comme -5, 0 ou 42. Il est couramment utilisé pour les calculs, les compteurs et les indices dans les structures de données.
- Les variables de type int peuvent être créées directement en attribuant une valeur entière ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('int()', 2)">int()</a>.
-
-<a href="#" onclick="voirAussi('voir-aussi-int')">Voir plus</a>
-<a class="voir-aussi-int" href="#" onclick="rechercheRapide('L&apos;écriture scientifique :', 1)">écriture scientifique</a>
-
-<u><b>float (nombres décimaux) :</b></u>
-
-Le type float permet de représenter les nombres à virgule flottante, c’est-à-dire les nombres comportant une partie décimale, comme 3.14, -0.5 ou 2.0. Il est utilisé pour les calculs nécessitant une précision décimale.
-Les variables de type float peuvent être créées directement en attribuant une valeur décimale ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('float()', 2)">float()</a>.
-
-<u><b>complex (nombres complexes) :</b></u>
-
-Le type complex permet de représenter des nombres complexes composés d’une partie réelle et d’une partie imaginaire, comme (3 + 2j). Il est principalement utilisé dans les calculs scientifiques et mathématiques.
-Les variables de type complex peuvent être créées directement en utilisant la notation complexe ou en convertissant des valeurs à l’aide de la fonction <a href="#" onclick="rechercheRapide('complex(real=0, imag=0) :', 2)">complex()</a>.
-
-<u><b>str (chaines de caractère) :</b></u>
-
-Le type str (string) est utilisé pour stocker du texte sous forme de chaînes de caractères. Les chaînes peuvent contenir des lettres, des chiffres ou des symboles, comme "Bonjour" ou "Python".
-Les variables de type str peuvent être créées directement en utilisant des guillemets (" et " ou ' et ' ou ''' et ''' ou """ et """) ou en convertissant une obj donnée à l’aide de la fonction <a href="#" onclick="rechercheRapide('str(object='') :', 2)">str()</a>.
-
-<a href="#" onclick="voirAussi('voir-aussi-str')">Voir plus</a>
-<a class="voir-aussi-str" href="#" onclick="rechercheRapide('f-string', 1)">f-sting</a>
-
-<u><b>list :</b></u>
-
-Le type list permet de stocker une collection ordonnée d’éléments. Les listes sont modifiables et peuvent contenir des données de types différents.
-Les variables de type list peuvent être créées directement à l’aide de crochets [] ou en convertissant une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('list()', 2)">list()</a>.
-
-<a href="#" onclick="voirAussi('voir-aussi-list')">Voir plus</a>
-<a class="voir-aussi-list" href="#" onclick="rechercheRapide('listes en compréhension', 1)">listes en compréhension</a>
-
-<u><b>tuple :</b></u>
-
-Le type tuple est une collection ordonnée d’éléments similaire à une liste, mais dont le contenu ne peut pas être modifié après sa création.
-Les variables de type tuple peuvent être créées directement à l’aide de parenthèses () ou en convertissant une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('typle()', 2)">tuple()</a>.
-
-<u><b>range :</b></u>
-
-Le type range représente une séquence de nombres générée automatiquement. Il est souvent utilisé dans les boucles pour répéter une action un certain nombre de fois.
-Les variables de type range peuvent être créées à l’aide de la fonction <a href="#" onclick="rechercheRapide('range()', 2)">range()</a>, en précisant une valeur de départ, d’arrêt et éventuellement un pas.
-
-<u><b>bytes :</b></u>
-
-Le type bytes permet de manipuler des données binaires sous forme d’une séquence immuable d’octets (octets non modifiables). Il est utilisé pour le traitement de fichiers ou de données réseau.
-Les variables de type bytes peuvent être créées directement avec le préfixe b ou à l’aide de la fonction <a href="#" onclick="rechercheRapide('bytes()', 2)">bytes()</a>.
-
-<u><b>bytearray :</b></u>
-
-Le type bytearray est similaire à bytes, mais il est modifiable. Il est utile lorsque les données binaires doivent être modifiées après leur création.
-Les variables de type bytearray peuvent être créées à l’aide de la fonction <a href="#" onclick="rechercheRapide('bytearray()', 2)">bytearray()</a>.
-
-<u><b>memoryview :</b></u>
-
-Le type memoryview permet d’accéder directement aux données binaires d’un objet sans les copier en mémoire, ce qui améliore les performances.
-Les variables de type memoryview peuvent être créées à partir d’un objet binaire à l’aide de la fonction <a href="#" onclick="rechercheRapide('memoryview()', 2)">memoryview()</a>.
-
-<u><b>dict :</b></u>
-
-Le type dict stocke des données sous forme de paires clé-valeur. Chaque clé est unique et permet d’accéder rapidement à la valeur associée.
-Les variables de type dict peuvent être créées directement avec des accolades {} ou à l’aide de la fonction <a href="#" onclick="rechercheRapide('dict()', 2)">dict()</a>.
-
-<u><b>bool :</b></u>
-
-Le type bool représente une valeur logique pouvant être soit True, soit False. Il est utilisé dans les conditions et les comparaisons.
-Les variables de type bool peuvent être créées directement avec les valeurs True ou False, ou en convertissant une donnée grâce à la fonction <a href="#" onclick="rechercheRapide('bool()', 2)">bool()</a>.
-
-<u><b>set :</b></u>
-
-Le type set permet de stocker une collection non ordonnée d’éléments uniques. Il est souvent utilisé pour supprimer les doublons ou effectuer des opérations ensemblistes.
-Les variables de type set peuvent être créées à l’aide d’accolades {} contenant des éléments uniques ou grâce à la fonction <a href="#" onclick="rechercheRapide('set()', 2)">set()</a>.
-
-<u><b>frozenset :</b></u>
-
-Le type frozenset est une version immuable du type set. Une fois créé, son contenu ne peut plus être modifié.
-Les variables de type frozenset peuvent être créées à partir d’un ensemble ou d’une séquence grâce à la fonction <a href="#" onclick="rechercheRapide('frozenset()', 2)">frozenset()</a>.
-
-<u><b>NoneType :</b></u>
-
-Le type NoneType est le type de l’objet spécial None, qui représente l’absence de valeur ou une valeur nulle. Il est souvent utilisé pour indiquer qu’une variable n’a pas encore reçu de donnée significative ou qu’une fonction ne retourne aucun résultat particulier. Comme None est un singleton (il n’existe qu’une seule instance de cet objet), on vérifie généralement sa présence avec l’opérateur is. <a href="#" onclick="rechercheRapide('', 3)">🔎</a>L’utilisation correcte de None permet de gérer proprement les cas où une valeur est absente ou indéfinie dans un programme.
-
-
-<u><b>map :</b></u>
-
-<u><b>enummerate :</b></u>
-
-<u><b>zip :</b></u>
-
-<u><b>slice :</b></u>
-
-
-<u><b>Les fonctions :</b></u>
-
-Une fonction est un bloc de code réutilisable qui effectue une tâche spécifique.
-Elle est définie avec le mot-clé def et peut être appelée indépendamment.
-Elle peut prendre des arguments et retourner une valeur.
-Elle n’est pas associée à un objet ou une classe.
-Les fonctions sont pré integrées à python : pas besoin de les importer.
-Elles sont dites natives.
-
-<u><b>Les fonctions natives (built-ins) :</b></u>
-
-<table border="0">
- <tr>
-  <th>Fonction</th>
-  <th>Description</th>
-  <th></th>
- </tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('abs', 2)">abs()</a></td><td>Renvoie la valeur absolue d'un nombre.</td><td><a href="#" onclick="rechercheRapide('abs', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('aiter', 2)">aiter()</a></td><td>Renvoie un itérateur asynchrone pour l'itérable asynchrone donné.</td><td><a href="#" onclick="rechercheRapide('aiter', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('all', 2)">all()</a></td><td>Renvoie True si tous les éléments d'un objet itérable sont vrais.</td><td><a href="#" onclick="rechercheRapide('all', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('anext', 2)">anext()</a></td><td>Renvoie l'élément suivant d'un itérateur asynchrone.</td><td><a href="#" onclick="rechercheRapide('anext', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('any', 2)">any()</a></td><td>Renvoie True si au moins un élément d'un objet itérable est vrai.</td><td><a href="#" onclick="rechercheRapide('any', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('ascii', 2)">ascii()</a></td><td>Renvoie une version lisible d'un objet en échappant les caractères non ASCII.</td><td><a href="#" onclick="rechercheRapide('ascii', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('bin', 2)">bin()</a></td><td>Convertit un nombre en binaire.</td><td><a href="#" onclick="rechercheRapide('bin', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('bool', 2)">bool()</a></td><td>Renvoie la valeur booléenne de l'objet spécifié.</td><td><a href="#" onclick="rechercheRapide('bool', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('bytearray', 2)">bytearray()</a></td><td>Renvoie un tableau d'octets.</td><td><a href="#" onclick="rechercheRapide('bytearray', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('bytes', 2)">bytes()</a></td><td>Renvoie un objet octets.</td><td><a href="#" onclick="rechercheRapide('bytes', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('callable', 2)">callable()</a></td><td>Renvoie True si l'objet est appelable.</td><td><a href="#" onclick="rechercheRapide('callable', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('chr', 2)">chr()</a></td><td>Renvoie le caractère correspondant au code Unicode spécifié.</td><td><a href="#" onclick="rechercheRapide('chr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('classmethod', 2)">classmethod()</a></td><td>Convertit une méthode en méthode de classe.</td><td><a href="#" onclick="rechercheRapide('classmethod', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('compile', 2)">compile()</a></td><td>Compile du code source en objet exécutable.</td><td><a href="#" onclick="rechercheRapide('compile', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('complex', 2)">complex()</a></td><td>Renvoie un nombre complexe.</td><td><a href="#" onclick="rechercheRapide('complex', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('delattr', 2)">delattr()</a></td><td>Supprime un attribut d'un objet.</td><td><a href="#" onclick="rechercheRapide('delattr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('dict', 2)">dict()</a></td><td>Renvoie un dictionnaire.</td><td><a href="#" onclick="rechercheRapide('dict', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('dir', 2)">dir()</a></td><td>Liste les propriétés et méthodes d'un objet.</td><td><a href="#" onclick="rechercheRapide('dir', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('divmod', 2)">divmod()</a></td><td>Renvoie le quotient et le reste d'une division.</td><td><a href="#" onclick="rechercheRapide('divmod', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('enumerate', 2)">enumerate()</a></td><td>Renvoie un objet enumerate à partir d'un itérable.</td><td><a href="#" onclick="rechercheRapide('enumerate', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('eval', 2)">eval()</a></td><td>Évalue et exécute une expression.</td><td><a href="#" onclick="rechercheRapide('eval', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('exec', 2)">exec()</a></td><td>Exécute du code Python.</td><td><a href="#" onclick="rechercheRapide('exec', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('filter', 2)">filter()</a></td><td>Filtre les éléments d'un itérable.</td><td><a href="#" onclick="rechercheRapide('filter', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('float', 2)">float()</a></td><td>Renvoie un nombre à virgule flottante.</td><td><a href="#" onclick="rechercheRapide('float', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('format', 2)">format()</a></td><td>Formate une valeur.</td><td><a href="#" onclick="rechercheRapide('format', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('frozenset', 2)">frozenset()</a></td><td>Renvoie un ensemble immuable.</td><td><a href="#" onclick="rechercheRapide('frozenset', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('getattr', 2)">getattr()</a></td><td>Renvoie la valeur d'un attribut.</td><td><a href="#" onclick="rechercheRapide('getattr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('globals', 2)">globals()</a></td><td>Renvoie le dictionnaire des symboles globaux.</td><td><a href="#" onclick="rechercheRapide('globals', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('hasattr', 2)">hasattr()</a></td><td>Indique si un objet possède un attribut.</td><td><a href="#" onclick="rechercheRapide('hasattr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('hash', 2)">hash()</a></td><td>Renvoie la valeur de hachage d'un objet.</td><td><a href="#" onclick="rechercheRapide('hash', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('help', 2)">help()</a></td><td>Affiche l'aide intégrée.</td><td><a href="#" onclick="rechercheRapide('help', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td><td>Convertit un nombre en hexadécimal.</td><td><a href="#" onclick="rechercheRapide('hex', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('id', 2)">id()</a></td><td>Renvoie l'identifiant d'un objet.</td><td><a href="#" onclick="rechercheRapide('id', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('input', 2)">input()</a></td><td>Permet la saisie utilisateur.</td><td><a href="#" onclick="rechercheRapide('input', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('int', 2)">int()</a></td><td>Renvoie un nombre entier.</td><td><a href="#" onclick="rechercheRapide('int', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('isinstance', 2)">isinstance()</a></td><td>Teste si un objet est une instance d'une classe.</td><td><a href="#" onclick="rechercheRapide('isinstance', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('issubclass', 2)">issubclass()</a></td><td>Teste si une classe est une sous-classe d'une obj.</td><td><a href="#" onclick="rechercheRapide('issubclass', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('iter', 2)">iter()</a></td><td>Renvoie un itérateur.</td><td><a href="#" onclick="rechercheRapide('iter', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('len', 2)">len()</a></td><td>Renvoie la longueur d'un objet.</td><td><a href="#" onclick="rechercheRapide('len', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('list', 2)">list()</a></td><td>Renvoie une liste.</td><td><a href="#" onclick="rechercheRapide('list', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('locals', 2)">locals()</a></td><td>Renvoie le dictionnaire des symboles locaux.</td><td><a href="#" onclick="rechercheRapide('locals', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('map', 2)">map()</a></td><td>Applique une fonction à chaque élément d'un itérable.</td><td><a href="#" onclick="rechercheRapide('map', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('max', 2)">max()</a></td><td>Renvoie le plus grand élément.</td><td><a href="#" onclick="rechercheRapide('max', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('memoryview', 2)">memoryview()</a></td><td>Renvoie une vue mémoire.</td><td><a href="#" onclick="rechercheRapide('memoryview', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('min', 2)">min()</a></td><td>Renvoie le plus petit élément.</td><td><a href="#" onclick="rechercheRapide('min', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('next', 2)">next()</a></td><td>Renvoie l'élément suivant d'un itérateur.</td><td><a href="#" onclick="rechercheRapide('next', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('object', 2)">object()</a></td><td>Crée un nouvel objet.</td><td><a href="#" onclick="rechercheRapide('object', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('oct', 2)">oct()</a></td><td>Convertit un nombre en octal.</td><td><a href="#" onclick="rechercheRapide('oct', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('open', 2)">open()</a></td><td>Ouvre un fichier.</td><td><a href="#" onclick="rechercheRapide('open', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('ord', 2)">ord()</a></td><td>Renvoie le code Unicode d'un caractère.</td><td><a href="#" onclick="rechercheRapide('ord', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('pow', 2)">pow()</a></td><td>Calcule une puissance.</td><td><a href="#" onclick="rechercheRapide('pow', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('print', 2)">print()</a></td><td>Affiche sur la sortie standard.</td><td><a href="#" onclick="rechercheRapide('print', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('property', 2)">property()</a></td><td>Crée une propriété.</td><td><a href="#" onclick="rechercheRapide('property', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('range', 2)">range()</a></td><td>Renvoie une séquence de nombres.</td><td><a href="#" onclick="rechercheRapide('range', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('repr', 2)">repr()</a></td><td>Renvoie une représentation lisible d'un objet.</td><td><a href="#" onclick="rechercheRapide('repr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('reversed', 2)">reversed()</a></td><td>Renvoie un itérateur inversé.</td><td><a href="#" onclick="rechercheRapide('reversed', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('round', 2)">round()</a></td><td>Arrondit un nombre.</td><td><a href="#" onclick="rechercheRapide('round', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('set', 2)">set()</a></td><td>Renvoie un ensemble.</td><td><a href="#" onclick="rechercheRapide('set', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('setattr', 2)">setattr()</a></td><td>Définit un attribut d'un objet.</td><td><a href="#" onclick="rechercheRapide('setattr', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('slice', 2)">slice()</a></td><td>Renvoie un objet tranche.</td><td><a href="#" onclick="rechercheRapide('slice', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('sorted', 2)">sorted()</a></td><td>Renvoie une liste triée.</td><td><a href="#" onclick="rechercheRapide('sorted', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('staticmethod', 2)">staticmethod()</a></td><td>Convertit une méthode en méthode statique.</td><td><a href="#" onclick="rechercheRapide('staticmethod', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('str', 2)">str()</a></td><td>Renvoie une chaîne de caractères.</td><td><a href="#" onclick="rechercheRapide('str', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('sum', 2)">sum()</a></td><td>Calcule la somme des éléments d'un itérable.</td><td><a href="#" onclick="rechercheRapide('sum', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('super', 2)">super()</a></td><td>Renvoie un objet représentant la classe parente.</td><td><a href="#" onclick="rechercheRapide('super', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('tuple', 2)">tuple()</a></td><td>Renvoie un tuple.</td><td><a href="#" onclick="rechercheRapide('tuple', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('type', 2)">type()</a></td><td>Renvoie le type d'un objet.</td><td><a href="#" onclick="rechercheRapide('type', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('vars', 2)">vars()</a></td><td>Renvoie le dictionnaire __dict__ d'un objet.</td><td><a href="#" onclick="rechercheRapide('vars', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('zip', 2)">zip()</a></td><td>Combine plusieurs itérateurs en un seul.</td><td><a href="#" onclick="rechercheRapide('zip', 3)">🔎</a></td></tr>
-
- <tr><td><a href="#" onclick="rechercheRapide('__import__', 2)">__import__()</a></td><td>Importe un module de manière dynamique à partir de son nom.</td><td><a href="#" onclick="rechercheRapide('__import__', 3)">🔎</a></td></tr>
-
-</table>
-
-
-<u><b>Les méthodes :</b></u>
-
-Une méthode est une fonction qui est associée à un objet (instance d’une classe) ou à une classe.
-Elle est définie dans le corps d’une classe.
-Elle prend toujours self (pour une méthode d’instance) comme premier argument, qui représente l’instance de la classe.
-Elle peut accéder et modifier les attributs de l’objet.
-
-Elles sont répertoriées dans deux familles : 
-  <a href="#" onclick="rechercheRapide('Les méthodes ordinaires :', 1)">Les méthodes ordinaires</a>
-  <a href="#" onclick="rechercheRapide('Les méthodes spéciales (dunder) :', 1)">Les méthodes spéciales (dunder)</a>
-
-
-<u><b>Les méthodes ordinaires :</b></u>
-
-Elles s'appliquent à des types spécifique comme str ou list.
-
-<b>Méthodes de str</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('capitalize', 2)">capitalize()</a></td>
-  <td>Met le premier caractère en majuscule et le reste en minuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.capitalize', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('casefold', 2)">casefold()</a></td>
-  <td>Convertit la chaîne en minuscules de manière agressive pour les comparaisons insensibles à la casse.</td>
-  <td><a href="#" onclick="rechercheRapide('.casefold', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('center', 2)">center()</a></td>
-  <td>Centre la chaîne dans une largeur donnée en ajoutant éventuellement un caractère de remplissage.</td>
-  <td><a href="#" onclick="rechercheRapide('.center', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Compte le nombre d'occurrences d'une sous-chaîne.</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('encode', 2)">encode()</a></td>
-  <td>Encode la chaîne en objet bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.encode', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
-  <td>Renvoie True si la chaîne se termine par le suffixe indiqué.</td>
-  <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('expandtabs', 2)">expandtabs()</a></td>
-  <td>Remplace les tabulations par des espaces.</td>
-  <td><a href="#" onclick="rechercheRapide('.expandtabs', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
-  <td>Renvoie l'indice de la première occurrence ou -1 si elle est absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('format', 2)">format()</a></td>
-  <td>Formate la chaîne à l'aide d'arguments.</td>
-  <td><a href="#" onclick="rechercheRapide('.format', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('format_map', 2)">format_map()</a></td>
-  <td>Formate la chaîne en utilisant un dictionnaire.</td>
-  <td><a href="#" onclick="rechercheRapide('.format_map', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Comme find(), mais lève une exception si la sous-chaîne est absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isalnum', 2)">isalnum()</a></td>
-  <td>Renvoie True si tous les caractères sont alphanumériques.</td>
-  <td><a href="#" onclick="rechercheRapide('.isalnum', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isalpha', 2)">isalpha()</a></td>
-  <td>Renvoie True si tous les caractères sont des lettres.</td>
-  <td><a href="#" onclick="rechercheRapide('.isalpha', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isascii', 2)">isascii()</a></td>
-  <td>Renvoie True si tous les caractères appartiennent au jeu ASCII.</td>
-  <td><a href="#" onclick="rechercheRapide('.isascii', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isdecimal', 2)">isdecimal()</a></td>
-  <td>Renvoie True si tous les caractères sont des chiffres décimaux.</td>
-  <td><a href="#" onclick="rechercheRapide('.isdecimal', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isdigit', 2)">isdigit()</a></td>
-  <td>Renvoie True si tous les caractères sont des chiffres.</td>
-  <td><a href="#" onclick="rechercheRapide('.isdigit', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isidentifier', 2)">isidentifier()</a></td>
-  <td>Vérifie si la chaîne est un identifiant Python valide.</td>
-  <td><a href="#" onclick="rechercheRapide('.isidentifier', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('islower', 2)">islower()</a></td>
-  <td>Renvoie True si toutes les lettres sont en minuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.islower', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isnumeric', 2)">isnumeric()</a></td>
-  <td>Renvoie True si tous les caractères sont numériques.</td>
-  <td><a href="#" onclick="rechercheRapide('.isnumeric', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isprintable', 2)">isprintable()</a></td>
-  <td>Renvoie True si tous les caractères sont imprimables.</td>
-  <td><a href="#" onclick="rechercheRapide('.isprintable', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isspace', 2)">isspace()</a></td>
-  <td>Renvoie True si la chaîne ne contient que des espaces ou caractères blancs.</td>
-  <td><a href="#" onclick="rechercheRapide('.isspace', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('istitle', 2)">istitle()</a></td>
-  <td>Renvoie True si chaque mot commence par une majuscule.</td>
-  <td><a href="#" onclick="rechercheRapide('.istitle', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isupper', 2)">isupper()</a></td>
-  <td>Renvoie True si toutes les lettres sont en majuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.isupper', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
-  <td>Assemble les éléments d'un itérable en les séparant par la chaîne.</td>
-  <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('ljust', 2)">ljust()</a></td>
-  <td>Aligne la chaîne à gauche.</td>
-  <td><a href="#" onclick="rechercheRapide('.ljust', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
-  <td>Convertit la chaîne en minuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('lstrip', 2)">lstrip()</a></td>
-  <td>Supprime les caractères indiqués (ou les espaces) au début de la chaîne.</td>
-  <td><a href="#" onclick="rechercheRapide('.lstrip', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('maketrans', 2)">maketrans()</a></td>
-  <td>Crée une table de traduction utilisable avec translate().</td>
-  <td><a href="#" onclick="rechercheRapide('.maketrans', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('partition', 2)">partition()</a></td>
-  <td>Découpe la chaîne en trois parties autour du premier séparateur trouvé.</td>
-  <td><a href="#" onclick="rechercheRapide('.partition', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('removeprefix', 2)">removeprefix()</a></td>
-  <td>Supprime le préfixe indiqué s'il est présent.</td>
-  <td><a href="#" onclick="rechercheRapide('.removeprefix', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('removesuffix', 2)">removesuffix()</a></td>
-  <td>Supprime le suffixe indiqué s'il est présent.</td>
-  <td><a href="#" onclick="rechercheRapide('.removesuffix', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
-  <td>Remplace une sous-chaîne par une obj.</td>
-  <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rfind', 2)">rfind()</a></td>
-  <td>Recherche la dernière occurrence d'une sous-chaîne ou renvoie -1.</td>
-  <td><a href="#" onclick="rechercheRapide('.rfind', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rindex', 2)">rindex()</a></td>
-  <td>Comme rfind(), mais lève une exception si la sous-chaîne est absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.rindex', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rjust', 2)">rjust()</a></td>
-  <td>Aligne la chaîne à droite.</td>
-  <td><a href="#" onclick="rechercheRapide('.rjust', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rpartition', 2)">rpartition()</a></td>
-  <td>Découpe la chaîne en trois parties autour de la dernière occurrence du séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.rpartition', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rsplit', 2)">rsplit()</a></td>
-  <td>Découpe la chaîne depuis la droite.</td>
-  <td><a href="#" onclick="rechercheRapide('.rsplit', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('rstrip', 2)">rstrip()</a></td>
-  <td>Supprime les caractères indiqués (ou les espaces) à la fin de la chaîne.</td>
-  <td><a href="#" onclick="rechercheRapide('.rstrip', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
-  <td>Découpe la chaîne selon un séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('splitlines', 2)">splitlines()</a></td>
-  <td>Découpe la chaîne en lignes.</td>
-  <td><a href="#" onclick="rechercheRapide('.splitlines', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
-  <td>Renvoie True si la chaîne commence par le préfixe indiqué.</td>
-  <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
-  <td>Supprime les caractères indiqués (ou les espaces) au début et à la fin.</td>
-  <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('swapcase', 2)">swapcase()</a></td>
-  <td>Inverse les majuscules et les minuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.swapcase', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('title', 2)">title()</a></td>
-  <td>Met la première lettre de chaque mot en majuscule.</td>
-  <td><a href="#" onclick="rechercheRapide('.title', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
-  <td>Traduit les caractères selon une table de traduction.</td>
-  <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
-  <td>Convertit la chaîne en majuscules.</td>
-  <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('zfill', 2)">zfill()</a></td>
-  <td>Complète la chaîne avec des zéros à gauche jusqu'à la largeur indiquée.</td>
-  <td><a href="#" onclick="rechercheRapide('.zfill', 3)">🔎</a></td>
- </tr>
-
-</table>
-
-<b>Méthodes de list</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('append', 2)">append()</a></td>
-  <td>Ajoute un élément à la fin de la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.append', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
-  <td>Vide la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
-  <td>Renvoie une copie superficielle de la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Compte le nombre d'occurrences d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('extend', 2)">extend()</a></td>
-  <td>Ajoute tous les éléments d'un itérable à la fin de la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.extend', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('insert', 2)">insert()</a></td>
-  <td>Insère un élément à une position donnée.</td>
-  <td><a href="#" onclick="rechercheRapide('.insert', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
-  <td>Retire et renvoie l'élément à l'indice indiqué (ou le dernier par défaut).</td>
-  <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
-  <td>Supprime la première occurrence d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('reverse', 2)">reverse()</a></td>
-  <td>Inverse l'ordre des éléments de la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.reverse', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('sort', 2)">sort()</a></td>
-  <td>Trie les éléments de la liste.</td>
-  <td><a href="#" onclick="rechercheRapide('.sort', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de tuple</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Compte le nombre d'occurrences d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de dict</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
-  <td>Vide le dictionnaire.</td>
-  <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
-  <td>Renvoie une copie superficielle du dictionnaire.</td>
-  <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('fromkeys', 2)">fromkeys()</a></td>
-  <td>Crée un dictionnaire à partir d'un ensemble de clés.</td>
-  <td><a href="#" onclick="rechercheRapide('.fromkeys', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('get', 2)">get()</a></td>
-  <td>Renvoie la valeur associée à une clé sans provoquer d'erreur si elle est absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.get', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('items', 2)">items()</a></td>
-  <td>Renvoie une vue des couples clé/valeur.</td>
-  <td><a href="#" onclick="rechercheRapide('.items', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('keys', 2)">keys()</a></td>
-  <td>Renvoie une vue des clés.</td>
-  <td><a href="#" onclick="rechercheRapide('.keys', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
-  <td>Supprime une clé et renvoie sa valeur.</td>
-  <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('popitem', 2)">popitem()</a></td>
-  <td>Supprime et renvoie le dernier couple clé/valeur.</td>
-  <td><a href="#" onclick="rechercheRapide('.popitem', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('setdefault', 2)">setdefault()</a></td>
-  <td>Renvoie la valeur d'une clé ou l'ajoute avec une valeur par défaut.</td>
-  <td><a href="#" onclick="rechercheRapide('.setdefault', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('update', 2)">update()</a></td>
-  <td>Met à jour le dictionnaire avec d'objs éléments.</td>
-  <td><a href="#" onclick="rechercheRapide('.update', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('values', 2)">values()</a></td>
-  <td>Renvoie une vue des valeurs.</td>
-  <td><a href="#" onclick="rechercheRapide('.values', 3)">🔎</a></td>
- </tr>
-</table>
-
-
-<b>Méthodes de set</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('add', 2)">add()</a></td>
-  <td>Ajoute un élément au set.</td>
-  <td><a href="#" onclick="rechercheRapide('.add', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
-  <td>Vide le set.</td>
-  <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
-  <td>Renvoie une copie superficielle du set.</td>
-  <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('difference', 2)">difference()</a></td>
-  <td>Renvoie la différence entre deux ensembles.</td>
-  <td><a href="#" onclick="rechercheRapide('.difference', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('difference_update', 2)">difference_update()</a></td>
-  <td>Met à jour le set avec la différence.</td>
-  <td><a href="#" onclick="rechercheRapide('.difference_update', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('discard', 2)">discard()</a></td>
-  <td>Supprime un élément sans erreur s'il est absent.</td>
-  <td><a href="#" onclick="rechercheRapide('.discard', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('intersection', 2)">intersection()</a></td>
-  <td>Renvoie l'intersection de plusieurs ensembles.</td>
-  <td><a href="#" onclick="rechercheRapide('.intersection', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('intersection_update', 2)">intersection_update()</a></td>
-  <td>Met à jour le set avec l'intersection.</td>
-  <td><a href="#" onclick="rechercheRapide('.intersection_update', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isdisjoint', 2)">isdisjoint()</a></td>
-  <td>Renvoie True si les ensembles n'ont aucun élément commun.</td>
-  <td><a href="#" onclick="rechercheRapide('.isdisjoint', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('issubset', 2)">issubset()</a></td>
-  <td>Renvoie True si le set est un sous-ensemble d'un obj.</td>
-  <td><a href="#" onclick="rechercheRapide('.issubset', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('issuperset', 2)">issuperset()</a></td>
-  <td>Renvoie True si le set est un sur-ensemble d'un obj.</td>
-  <td><a href="#" onclick="rechercheRapide('.issuperset', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
-  <td>Retire et renvoie un élément arbitraire du set.</td>
-  <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
-  <td>Supprime un élément (erreur s'il est absent).</td>
-  <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('symmetric_difference', 2)">symmetric_difference()</a></td>
-  <td>Renvoie la différence symétrique entre ensembles.</td>
-  <td><a href="#" onclick="rechercheRapide('.symmetric_difference', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('symmetric_ difference_update', 2)">symmetric_difference _update()</a></td>
-  <td>Met à jour le set avec la différence symétrique.</td>
-  <td><a href="#" onclick="rechercheRapide('.symmetric_difference_update', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('union', 2)">union()</a></td>
-  <td>Renvoie l'union de plusieurs ensembles.</td>
-  <td><a href="#" onclick="rechercheRapide('.union', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('update', 2)">update()</a></td>
-  <td>Ajoute les éléments d'un ou plusieurs ensembles au set.</td>
-  <td><a href="#" onclick="rechercheRapide('.update', 3)">🔎</a></td>
- </tr>
-</table>
-
-
-<b>Méthodes de frozenset</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
-  <td>Renvoie une copie superficielle du frozenset.</td>
-  <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('difference', 2)">difference()</a></td>
-  <td>Renvoie un frozenset contenant les éléments présents dans le premier ensemble mais pas dans les objs.</td>
-  <td><a href="#" onclick="rechercheRapide('.difference', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('intersection', 2)">intersection()</a></td>
-  <td>Renvoie un frozenset contenant les éléments communs à plusieurs ensembles.</td>
-  <td><a href="#" onclick="rechercheRapide('.intersection', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('isdisjoint', 2)">isdisjoint()</a></td>
-  <td>Renvoie True si deux ensembles n'ont aucun élément en commun.</td>
-  <td><a href="#" onclick="rechercheRapide('.isdisjoint', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('issubset', 2)">issubset()</a></td>
-  <td>Vérifie si le frozenset est inclus dans un obj ensemble.</td>
-  <td><a href="#" onclick="rechercheRapide('.issubset', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('issuperset', 2)">issuperset()</a></td>
-  <td>Vérifie si le frozenset contient tous les éléments d'un obj ensemble.</td>
-  <td><a href="#" onclick="rechercheRapide('.issuperset', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('symmetric_difference', 2)">symmetric_difference()</a></td>
-  <td>Renvoie les éléments présents dans l'un ou l'obj des ensembles, mais pas les deux.</td>
-  <td><a href="#" onclick="rechercheRapide('.symmetric_difference', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('union', 2)">union()</a></td>
-  <td>Renvoie un frozenset contenant tous les éléments des ensembles combinés.</td>
-  <td><a href="#" onclick="rechercheRapide('.union', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de bytes</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Compte le nombre d'occurrences d'une sous-séquence dans les bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('decode', 2)">decode()</a></td>
-  <td>Convertit un objet bytes en chaîne de caractères (str) selon un encodage donné.</td>
-  <td><a href="#" onclick="rechercheRapide('.decode', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
-  <td>Vérifie si la séquence de bytes se termine par un suffixe donné.</td>
-  <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'une sous-séquence, ou -1 si absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'une sous-séquence (erreur si absente).</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
-  <td>Concatène une séquence d’objets bytes en utilisant le bytes appelant comme séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
-  <td>Remplace une sous-séquence de bytes par une obj.</td>
-  <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
-  <td>Découpe les bytes en une liste selon un séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
-  <td>Vérifie si les bytes commencent par un préfixe donné.</td>
-  <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
-  <td>Supprime les caractères (ou bytes) en début et fin de séquence.</td>
-  <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
-  <td>Convertit les lettres ASCII en majuscules dans une séquence bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
-  <td>Convertit les lettres ASCII en minuscules dans une séquence bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
-  <td>Applique une table de traduction pour transformer les bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
- </tr>
-</table>
-
-
-<b>Méthodes de bytearray</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Compte le nombre d'occurrences d'une sous-séquence dans le bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('decode', 2)">decode()</a></td>
-  <td>Convertit le bytearray en chaîne de caractères (str) selon un encodage.</td>
-  <td><a href="#" onclick="rechercheRapide('.decode', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
-  <td>Vérifie si le bytearray se termine par une séquence donnée.</td>
-  <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'une sous-séquence, ou -1 si absente.</td>
-  <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Renvoie l'indice de la première occurrence (erreur si absente).</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
-  <td>Concatène une séquence de bytearray/bytes avec le bytearray appelant comme séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
-  <td>Remplace une sous-séquence par une obj dans le bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
-  <td>Découpe le bytearray en une liste de séquences selon un séparateur.</td>
-  <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
-  <td>Vérifie si le bytearray commence par un préfixe donné.</td>
-  <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
-  <td>Supprime les bytes en début et fin de séquence.</td>
-  <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
-  <td>Convertit les lettres ASCII en majuscules dans le bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
-  <td>Convertit les lettres ASCII en minuscules dans le bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
-  <td>Applique une table de traduction sur les bytes du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('append', 2)">append()</a></td>
-  <td>Ajoute un élément à la fin du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.append', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
-  <td>Supprime tous les éléments du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
-  <td>Renvoie une copie du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('extend', 2)">extend()</a></td>
-  <td>Ajoute plusieurs éléments à la fin du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.extend', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('insert', 2)">insert()</a></td>
-  <td>Insère un élément à une position donnée.</td>
-  <td><a href="#" onclick="rechercheRapide('.insert', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
-  <td>Retire et renvoie un élément à un indice donné.</td>
-  <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
-  <td>Supprime la première occurrence d'un élément.</td>
-  <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('reverse', 2)">reverse()</a></td>
-  <td>Inverse l'ordre des éléments du bytearray.</td>
-  <td><a href="#" onclick="rechercheRapide('.reverse', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de range</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
-  <td>Renvoie le nombre d'occurrences d'une valeur dans le range (0 ou 1 en pratique).</td>
-  <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
-  <td>Renvoie l'indice de la première occurrence d'une valeur dans le range.</td>
-  <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de complex</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
-
- <tr>
-  <td><a href="#" onclick="rechercheRapide('conjugate', 2)">conjugate()</a></td>
-  <td>Renvoie le conjugué du nombre complexe.</td>
-  <td><a href="#" onclick="rechercheRapide('.conjugate', 3)">🔎</a></td>
- </tr>
-
-</table>
-
-<b>Méthodes de int</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('as_integer_ratio', 2)">as_integer_ratio()</a></td>
-  <td>Retourne un couple (numérateur, dénominateur) représentant l'entier sous forme de fraction.</td>
-  <td><a href="#" onclick="rechercheRapide('.as_integer_ratio', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('bit_count', 2)">bit_count()</a></td>
-  <td>Retourne le nombre de bits à 1 dans la représentation binaire de l'entier.</td>
-  <td><a href="#" onclick="rechercheRapide('.bit_count', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('bit_length', 2)">bit_length()</a></td>
-  <td>Retourne le nombre de bits nécessaires pour représenter l'entier en binaire.</td>
-  <td><a href="#" onclick="rechercheRapide('.bit_length', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('to_bytes', 2)">to_bytes()</a></td>
-  <td>Convertit l'entier en une séquence de bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.to_bytes', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('from_bytes', 2)">from_bytes()</a></td>
-  <td>Construit un entier à partir d'une séquence de bytes (méthode de classe).</td>
-  <td><a href="#" onclick="rechercheRapide('.from_bytes', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de float</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('as_integer_ratio', 2)">as_integer_ratio()</a></td>
-  <td>Retourne une fraction exacte représentant le nombre flottant.</td>
-  <td><a href="#" onclick="rechercheRapide('.as_integer_ratio', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td>
-  <td>Retourne la représentation hexadécimale du float.</td>
-  <td><a href="#" onclick="rechercheRapide('.hex', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('fromhex', 2)">fromhex()</a></td>
-  <td>Crée un float à partir d'une chaîne hexadécimale (méthode de classe).</td>
-  <td><a href="#" onclick="rechercheRapide('.fromhex', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('is_integer', 2)">is_integer()</a></td>
-  <td>Vérifie si le float représente un nombre entier.</td>
-  <td><a href="#" onclick="rechercheRapide('.is_integer', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de bool</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td colspan="3">
-   <i>bool hérite de int et ne possède pas de méthodes spécifiques.</i>
-  </td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('int', 2)">int(bool)</a></td>
-  <td>bool peut utiliser toutes les méthodes héritées de int (car True = 1, False = 0).</td>
-  <td><a href="#" onclick="rechercheRapide('.int', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>Méthodes de memoryview</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('cast', 2)">cast()</a></td>
-  <td>Change la vue mémoire vers un obj format sans copier les données.</td>
-  <td><a href="#" onclick="rechercheRapide('.cast', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td>
-  <td>Retourne une représentation hexadécimale des données.</td>
-  <td><a href="#" onclick="rechercheRapide('.hex', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('release', 2)">release()</a></td>
-  <td>Libère la mémoire associée au memoryview.</td>
-  <td><a href="#" onclick="rechercheRapide('.release', 3)">🔎</a></td>
- </tr>
-
- <tr>
-  <td><a href="#" onclick="rechercheRapide('tolist', 2)">tolist()</a></td>
-  <td>Convertit le memoryview en liste Python.</td>
-  <td><a href="#" onclick="rechercheRapide('.tolist', 3)">🔎</a></td>
- </tr>
- <tr>
-  <td><a href="#" onclick="rechercheRapide('tobytes', 2)">tobytes()</a></td>
-  <td>Convertit le memoryview en objet bytes.</td>
-  <td><a href="#" onclick="rechercheRapide('.tobytes', 3)">🔎</a></td>
- </tr>
-</table>
-
-<b>enumerate / zip / map / filter</b>
-
-Aucune méthode.
-
-<b>Méthodes de slice</b>
-
-<table border="0">
- <tr>
-  <th>Méthode</th>
-  <th>Description</th>
-  <th></th>
- </tr>
-
- <tr>
-  <td><a href="#" onclick="rechercheRapide('indices', 2)">indices()</a></td>
-  <td>Calcule les indices effectifs d'un slice pour une séquence de longueur donnée.</td>
-  <td><a href="#" onclick="rechercheRapide('.indices', 3)">🔎</a></td>
- </tr>
-
-</table>
-
-<u><b>Les méthodes spéciales (dunder) :</b></u>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('capitalize', 2)">capitalize()</a></td>
+    <td>Met le premier caractère en majuscule et le reste en minuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.capitalize', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('casefold', 2)">casefold()</a></td>
+    <td>Convertit la chaîne en minuscules de manière agressive pour les comparaisons insensibles à la casse.</td>
+    <td><a href="#" onclick="rechercheRapide('.casefold', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('center', 2)">center()</a></td>
+    <td>Centre la chaîne dans une largeur donnée en ajoutant éventuellement un caractère de remplissage.</td>
+    <td><a href="#" onclick="rechercheRapide('.center', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Compte le nombre d'occurrences d'une sous-chaîne.</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('encode', 2)">encode()</a></td>
+    <td>Encode la chaîne en objet bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.encode', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
+    <td>Renvoie True si la chaîne se termine par le suffixe indiqué.</td>
+    <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('expandtabs', 2)">expandtabs()</a></td>
+    <td>Remplace les tabulations par des espaces.</td>
+    <td><a href="#" onclick="rechercheRapide('.expandtabs', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
+    <td>Renvoie l'indice de la première occurrence ou -1 si elle est absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('format', 2)">format()</a></td>
+    <td>Formate la chaîne à l'aide d'arguments.</td>
+    <td><a href="#" onclick="rechercheRapide('.format', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('format_map', 2)">format_map()</a></td>
+    <td>Formate la chaîne en utilisant un dictionnaire.</td>
+    <td><a href="#" onclick="rechercheRapide('.format_map', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Comme find(), mais lève une exception si la sous-chaîne est absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isalnum', 2)">isalnum()</a></td>
+    <td>Renvoie True si tous les caractères sont alphanumériques.</td>
+    <td><a href="#" onclick="rechercheRapide('.isalnum', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isalpha', 2)">isalpha()</a></td>
+    <td>Renvoie True si tous les caractères sont des lettres.</td>
+    <td><a href="#" onclick="rechercheRapide('.isalpha', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isascii', 2)">isascii()</a></td>
+    <td>Renvoie True si tous les caractères appartiennent au jeu ASCII.</td>
+    <td><a href="#" onclick="rechercheRapide('.isascii', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isdecimal', 2)">isdecimal()</a></td>
+    <td>Renvoie True si tous les caractères sont des chiffres décimaux.</td>
+    <td><a href="#" onclick="rechercheRapide('.isdecimal', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isdigit', 2)">isdigit()</a></td>
+    <td>Renvoie True si tous les caractères sont des chiffres.</td>
+    <td><a href="#" onclick="rechercheRapide('.isdigit', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isidentifier', 2)">isidentifier()</a></td>
+    <td>Vérifie si la chaîne est un identifiant Python valide.</td>
+    <td><a href="#" onclick="rechercheRapide('.isidentifier', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('islower', 2)">islower()</a></td>
+    <td>Renvoie True si toutes les lettres sont en minuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.islower', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isnumeric', 2)">isnumeric()</a></td>
+    <td>Renvoie True si tous les caractères sont numériques.</td>
+    <td><a href="#" onclick="rechercheRapide('.isnumeric', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isprintable', 2)">isprintable()</a></td>
+    <td>Renvoie True si tous les caractères sont imprimables.</td>
+    <td><a href="#" onclick="rechercheRapide('.isprintable', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isspace', 2)">isspace()</a></td>
+    <td>Renvoie True si la chaîne ne contient que des espaces ou caractères blancs.</td>
+    <td><a href="#" onclick="rechercheRapide('.isspace', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('istitle', 2)">istitle()</a></td>
+    <td>Renvoie True si chaque mot commence par une majuscule.</td>
+    <td><a href="#" onclick="rechercheRapide('.istitle', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isupper', 2)">isupper()</a></td>
+    <td>Renvoie True si toutes les lettres sont en majuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.isupper', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
+    <td>Assemble les éléments d'un itérable en les séparant par la chaîne.</td>
+    <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('ljust', 2)">ljust()</a></td>
+    <td>Aligne la chaîne à gauche.</td>
+    <td><a href="#" onclick="rechercheRapide('.ljust', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
+    <td>Convertit la chaîne en minuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('lstrip', 2)">lstrip()</a></td>
+    <td>Supprime les caractères indiqués (ou les espaces) au début de la chaîne.</td>
+    <td><a href="#" onclick="rechercheRapide('.lstrip', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('maketrans', 2)">maketrans()</a></td>
+    <td>Crée une table de traduction utilisable avec translate().</td>
+    <td><a href="#" onclick="rechercheRapide('.maketrans', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('partition', 2)">partition()</a></td>
+    <td>Découpe la chaîne en trois parties autour du premier séparateur trouvé.</td>
+    <td><a href="#" onclick="rechercheRapide('.partition', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('removeprefix', 2)">removeprefix()</a></td>
+    <td>Supprime le préfixe indiqué s'il est présent.</td>
+    <td><a href="#" onclick="rechercheRapide('.removeprefix', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('removesuffix', 2)">removesuffix()</a></td>
+    <td>Supprime le suffixe indiqué s'il est présent.</td>
+    <td><a href="#" onclick="rechercheRapide('.removesuffix', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
+    <td>Remplace une sous-chaîne par une obj.</td>
+    <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rfind', 2)">rfind()</a></td>
+    <td>Recherche la dernière occurrence d'une sous-chaîne ou renvoie -1.</td>
+    <td><a href="#" onclick="rechercheRapide('.rfind', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rindex', 2)">rindex()</a></td>
+    <td>Comme rfind(), mais lève une exception si la sous-chaîne est absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.rindex', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rjust', 2)">rjust()</a></td>
+    <td>Aligne la chaîne à droite.</td>
+    <td><a href="#" onclick="rechercheRapide('.rjust', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rpartition', 2)">rpartition()</a></td>
+    <td>Découpe la chaîne en trois parties autour de la dernière occurrence du séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.rpartition', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rsplit', 2)">rsplit()</a></td>
+    <td>Découpe la chaîne depuis la droite.</td>
+    <td><a href="#" onclick="rechercheRapide('.rsplit', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('rstrip', 2)">rstrip()</a></td>
+    <td>Supprime les caractères indiqués (ou les espaces) à la fin de la chaîne.</td>
+    <td><a href="#" onclick="rechercheRapide('.rstrip', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
+    <td>Découpe la chaîne selon un séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('splitlines', 2)">splitlines()</a></td>
+    <td>Découpe la chaîne en lignes.</td>
+    <td><a href="#" onclick="rechercheRapide('.splitlines', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
+    <td>Renvoie True si la chaîne commence par le préfixe indiqué.</td>
+    <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
+    <td>Supprime les caractères indiqués (ou les espaces) au début et à la fin.</td>
+    <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('swapcase', 2)">swapcase()</a></td>
+    <td>Inverse les majuscules et les minuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.swapcase', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('title', 2)">title()</a></td>
+    <td>Met la première lettre de chaque mot en majuscule.</td>
+    <td><a href="#" onclick="rechercheRapide('.title', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
+    <td>Traduit les caractères selon une table de traduction.</td>
+    <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
+    <td>Convertit la chaîne en majuscules.</td>
+    <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('zfill', 2)">zfill()</a></td>
+    <td>Complète la chaîne avec des zéros à gauche jusqu'à la largeur indiquée.</td>
+    <td><a href="#" onclick="rechercheRapide('.zfill', 3)">🔎</a></td>
+    </tr>
+
+    </table>
+
+    <b>Méthodes de list</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('append', 2)">append()</a></td>
+    <td>Ajoute un élément à la fin de la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.append', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
+    <td>Vide la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
+    <td>Renvoie une copie superficielle de la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Compte le nombre d'occurrences d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('extend', 2)">extend()</a></td>
+    <td>Ajoute tous les éléments d'un itérable à la fin de la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.extend', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('insert', 2)">insert()</a></td>
+    <td>Insère un élément à une position donnée.</td>
+    <td><a href="#" onclick="rechercheRapide('.insert', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
+    <td>Retire et renvoie l'élément à l'indice indiqué (ou le dernier par défaut).</td>
+    <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
+    <td>Supprime la première occurrence d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('reverse', 2)">reverse()</a></td>
+    <td>Inverse l'ordre des éléments de la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.reverse', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('sort', 2)">sort()</a></td>
+    <td>Trie les éléments de la liste.</td>
+    <td><a href="#" onclick="rechercheRapide('.sort', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de tuple</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Compte le nombre d'occurrences d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de dict</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
+    <td>Vide le dictionnaire.</td>
+    <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
+    <td>Renvoie une copie superficielle du dictionnaire.</td>
+    <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('fromkeys', 2)">fromkeys()</a></td>
+    <td>Crée un dictionnaire à partir d'un ensemble de clés.</td>
+    <td><a href="#" onclick="rechercheRapide('.fromkeys', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('get', 2)">get()</a></td>
+    <td>Renvoie la valeur associée à une clé sans provoquer d'erreur si elle est absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.get', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('items', 2)">items()</a></td>
+    <td>Renvoie une vue des couples clé/valeur.</td>
+    <td><a href="#" onclick="rechercheRapide('.items', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('keys', 2)">keys()</a></td>
+    <td>Renvoie une vue des clés.</td>
+    <td><a href="#" onclick="rechercheRapide('.keys', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
+    <td>Supprime une clé et renvoie sa valeur.</td>
+    <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('popitem', 2)">popitem()</a></td>
+    <td>Supprime et renvoie le dernier couple clé/valeur.</td>
+    <td><a href="#" onclick="rechercheRapide('.popitem', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('setdefault', 2)">setdefault()</a></td>
+    <td>Renvoie la valeur d'une clé ou l'ajoute avec une valeur par défaut.</td>
+    <td><a href="#" onclick="rechercheRapide('.setdefault', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('update', 2)">update()</a></td>
+    <td>Met à jour le dictionnaire avec d'objs éléments.</td>
+    <td><a href="#" onclick="rechercheRapide('.update', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('values', 2)">values()</a></td>
+    <td>Renvoie une vue des valeurs.</td>
+    <td><a href="#" onclick="rechercheRapide('.values', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+
+    <b>Méthodes de set</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('add', 2)">add()</a></td>
+    <td>Ajoute un élément au set.</td>
+    <td><a href="#" onclick="rechercheRapide('.add', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
+    <td>Vide le set.</td>
+    <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
+    <td>Renvoie une copie superficielle du set.</td>
+    <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('difference', 2)">difference()</a></td>
+    <td>Renvoie la différence entre deux ensembles.</td>
+    <td><a href="#" onclick="rechercheRapide('.difference', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('difference_update', 2)">difference_update()</a></td>
+    <td>Met à jour le set avec la différence.</td>
+    <td><a href="#" onclick="rechercheRapide('.difference_update', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('discard', 2)">discard()</a></td>
+    <td>Supprime un élément sans erreur s'il est absent.</td>
+    <td><a href="#" onclick="rechercheRapide('.discard', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('intersection', 2)">intersection()</a></td>
+    <td>Renvoie l'intersection de plusieurs ensembles.</td>
+    <td><a href="#" onclick="rechercheRapide('.intersection', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('intersection_update', 2)">intersection_update()</a></td>
+    <td>Met à jour le set avec l'intersection.</td>
+    <td><a href="#" onclick="rechercheRapide('.intersection_update', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isdisjoint', 2)">isdisjoint()</a></td>
+    <td>Renvoie True si les ensembles n'ont aucun élément commun.</td>
+    <td><a href="#" onclick="rechercheRapide('.isdisjoint', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('issubset', 2)">issubset()</a></td>
+    <td>Renvoie True si le set est un sous-ensemble d'un obj.</td>
+    <td><a href="#" onclick="rechercheRapide('.issubset', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('issuperset', 2)">issuperset()</a></td>
+    <td>Renvoie True si le set est un sur-ensemble d'un obj.</td>
+    <td><a href="#" onclick="rechercheRapide('.issuperset', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
+    <td>Retire et renvoie un élément arbitraire du set.</td>
+    <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
+    <td>Supprime un élément (erreur s'il est absent).</td>
+    <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('symmetric_difference', 2)">symmetric_difference()</a></td>
+    <td>Renvoie la différence symétrique entre ensembles.</td>
+    <td><a href="#" onclick="rechercheRapide('.symmetric_difference', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('symmetric_ difference_update', 2)">symmetric_difference _update()</a></td>
+    <td>Met à jour le set avec la différence symétrique.</td>
+    <td><a href="#" onclick="rechercheRapide('.symmetric_difference_update', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('union', 2)">union()</a></td>
+    <td>Renvoie l'union de plusieurs ensembles.</td>
+    <td><a href="#" onclick="rechercheRapide('.union', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('update', 2)">update()</a></td>
+    <td>Ajoute les éléments d'un ou plusieurs ensembles au set.</td>
+    <td><a href="#" onclick="rechercheRapide('.update', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    </br>
+    <b>Méthodes de frozenset</b>
+    </br>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
+    <td>Renvoie une copie superficielle du frozenset.</td>
+    <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('difference', 2)">difference()</a></td>
+    <td>Renvoie un frozenset contenant les éléments présents dans le premier ensemble mais pas dans les objs.</td>
+    <td><a href="#" onclick="rechercheRapide('.difference', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('intersection', 2)">intersection()</a></td>
+    <td>Renvoie un frozenset contenant les éléments communs à plusieurs ensembles.</td>
+    <td><a href="#" onclick="rechercheRapide('.intersection', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('isdisjoint', 2)">isdisjoint()</a></td>
+    <td>Renvoie True si deux ensembles n'ont aucun élément en commun.</td>
+    <td><a href="#" onclick="rechercheRapide('.isdisjoint', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('issubset', 2)">issubset()</a></td>
+    <td>Vérifie si le frozenset est inclus dans un obj ensemble.</td>
+    <td><a href="#" onclick="rechercheRapide('.issubset', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('issuperset', 2)">issuperset()</a></td>
+    <td>Vérifie si le frozenset contient tous les éléments d'un obj ensemble.</td>
+    <td><a href="#" onclick="rechercheRapide('.issuperset', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('symmetric_difference', 2)">symmetric_difference()</a></td>
+    <td>Renvoie les éléments présents dans l'un ou l'obj des ensembles, mais pas les deux.</td>
+    <td><a href="#" onclick="rechercheRapide('.symmetric_difference', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('union', 2)">union()</a></td>
+    <td>Renvoie un frozenset contenant tous les éléments des ensembles combinés.</td>
+    <td><a href="#" onclick="rechercheRapide('.union', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de bytes</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Compte le nombre d'occurrences d'une sous-séquence dans les bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('decode', 2)">decode()</a></td>
+    <td>Convertit un objet bytes en chaîne de caractères (str) selon un encodage donné.</td>
+    <td><a href="#" onclick="rechercheRapide('.decode', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
+    <td>Vérifie si la séquence de bytes se termine par un suffixe donné.</td>
+    <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'une sous-séquence, ou -1 si absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'une sous-séquence (erreur si absente).</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
+    <td>Concatène une séquence d’objets bytes en utilisant le bytes appelant comme séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
+    <td>Remplace une sous-séquence de bytes par une obj.</td>
+    <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
+    <td>Découpe les bytes en une liste selon un séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
+    <td>Vérifie si les bytes commencent par un préfixe donné.</td>
+    <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
+    <td>Supprime les caractères (ou bytes) en début et fin de séquence.</td>
+    <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
+    <td>Convertit les lettres ASCII en majuscules dans une séquence bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
+    <td>Convertit les lettres ASCII en minuscules dans une séquence bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
+    <td>Applique une table de traduction pour transformer les bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+
+    <b>Méthodes de bytearray</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Compte le nombre d'occurrences d'une sous-séquence dans le bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('decode', 2)">decode()</a></td>
+    <td>Convertit le bytearray en chaîne de caractères (str) selon un encodage.</td>
+    <td><a href="#" onclick="rechercheRapide('.decode', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('endswith', 2)">endswith()</a></td>
+    <td>Vérifie si le bytearray se termine par une séquence donnée.</td>
+    <td><a href="#" onclick="rechercheRapide('.endswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('find', 2)">find()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'une sous-séquence, ou -1 si absente.</td>
+    <td><a href="#" onclick="rechercheRapide('.find', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Renvoie l'indice de la première occurrence (erreur si absente).</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('join', 2)">join()</a></td>
+    <td>Concatène une séquence de bytearray/bytes avec le bytearray appelant comme séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.join', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('replace', 2)">replace()</a></td>
+    <td>Remplace une sous-séquence par une obj dans le bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.replace', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('split', 2)">split()</a></td>
+    <td>Découpe le bytearray en une liste de séquences selon un séparateur.</td>
+    <td><a href="#" onclick="rechercheRapide('.split', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('startswith', 2)">startswith()</a></td>
+    <td>Vérifie si le bytearray commence par un préfixe donné.</td>
+    <td><a href="#" onclick="rechercheRapide('.startswith', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('strip', 2)">strip()</a></td>
+    <td>Supprime les bytes en début et fin de séquence.</td>
+    <td><a href="#" onclick="rechercheRapide('.strip', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('upper', 2)">upper()</a></td>
+    <td>Convertit les lettres ASCII en majuscules dans le bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.upper', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('lower', 2)">lower()</a></td>
+    <td>Convertit les lettres ASCII en minuscules dans le bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.lower', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('translate', 2)">translate()</a></td>
+    <td>Applique une table de traduction sur les bytes du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.translate', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('append', 2)">append()</a></td>
+    <td>Ajoute un élément à la fin du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.append', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('clear', 2)">clear()</a></td>
+    <td>Supprime tous les éléments du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.clear', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('copy', 2)">copy()</a></td>
+    <td>Renvoie une copie du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.copy', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('extend', 2)">extend()</a></td>
+    <td>Ajoute plusieurs éléments à la fin du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.extend', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('insert', 2)">insert()</a></td>
+    <td>Insère un élément à une position donnée.</td>
+    <td><a href="#" onclick="rechercheRapide('.insert', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('pop', 2)">pop()</a></td>
+    <td>Retire et renvoie un élément à un indice donné.</td>
+    <td><a href="#" onclick="rechercheRapide('.pop', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('remove', 2)">remove()</a></td>
+    <td>Supprime la première occurrence d'un élément.</td>
+    <td><a href="#" onclick="rechercheRapide('.remove', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('reverse', 2)">reverse()</a></td>
+    <td>Inverse l'ordre des éléments du bytearray.</td>
+    <td><a href="#" onclick="rechercheRapide('.reverse', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de range</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('count', 2)">count()</a></td>
+    <td>Renvoie le nombre d'occurrences d'une valeur dans le range (0 ou 1 en pratique).</td>
+    <td><a href="#" onclick="rechercheRapide('.count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('index', 2)">index()</a></td>
+    <td>Renvoie l'indice de la première occurrence d'une valeur dans le range.</td>
+    <td><a href="#" onclick="rechercheRapide('.index', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de complex</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('conjugate', 2)">conjugate()</a></td>
+    <td>Renvoie le conjugué du nombre complexe.</td>
+    <td><a href="#" onclick="rechercheRapide('.conjugate', 3)">🔎</a></td>
+    </tr>
+
+    </table>
+
+    <b>Méthodes de int</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('as_integer_ratio', 2)">as_integer_ratio()</a></td>
+    <td>Retourne un couple (numérateur, dénominateur) représentant l'entier sous forme de fraction.</td>
+    <td><a href="#" onclick="rechercheRapide('.as_integer_ratio', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('bit_count', 2)">bit_count()</a></td>
+    <td>Retourne le nombre de bits à 1 dans la représentation binaire de l'entier.</td>
+    <td><a href="#" onclick="rechercheRapide('.bit_count', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('bit_length', 2)">bit_length()</a></td>
+    <td>Retourne le nombre de bits nécessaires pour représenter l'entier en binaire.</td>
+    <td><a href="#" onclick="rechercheRapide('.bit_length', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('to_bytes', 2)">to_bytes()</a></td>
+    <td>Convertit l'entier en une séquence de bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.to_bytes', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('from_bytes', 2)">from_bytes()</a></td>
+    <td>Construit un entier à partir d'une séquence de bytes (méthode de classe).</td>
+    <td><a href="#" onclick="rechercheRapide('.from_bytes', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de float</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('as_integer_ratio', 2)">as_integer_ratio()</a></td>
+    <td>Retourne une fraction exacte représentant le nombre flottant.</td>
+    <td><a href="#" onclick="rechercheRapide('.as_integer_ratio', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td>
+    <td>Retourne la représentation hexadécimale du float.</td>
+    <td><a href="#" onclick="rechercheRapide('.hex', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('fromhex', 2)">fromhex()</a></td>
+    <td>Crée un float à partir d'une chaîne hexadécimale (méthode de classe).</td>
+    <td><a href="#" onclick="rechercheRapide('.fromhex', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('is_integer', 2)">is_integer()</a></td>
+    <td>Vérifie si le float représente un nombre entier.</td>
+    <td><a href="#" onclick="rechercheRapide('.is_integer', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de bool</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td colspan="3">
+    <i>bool hérite de int et ne possède pas de méthodes spécifiques.</i>
+    </td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('int', 2)">int(bool)</a></td>
+    <td>bool peut utiliser toutes les méthodes héritées de int (car True = 1, False = 0).</td>
+    <td><a href="#" onclick="rechercheRapide('.int', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>Méthodes de memoryview</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('cast', 2)">cast()</a></td>
+    <td>Change la vue mémoire vers un obj format sans copier les données.</td>
+    <td><a href="#" onclick="rechercheRapide('.cast', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('hex', 2)">hex()</a></td>
+    <td>Retourne une représentation hexadécimale des données.</td>
+    <td><a href="#" onclick="rechercheRapide('.hex', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('release', 2)">release()</a></td>
+    <td>Libère la mémoire associée au memoryview.</td>
+    <td><a href="#" onclick="rechercheRapide('.release', 3)">🔎</a></td>
+    </tr>
+
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('tolist', 2)">tolist()</a></td>
+    <td>Convertit le memoryview en liste Python.</td>
+    <td><a href="#" onclick="rechercheRapide('.tolist', 3)">🔎</a></td>
+    </tr>
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('tobytes', 2)">tobytes()</a></td>
+    <td>Convertit le memoryview en objet bytes.</td>
+    <td><a href="#" onclick="rechercheRapide('.tobytes', 3)">🔎</a></td>
+    </tr>
+    </table>
+
+    <b>enumerate / zip / map / filter</b>
+
+    Aucune méthode.
+
+    <b>Méthodes de slice</b>
+
+    <table border="0">
+    <tr>
+    <th>Méthode</th>
+    <th>Description</th>
+    <th></th>
+    </tr>
+
+    <tr>
+    <td><a href="#" onclick="rechercheRapide('indices', 2)">indices()</a></td>
+    <td>Calcule les indices effectifs d'un slice pour une séquence de longueur donnée.</td>
+    <td><a href="#" onclick="rechercheRapide('.indices', 3)">🔎</a></td>
+    </tr>
+
+    </table>
+</div>
+
+<div class="section">
+    <h3>Les méthodes spéciales (dunder) :</h3>
 
 Les méthodes spéciales sont utilisées dans les classes : elles surchargent un évenement et ce déclanchent lorsque cet évenement se produit. Un ou plusieurs paramêtres peuvent être nécéssaire.
 
@@ -1555,22 +1869,25 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
 
 </table>
 
-<u><b>Les opérateurs :</b></u>
+<div class="section">
+    <h3>Les opérateurs :</h3>
 
   Les opérateurs sont des petits signes tels que +, != ou and.
   Ils peuvent servir à comparer des objets ou à effectuer des opérations simples.
   La plupart des opérateurs se placent entre deux opérandes, mais certains s'appliquent devant un seul opérande.
 
-<a href="#" onclick="voirAussi('voir-aussi-operateurs')">Voir plus</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs arithmétiques :', 1)">Opérateurs arithmétiques</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs de comparaison :', 1)">Opérateurs de comparaison</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs d\'affectation :', 1)">Opérateurs d'affectation</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs booléens :', 1)">Opérateurs booléens</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs logiques ou bit à bit :', 1)">Opérateurs booléens ou bit à bit </a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs d\'identité :', 1)">Opérateurs d'identité</a>
-<a class="voir-aussi-operateurs" href="#" onclick="rechercheRapide('Les opérateurs d\'appartenance :', 1)">Opérateurs d'appartenance</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs arithmétiques :', 1)">Opérateurs arithmétiques</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs d\'appartenance :', 1)">Opérateurs d'appartenance</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs de comparaison :', 1)">Opérateurs de comparaison</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs d\'affectation :', 1)">Opérateurs d'affectation</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs booléens :', 1)">Opérateurs booléens</a>
+<a href="#" onclick="rechercheRapide('Les opérateurs logiques ou bit à bit :', 1)">Opérateurs booléens ou bit à bit </a>
+<a href="#" onclick="rechercheRapide('Les opérateurs d\'identité :', 1)">Opérateurs d'identité</a>
 
-<u><b>Les opérateurs arithmétiques :</b></u>
+</div>
+
+<div class="section">
+    <h3>Les opérateurs arithmétiques :</h3>
 
   Les opérateurs arithmétiques permettent d'effectuer des opérations entre des nombres (int et float) et des chaînes de caractères pour + et *.
 
@@ -1621,8 +1938,10 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <td><a href="#" onclick="rechercheRapide(' % ', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs de comparaison :</b></u>
+<div class="section">
+    <h3>Les opérateurs de comparaison :</h3>
 
   Les opérateurs de comparaison permettent de comparer plusieurs objets en retournant une valeur booléenne telle que True ou False dont on peut se servir pour des instructions telles qu'if ou while.
 
@@ -1633,7 +1952,7 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <th></th>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('== (égalité) :', 2)">==</a></td>
+  <td><a href="#" onclick="rechercheRapide('== (égalité)', 2)">==</a></td>
   <td>égal</td>
   <td><a href="#" onclick="rechercheRapide('==', 3, wholeWord=false)">🔎</a></td>
  </tr>
@@ -1643,28 +1962,30 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <td><a href="#" onclick="rechercheRapide('!=', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('< (inférieur) :', 2)">&lt;</a></td>
+  <td><a href="#" onclick="rechercheRapide('< (inférieur)', 2)">&lt;</a></td>
   <td>inférieur</td>
   <td><a href="#" onclick="rechercheRapide('<', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('> (supérieur) :', 2)">&gt;</a></td>
+  <td><a href="#" onclick="rechercheRapide('> (supérieur)', 2)">&gt;</a></td>
   <td>supérieur</td>
   <td><a href="#" onclick="rechercheRapide('>', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('<= (inférieur ou égal) :', 2)">&lt;=</a></td>
+  <td><a href="#" onclick="rechercheRapide('<= (inférieur ou égal)', 2)">&lt;=</a></td>
   <td>inférieur ou égal</td>
   <td><a href="#" onclick="rechercheRapide('<=', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('>= (supérieur ou égal) :', 2)">&gt;=</a></td>
+  <td><a href="#" onclick="rechercheRapide('>= (supérieur ou égal)', 2)">&gt;=</a></td>
   <td>supérieur ou égal</td>
   <td><a href="#" onclick="rechercheRapide('>=', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs d'affectation :</b></u>
+<div class="section">
+    <h3>Les opérateurs d'affectation :</h3>
 
   Les opérateurs d'affectation attribuent une valeur à une variable.
 
@@ -1675,7 +1996,7 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <th></th>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('= (affectation) :', 2)">=</a></td>
+  <td><a href="#" onclick="rechercheRapide('= (affectation)', 2)">=</a></td>
   <td>x = y (affecte la valeur de y à x)</td>
   <td> <a href="#" onclick="rechercheRapide(' = ', 3, wholeWord=false)">🔎</a> </td>
  </tr>
@@ -1750,8 +2071,10 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <td><a href="#" onclick="rechercheRapide(':=', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs booléens :</b></u>
+<div class="section">
+    <h3>Les opérateurs booléens :</h3>
 
 <table border="0">
  <tr>
@@ -1770,13 +2093,15 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <td><a href="#" onclick="rechercheRapide(' or ', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('not :', 2)">not</a></td>
+  <td><a href="#" onclick="rechercheRapide('not', 2)">not</a></td>
   <td>NON booléen</td>
   <td><a href="#" onclick="rechercheRapide(' not ', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs logiques ou bit à bit :</b></u>
+<div class="section">
+    <h3>Les opérateurs logiques ou bit à bit :</h3>
 
 <table border="0">
  <tr>
@@ -1815,8 +2140,10 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <td><a href="#" onclick="rechercheRapide(' >> ', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs d'identité :</b></u>
+<div class="section">
+    <h3>Les opérateurs d'identité :</h3>
 
   Les opérateurs d'identité analysent si deux éléments font référence au même objet.
 
@@ -1827,18 +2154,20 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <th></th>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('is :', 2)">is</a></td>
+  <td><a href="#" onclick="rechercheRapide('is', 2)">is</a></td>
   <td>identique</td>
   <td><a href="#" onclick="rechercheRapide(' is ', 3, wholeWord=false)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('is not :', 2)">is not</a></td>
+  <td><a href="#" onclick="rechercheRapide('is not', 2)">is not</a></td>
   <td>non identique</td>
   <td><a href="#" onclick="rechercheRapide(' is not ', 3, wholeWord=false)">🔎</a></td>
  </tr>
 </table>
+</div>
 
-<u><b>Les opérateurs d'appartenance :</b></u>
+<div class="section">
+    <h3>Les opérateurs d'appartenance :</h3>
 
   Les opérateurs d'appartenance analysent si un élément est dans un obj.
 
@@ -1849,13 +2178,15 @@ Les méthodes spéciales sont utilisées dans les classes : elles surchargent un
   <th></th>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('in :', 2)">in</a></td>
+  <td><a href="#" onclick="rechercheRapide('in', 2)">in</a></td>
   <td>appartient</td>
   <td><a href="#" onclick="rechercheRapide('in', 3)">🔎</a></td>
  </tr>
  <tr>
-  <td><a href="#" onclick="rechercheRapide('not in :', 2)">not in</a></td>
+  <td><a href="#" onclick="rechercheRapide('not in', 2)">not in</a></td>
   <td>n'appartient pas</td>
-  <td><a href="#" onclick="rechercheRapide(' not in ', 3)">🔎</a></td>
+  <td><a href="#" onclick="rechercheRapide('not in', 3)">🔎</a></td>
  </tr>
 </table>
+
+</div>

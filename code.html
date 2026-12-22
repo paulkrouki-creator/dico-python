@@ -1,358 +1,2446 @@
-<code>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les types en Python</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Utilisation de "type()" pour obtenir le type d'un objet</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type()
-<span class="py-error">Traceback (most recent call last):</span>
-<span class="py-error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
-<span class="py-error">TypeError: type() takes 1 or 3 arguments</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># int : nombre entier</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(42)
-&lt;class 'int'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># float : nombre à virgule flottante</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(3.14)
-&lt;class 'float'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># complex : nombre complexe</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(2 + 3j)
-&lt;class 'complex'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># str : chaîne de caractères</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type("Bonjour")
-&lt;class 'str'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># list : liste modifiable</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type([1, 2, 3])
-&lt;class 'list'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># tuple : collection non modifiable</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type((1, 2, 3))
-&lt;class 'tuple'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># range : suite d'entiers</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(range(10))
-&lt;class 'range'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># bytes : séquence d'octets immuable</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(b"Bonjour")
-&lt;class 'bytes'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># bytearray : séquence d'octets modifiable</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(bytearray(b"Bonjour"))
-&lt;class 'bytearray'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># memoryview : vue mémoire sur un objet binaire</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(memoryview(bytes(5)))
-&lt;class 'memoryview'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># dict : dictionnaire clé/valeur</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type({"nom": "Alice", "age": 25})
-&lt;class 'dict'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># bool : valeur booléenne</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(True)
-&lt;class 'bool'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># set : ensemble non ordonné d'éléments uniques</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type({1, 2, 3})
-&lt;class 'set'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># frozenset : ensemble immuable</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(frozenset({1, 2, 3}))
-&lt;class 'frozenset'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># NoneType : absence de valeur</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type(None)
-&lt;class 'NoneType'&gt;
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Tester si un objet est d'un type spécifique</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> type("chaine") is str
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> type("chaine") is int
-False
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Fonctions de conversion de types</span>
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Conversion vers str</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> str()
-''
-<span class="py-prompt">&gt;&gt;&gt;</span> str(1)
-'1'
-<span class="py-prompt">&gt;&gt;&gt;</span> str([1, "chaine"])
-"[1, 'chaine']"
-<span class="py-prompt">&gt;&gt;&gt;</span> b = b"Bonjour"
-<span class="py-prompt">&gt;&gt;&gt;</span> str(b, encoding="utf-8")
-'Bonjour'
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Conversion vers int</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> int()
-0
-<span class="py-prompt">&gt;&gt;&gt;</span> int("21")
-21
-<span class="py-prompt">&gt;&gt;&gt;</span> int(21.12)
-21
-<span class="py-prompt">&gt;&gt;&gt;</span> int("21.12")
-<span class="py-error">Traceback (most recent call last):</span>
-<span class="py-error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
-<span class="py-error">ValueError: invalid literal for int() with base 10: '21.12'</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> int(float("21.12"))
-21
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Conversion vers dict</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> dict()
-{}
-<span class="py-prompt">&gt;&gt;&gt;</span> dict([('a', 1), ('b', 2), ('c', 3)])
-{'a': 1, 'b': 2, 'c': 3}
-<span class="py-prompt">&gt;&gt;&gt;</span> dict(a=1, b=2)
-{'a': 1, 'b': 2}
-<span class="py-prompt">&gt;&gt;&gt;</span> dict({'a': 1, 'b': 2}, c=3)
-{'a': 1, 'b': 2, 'c': 3}
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Erreurs de dict()</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> dict("123")
-<span class="py-error">Traceback (most recent call last):</span>
-<span class="py-error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
-<span class="py-error">ValueError: dictionary update sequence element #0 has length 1; 2 is required</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> dict("1", "a")
-<span class="py-error">Traceback (most recent call last):</span>
-<span class="py-error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
-<span class="py-error">TypeError: dict expected at most 1 argument, got 2</span>
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Test d'un objet sur None</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> var = None
-<span class="py-prompt">&gt;&gt;&gt;</span> var is None
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> var = ""
-<span class="py-prompt">&gt;&gt;&gt;</span> var is None
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs arithmétiques</span>
-<span class="py-prompt">&gt;&gt;&gt;</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Addition (+)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 + 3
-8
-<span class="py-prompt">&gt;&gt;&gt;</span> "Bonjour" + " monde"
-'Bonjour monde'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Soustraction (-)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 - 4
+<div class="scrollbar">
+
+<div class="column-header">
+<div class="column-icon">💻</div>
+<h2 class="column-title">Exemples de Code</h2>
+</div>
+
+
+<div class="code-block">
+<div class="code-title">if, elif et else : conditions</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Tester plusieurs conditions</span>
+<span class="prompt" aria-hidden="true"></span>note = <span class="number">15</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">if</span> note >= <span class="number">16</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Très bien"</span>)
+<span class="retur_line aria-hidden="true"></span><span class="keyword">elif</span> note >= <span class="number">10</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Admis"</span>)
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">else</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Refusé"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Admis</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">else avec try : exécution sans erreur</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">try</span>:
+<span class="retur_line" aria-hidden="true"></span>    resultat = <span class="number">10</span> / <span class="number">2</span>
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">except</span> <span class="type">ZeroDivisionError</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Division impossible"</span>)
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">else</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Résultat :"</span>, resultat)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Résultat : 5.0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">for : boucle pour</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Parcourir une liste</span>
+<span class="prompt" aria-hidden="true"></span>fruits = [<span class="string">"Pomme"</span>, <span class="string">"Banane"</span>, <span class="string">"Orange"</span>]
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> fruit <span class="keyword">in</span> fruits:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(fruit)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Pomme
+Banane
+Orange</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">while : boucle tant que</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>compteur = <span class="number">1</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">while</span> compteur <= <span class="number">3</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(compteur)
+<span class="retur_line" aria-hidden="true"></span>    compteur += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">1
+2
+3</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">break et continue : contrôler une boucle</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># break : arrêter la boucle</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">if</span> i == <span class="number">3</span>:
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">break</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(i)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">0
 1
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 - 8
--3
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Multiplication (*)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 4 * 3
-12
-<span class="py-prompt">&gt;&gt;&gt;</span> "ha" * 3
-'hahaha'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Exposant (**)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 2 ** 3
-8
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 ** 2
-25
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Division entière (//)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 17 // 5
+2</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># continue : passer à l'itération suivante</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">if</span> i == <span class="number">2</span>:
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">continue</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(i)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">0
+1
 3
-<span class="py-prompt">&gt;&gt;&gt;</span> 20 // 3
-6
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Division (/)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 17 / 5
-3.4
-<span class="py-prompt">&gt;&gt;&gt;</span> 10 / 2
-5.0
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Modulo (%)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 17 % 5
+4</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">def et return : créer une fonction</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">addition</span>(a, b):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">return</span> a + b
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>resultat = <span class="function">addition</span>(<span class="number">5</span>, <span class="number">3</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(resultat)
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">lambda : fonction anonyme</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>carre = <span class="keyword">lambda</span> x: x ** <span class="number">2</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="function">carre</span>(<span class="number">5</span>))
+<span class="result">25</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">import, from et as : importer des modules</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> math
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(math.sqrt(<span class="number">25</span>))
+<span class="result">5.0</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">from</span> math <span class="keyword">import</span> pi
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(pi)
+<span class="result">3.141592653589793</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> math <span class="keyword">as</span> m
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(m.factorial(<span class="number">5</span>))
+<span class="result">120</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">try, except, else et finally : gestion des erreurs</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">try</span>:
+<span class="retur_line" aria-hidden="true"></span>    resultat = <span class="number">10</span> / <span class="number">0</span>
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">except</span> <span class="type">ZeroDivisionError</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Impossible de diviser par zéro"</span>)
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">else</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Résultat :"</span>, resultat)
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">finally</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Fin du calcul"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Impossible de diviser par zéro
+Fin du calcul</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Attention : un return dans finally remplace le return du try.</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">calculer</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">try</span>:
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">print</span>(<span class="string">"Exécution du try"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="number">10</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">finally</span>:
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">print</span>(<span class="string">"Exécution du finally"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="number">20</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>resultat = <span class="function">calculer</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Résultat :"</span>, resultat)
+<span class="result">Exécution du try
+Exécution du finally
+Résultat : 20</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">raise : déclencher une exception</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">verifier_age</span>(age):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">if</span> age < <span class="number">0</span>:
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">raise</span> <span class="type">ValueError</span>(<span class="string">"Âge invalide"</span>)
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">return</span> <span class="string">"Âge valide"</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="function">verifier_age</span>(<span class="number">20</span>))
+<span class="result">Âge valide</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">with : gestionnaire de contexte</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">with</span> <span class="function">open</span>(<span class="string">"exemple.txt"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> fichier:
+<span class="retur_line" aria-hidden="true"></span>    fichier.write(<span class="string">"Bonjour Python !"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">with</span> <span class="function">open</span>(<span class="string">"exemple.txt"</span>, <span class="string">"r"</span>) <span class="keyword">as</span> fichier:
+<span class="retur_line" aria-hidden="true"></span>    contenu = fichier.read()
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(contenu)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Bonjour Python !</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">pass et del : instruction vide et suppression</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">ma_fonction</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">pass</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>nombres = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]
+<span class="prompt" aria-hidden="true"></span><span class="keyword">del</span> nombres[<span class="number">1</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(nombres)
+<span class="result">[10, 30]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">assert : vérifier une condition</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>age = <span class="number">18</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">assert</span> age >= <span class="number">18</span>, <span class="string">"Âge insuffisant"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Accès autorisé"</span>)
+<span class="result">Accès autorisé</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">class : créer une classe</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="type">Personne</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(self, nom):
+<span class="retur_line" aria-hidden="true"></span>        self.nom = nom
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">saluer</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">print</span>(<span class="f-string">f</span><span class="string">"Bonjour {self.nom}"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>personne = <span class="type">Personne</span>(<span class="string">"Alice"</span>)
+<span class="prompt" aria-hidden="true"></span>personne.<span class="function">saluer</span>()
+<span class="result">Bonjour Alice</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">yield : créer un générateur</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">compter</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">yield</span> <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">yield</span> <span class="number">2</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">yield</span> <span class="number">3</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> nombre <span class="keyword">in</span> <span class="function">compter</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(nombre)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">1
 2
-<span class="py-prompt">&gt;&gt;&gt;</span> 20 % 3
-2
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs de comparaison</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Égal (==)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 == 5
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> "abc" == "abc"
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 == 3
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Différent de (!=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 != 3
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> "chat" != "chien"
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 10 != 10
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Inférieur (<)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 3 < 5
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 8 < 2
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Supérieur (>)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 8 > 2
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 3 > 5
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Inférieur ou égal (<=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 <= 5
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 4 <= 3
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Supérieur ou égal (>=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 >= 5
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 2 >= 8
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs d'affectation</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Affectation simple (=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 10
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-10
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Addition puis affectation (+=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 10
-<span class="py-prompt">&gt;&gt;&gt;</span> x += 5
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-15
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Soustraction puis affectation (-=)</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 10
-<span class="py-prompt">&gt;&gt;&gt;</span> x -= 3
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-7
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Multiplication puis affectation (*=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 4
-<span class="py-prompt">&gt;&gt;&gt;</span> x *= 3
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-12
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Exposant puis affectation (**=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 2
-<span class="py-prompt">&gt;&gt;&gt;</span> x **= 3
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-8
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Division puis affectation (/=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 20
-<span class="py-prompt">&gt;&gt;&gt;</span> x /= 4
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-5.0
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Division entière puis affectation (//=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 17
-<span class="py-prompt">&gt;&gt;&gt;</span> x //= 5
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-3
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Modulo puis affectation (%=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 17
-<span class="py-prompt">&gt;&gt;&gt;</span> x %= 5
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-2
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># ET logique bit à bit puis affectation (&=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 12 <span class="py-comment"># 1100</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x &= 10 <span class="py-comment"># 1010</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-8 <span class="py-comment"># 1000</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># XOR logique bit à bit puis affectation (^=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 12 <span class="py-comment"># 1100</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x ^= 10 <span class="py-comment"># 1010</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-6 <span class="py-comment"># 0110</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># OU logique bit à bit puis affectation (|=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 12 <span class="py-comment"># 1100</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x |= 10 <span class="py-comment"># 1010</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-14 <span class="py-comment"># 1110</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Décalage à gauche puis affectation (<<=)</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 3 <span class="py-comment"># 0011</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x <<= 2     <span class="py-comment"># Décalage de 2 bits vers la gauche</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-12 <span class="py-comment"># 1100</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Décalage à droite puis affectation (>>=)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = 12 <span class="py-comment"># 1100</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x >>= 2 <span class="py-comment"># Décalage de 2 bits vers la droite</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x
-3 <span class="py-comment"># 0011</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Affectation avec l'opérateur := dans une expression</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> if (n := len("Python")) > 5:
-<span class="py-prompt">...</span>    print(n)
-<span class="py-prompt">...</span>
-6
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs booléens</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># ET booléen (and)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> True and True
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> True and False
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 > 2 and 10 > 3
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># OU booléen (or)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> True or False
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> False or False
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> 5 > 10 or 10 > 3
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># NON booléen (not)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> not True
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> not False
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> not (5 > 2)
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs logiques (bit à bit)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># ET logique (&)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 12 & 10 <span class="py-comment"># 1100 & 1010</span>
-8 <span class="py-comment"># 1000</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12)
-'0b1100'
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(10)
-'0b1010'
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12 & 10)
-'0b1000'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># OU logique (|)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 12 | 10 <span class="py-comment"># 1100 | 1010</span>
-14 <span class="py-comment"># 1110</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12 | 10)
-'0b1110'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># OU exclusif logique (XOR) (^)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 12 ^ 10 <span class="py-comment"># 1100 ^ 1010</span>
-6 <span class="py-comment"># 0110</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12 ^ 10)
-'0b110'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># NON logique (~)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> ~5 <span class="py-comment"># Inversion des bits de 0101</span>
--6
-<span class="py-prompt">&gt;&gt;&gt;</span> ~10 <span class="py-comment"># Inversion des bits de 1010</span>
--11
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Décalage à gauche (<<)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 3 << 2 <span class="py-comment"># 0011 devient 1100</span>
-12
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(3)
-'0b11'
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(3 << 2)
-'0b1100'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Décalage à droite (>>)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 12 >> 2 <span class="py-comment"># 1100 devient 0011</span>
-3
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12)
-'0b1100'
-<span class="py-prompt">&gt;&gt;&gt;</span> bin(12 >> 2)
-'0b11'
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs d'identité</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Identique (is)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = [1, 2, 3]
-<span class="py-prompt">&gt;&gt;&gt;</span> y = x
-<span class="py-prompt">&gt;&gt;&gt;</span> x is y
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> a = 1000 ; 
-<span class="py-prompt">&gt;&gt;&gt;</span> b = 1000
-<span class="py-prompt">&gt;&gt;&gt;</span> a is b
-False
-<span class="py-prompt">&gt;&gt;&gt;</span> a == b
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Non identique (is not)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> x = [1, 2, 3]
-<span class="py-prompt">&gt;&gt;&gt;</span> y = [1, 2, 3]
-<span class="py-prompt">&gt;&gt;&gt;</span> x is not y
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Les opérateurs d'appartenance</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># Appartient (in)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> "a" in "chat"
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 3 in [1, 2, 3, 4]
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> "nom" in {"nom": "Pierre", "age": 25}
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> <span class="py-comment"># N'appartient pas (not in)</span>
-<span class="py-prompt">&gt;&gt;&gt;</span> "z" not in "chat"
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 10 not in [1, 2, 3, 4]
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> "ville" not in {"nom": "Pierre", "age": 25}
-True
-<span class="py-prompt">&gt;&gt;&gt;</span> 
-</code>
+3</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">global et nonlocal : variables externes</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>compteur = <span class="number">0</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">incrementer</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">global</span> compteur
+<span class="retur_line" aria-hidden="true"></span>    compteur += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">incrementer</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(compteur)
+<span class="result">1</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Exemple avec nonlocal</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">externe</span>():
+<span class="retur_line" aria-hidden="true"></span>    nombre = <span class="number">10</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">interne</span>():
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">nonlocal</span> nombre
+<span class="retur_line" aria-hidden="true"></span>        nombre += <span class="number">5</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">interne</span>()
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(nombre)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">externe</span>()
+<span class="result">15</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">async et await : exécuter deux tâches asynchrones</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> asyncio
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">async def</span> <span class="function">dire_bonjour</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Bonjour"</span>)
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> asyncio.<span class="function">sleep</span>(<span class="number">1</span>)
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Au revoir"</span>)
+<span class="retur_line" aria-hidden="true"></span> 
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">async def</span> <span class="function">dire_coucou</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Coucou"</span>)
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> asyncio.<span class="function">sleep</span>(<span class="number">2</span>)
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"À bientôt"</span>)
+<span class="retur_line" aria-hidden="true"></span> 
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">async def</span> <span class="function">main</span>():
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> asyncio.<span class="function">gather</span>(
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">dire_bonjour</span>(),
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">dire_coucou</span>()
+<span class="retur_line" aria-hidden="true"></span>    )
+<span class="retur_line" aria-hidden="true"></span> 
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>asyncio.<span class="function">run</span>(<span class="function">main</span>())
+<span class="result">Bonjour
+Coucou
+Au revoir
+À bientôt</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+
+<div class="code-block">
+<div class="code-title">Fonctions natives (built-ins)</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># On peut accéder aux fonctions natives avec :</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> builtins
+<span class="prompt" aria-hidden="true"></span>builtins.<span class="function">len</span>(<span class="string">"abcd"</span>)
+<span class="result">4</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># ...ou :</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(<span class="string">"abcd"</span>)
+<span class="result">4</span>
+</pre>
+
+</div>
+
+<div class="code-block">
+<div class="code-title">Variables et types de base</div>
+
+<pre> 
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Déclaration de variables</span>
+<span class="prompt" aria-hidden="true"></span>nom = <span class="string">"Python"</span>
+<span class="prompt" aria-hidden="true"></span>version = <span class="number">3.12</span>
+<span class="prompt" aria-hidden="true"></span>est_genial = <span class="keyword">True</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Affichage</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="f-string">f</span><span class="string">"{nom} version {version}"</span>)
+<span class="result">Python vertion 3.12</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="f-string">f</span><span class="string">"Génial: {est_genial}"</span>)
+<span class="result">Génial: True</span>
+</pre>
+
+</div>
+
+<div class="wrapper">
+<div class="code-block">
+<div class="code-title">abs() : valeur absolue</div>
+
+<pre> 
+<span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">-15</span>)
+<span class="result">15</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">-3.5</span>)
+<span class="result">3.5</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">3</span> + <span class="number">4j</span>) <span class="a"><span class="comment"># Pour un nombre complexe, retourne le module</span></span><div class="b"><h3>abs(3 + 4j)</h3><p>Le module du nombre complexe 3+4j est 5.Cela se calcule comme suit :<br>|3+4j|= &radic;(3<sup>2</sup>+4<sup>2</sup>) = &radic;(9+16) = &radic;25 = 5</div>
+<span class="result">5.0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+</div>
+
+<div class="code-block">
+<div class="code-title">round() : arrondi</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">round</span>(<span class="number">3.14159</span>)
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">round</span>(<span class="number">3.14159</span>, <span class="number">2</span>)
+<span class="result">3.14</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">round</span>(<span class="number">1234</span>, <span class="number">-2</span>)
+<span class="result">1200</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">pow() : puissance</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">pow</span>(<span class="number">2</span>, <span class="number">5</span>) <span class="comment"># Équivalent à 2 ** 5</span>
+<span class="result">32</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">pow</span>(<span class="number">2</span>, <span class="number">5</span>, <span class="number">7</span>) <span class="comment"># (2 ** 5) % 7 = 32 % 7 = 4</span>
+<span class="result">4</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+<div class="code-block">
+<div class="code-title">divmod() : quotient et reste</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">divmod</span>(<span class="number">17</span>, <span class="number">5</span>)
+<span class="result">(3, 2)</span>
+<span class="prompt" aria-hidden="true"></span>quotien, reste = <span class="function">divmod</span>(<span class="number">17</span>, <span class="number">5</span>)
+<span class="prompt" aria-hidden="true"></span>quotien
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span>reste
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+<div class="code-block">
+<div class="code-title">sum() : somme d'un itérable</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">sum</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sum</span>((<span class="number">5</span>, <span class="number">10</span>, <span class="number">15</span>))
+<span class="result">30</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sum</span>([<span class="number">10</span>, <span class="number">20</span>], <span class="number">100</span>) <span class="comment"># 100 est le paramètre start de sum</span>
+<span class="result">130</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sum</span>(<span class="function">range</span>(<span class="number">1</span>, <span class="number">6</span>))
+<span class="result">15</span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">min() : plus petit élément</div>
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">min</span>(<span class="number">8</span>, <span class="number">3</span>, <span class="number">5</span>)
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">min</span>([<span class="number">8</span>, <span class="number">3</span>, <span class="number">5</span>])
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">min</span>([<span class="string">"chat"</span>, <span class="string">"éléphant"</span>, <span class="string">"lion"</span>], key=<span class="function">len</span>) <span class="comment"># Comparaison selon la longueur des chaînes</span>
+<span class="result">'chat'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">min</span>([], default=<span class="number">0</span>) <span class="comment"># Valeur par défaut si l'itérable est vide</span>
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre> 
+</div>
+
+<div class="code-block">
+<div class="code-title">max() : plus grand élément</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">max</span>(<span class="number">8</span>, <span class="number">3</span>, <span class="number">5</span>)
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">max</span>([<span class="number">8</span>, <span class="number">3</span>, <span class="number">5</span>])
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">max</span>([<span class="string">"chat"</span>, <span class="string">"éléphant"</span>, <span class="string">"lion"</span>], key=<span class="function">len</span>) <span class="comment"># Comparaison selon la longueur des chaînes</span>
+<span class="result">'éléphant'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">max</span>([], default=<span class="number">0</span>) <span class="comment"># Valeur par défaut si l'itérable est vide</span>
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">int() : conversion en entier</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>()
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="number">3.9</span>)
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(-<span class="number">5.2</span>)
+<span class="result">-5</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="string">"42"</span>)
+<span class="result">42</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="string">"1010"</span>, <span class="number">2</span>) <span class="comment"># Conversion depuis la base 2</span>
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="string">"f5fa"</span>, <span class="number">16</span>) <span class="comment"># Conversion depuis la base 16</span>
+<span class="result">62970</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="string">"0b1010"</span>, <span class="number">0</span>) <span class="comment"># Base détectée automatiquement</span>
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="boolean">True</span>)
+<span class="result">1</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">int</span>(<span class="boolean">False</span>)
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">float() : conversion en nombre flottant</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">float</span>()
+<span class="result">0.0</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">float</span>(<span class="number">42</span>)
+<span class="result">42.0</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">float</span>(<span class="string">"3.14"</span>)
+<span class="result">3.14</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">complex() : création d'un nombre complexe</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">complex</span>()
+<span class="result">0j</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">complex</span>(<span class="number">3</span>)
+<span class="result">(3+0j)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">complex</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="result">(3+4j)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">complex</span>(<span class="string">"2+5j"</span>)
+<span class="result">(2+5j)</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">str() : conversion en chaîne de caractères</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>()
+<span class="result">''</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(<span class="number">123</span>)
+<span class="result">'123'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(<span class="number">3.14</span>)
+<span class="result">'3.14'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(<span class="boolean">True</span>)
+<span class="result">'True'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Décodage de données binaires</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(<span class="string">b"Bonjour"</span>, <span class="string">"utf-8"</span>)
+<span class="result">'Bonjour'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(<span class="string">b'\xff\xfeB\x00o\x00n\x00j\x00o\x00u\x00r\x00'</span>, <span class="string">"utf-16"</span>)
+<span class="result">'Bonjour'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">bool() : conversion en booléen</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>()
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>(<span class="number">1</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>(<span class="number">0</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>(<span class="string">""</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>(<span class="string">"Python"</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>([])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bool</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">bytes() : création d'une séquence d'octets</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>()
+<span class="result">b''</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>(<span class="number">4</span>)
+<span class="result">b'\x00\x00\x00\x00'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>([<span class="number">65</span>, <span class="number">66</span>, <span class="number">67</span>])
+<span class="result">b'ABC'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>(<span class="string">"Bonjour"</span>, <span class="string">"utf-8"</span>)
+<span class="result">b'Bonjour'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>(<span class="function">bytearray</span>([<span class="number">65</span>, <span class="number">66</span>, <span class="number">67</span>]))
+<span class="result">b'ABC'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">bytearray() : création d'un tableau binaire modifiable</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytearray</span>()
+<span class="result">bytearray(b'')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytearray</span>(<span class="number">5</span>) <span class="comment"># 5 octets initialisés à 0</span>
+<span class="result">bytearray(b'\x00\x00\x00\x00\x00')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytearray</span>([<span class="number">65</span>, <span class="number">66</span>, <span class="number">67</span>])
+<span class="result">bytearray(b'ABC')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytearray</span>(<span class="string">"Bonjour"</span>, <span class="string">"utf-8"</span>)
+<span class="result">bytearray(b'Bonjour')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytearray</span>(<span class="string">b"Python"</span>)
+<span class="result">bytearray(b'Python')</span>
+<span class="prompt" aria-hidden="true"></span>data = <span class="function">bytearray</span>(<span class="string">b"Python"</span>)
+<span class="prompt" aria-hidden="true"></span>data[<span class="number">0</span>] = <span class="function">ord</span>(<span class="string">"J"</span>) <span class="comment"># caractère Unicode de 'J'</span>
+<span class="prompt" aria-hidden="true"></span>data
+<span class="result">bytearray(b'Jython')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">'!'</span>)
+<span class="result">33</span>
+<span class="prompt" aria-hidden="true"></span>data.<span class="function">append</span>(<span class="number">33</span>) <span class="comment"># Ajoute le caractère '!'</span>
+<span class="prompt" aria-hidden="true"></span>data
+<span class="result">bytearray(b'Jython!')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>(data)
+<span class="result">b'Jython!'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">len() : nombre d'éléments d'un itérable</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>])
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>((<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>))
+<span class="result">4</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(<span class="string">"Python"</span>)
+<span class="result">6</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(<span class="string">""</span>)
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>({<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span>})
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>({<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>})
+<span class="result">4</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(<span class="function">range</span>(<span class="number">10</span>))
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span>texte = <span class="string">"Programmation"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(texte)
+<span class="result">14</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">sorted() : retourne une nouvelle liste triée</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>([<span class="number">5</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">1</span>, <span class="number">4</span>])
+<span class="result">[1, 2, 4, 5, 8]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>((<span class="number">9</span>, <span class="number">3</span>, <span class="number">7</span>, <span class="number">1</span>))
+<span class="result">[1, 3, 7, 9]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>(<span class="string">"python"</span>)
+<span class="result">['h', 'n', 'o', 'p', 't', 'y']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>({<span class="string">"b"</span>: <span class="number">2</span>, <span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"c"</span>: <span class="number">3</span>}) <span class="comment"># Trie les clés du dictionnaire</span>
+<span class="result">['a', 'b', 'c']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>([<span class="number">5</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">1</span>], reverse=<span class="boolean">True</span>) <span class="comment"># Trie en sens inverse</span>
+<span class="result">[8, 5, 2, 1]</span>
+<span class="prompt" aria-hidden="true"></span>mots = [<span class="string">"Chat"</span>, <span class="string">"Elephant"</span>, <span class="string">"Lion"</span>, <span class="string">"Chien"</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>(mots, key=<span class="function">len</span>) <span class="comment"># Trie la longueur des chaînes</span>
+<span class="result">['Chat', 'Lion', 'Chien', 'Elephant']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>(mots, key=<span class="function">str.lower</span>)
+<span class="result">['Chat', 'Chien', 'Elephant', 'Lion']</span>
+<span class="prompt" aria-hidden="true"></span>nombres = [<span class="number">4</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">1</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">sorted</span>(nombres)
+<span class="result">[1, 2, 4, 8]</span>
+<span class="prompt" aria-hidden="true"></span>nombres
+<span class="result">[4, 2, 8, 1]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">reversed() : inverse l'ordre des éléments</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">reversed</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])
+<span class="result">&lt;list_reverseiterator object at 0x7e7f7a9777f0&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">reversed</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]))
+<span class="result">[4, 3, 2, 1]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">reversed</span>(<span class="string">"Python"</span>))
+<span class="result">['n', 'o', 'h', 't', 'y', 'P']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>(<span class="function">reversed</span>((<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>)))
+<span class="result">(30, 20, 10)</span>
+<span class="prompt" aria-hidden="true"></span>liste = [<span class="number">5</span>, <span class="number">10</span>, <span class="number">15</span>]
+<span class="prompt" aria-hidden="true"></span>r = <span class="function">reversed</span>(liste)
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(r)
+<span class="result">[15, 10, 5]</span>
+<span class="prompt" aria-hidden="true"></span>liste[::<span class="number">-1</span>] <span class="comment"># Rend la liste dans l'ordre inverse</span>
+<span class="result">[15, 10, 5]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">enumerate() : rend indice + valeur</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">enumerate</span>([<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>])
+<span class="result">&lt;enumerate object at 0x7e7f7a984810&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">enumerate</span>([<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>]))
+<span class="result">[(0, 'a'), (1, 'b'), (2, 'c')]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">enumerate</span>([<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>], start=<span class="number">5</span>))
+<span class="result">[(5, 'a'), (6, 'b'), (7, 'c')]</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> indice, valeur <span class="keyword">in</span> <span class="function">enumerate</span>([<span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span>]):
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(indice, valeur)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">0 Alice</span>
+<span class="result">1 Bob</span>
+<span class="result">2 Charlie</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> numero, lettre <span class="keyword">in</span> <span class="function">enumerate</span>(<span class="string">"Python"</span>, start=<span class="number">1</span>):
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(numero, lettre)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">1 P</span>
+<span class="result">2 y</span>
+<span class="result">3 t</span>
+<span class="result">4 h</span>
+<span class="result">5 o</span>
+<span class="result">6 n</span>
+<span class="prompt" aria-hidden="true"></span>fruits = [<span class="string">"Pomme"</span>, <span class="string">"Banane"</span>, <span class="string">"Orange"</span>]
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> i, fruit <span class="keyword">in</span> <span class="function">enumerate</span>(fruits):
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(<span class="string">f"Indice {i} : {fruit}"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Indice 0 : Pomme</span>
+<span class="result">Indice 1 : Banane</span>
+<span class="result">Indice 2 : Orange</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">zip() : regroupe les éléments de plusieurs itérables</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">zip</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], [<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>]))
+<span class="result">[(1, 'a'), (2, 'b'), (3, 'c')]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">zip</span>(<span class="string">"ABC"</span>, [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]))
+<span class="result">[('A', 10), ('B', 20), ('C', 30)]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">zip</span>([<span class="number">1</span>, <span class="number">2</span>], [<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>])) <span class="comment"># S'arrête au plus court</span>
+<span class="result">[(1, 'a'), (2, 'b')]</span>
+<span class="prompt" aria-hidden="true"></span>noms = [<span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span>]
+<span class="prompt" aria-hidden="true"></span>notes = [<span class="number">15</span>, <span class="number">18</span>, <span class="number">12</span>]
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> nom, note <span class="keyword">in</span> <span class="function">zip</span>(noms, notes):
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(nom, note)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Alice 15</span>
+<span class="result">Bob 18</span>
+<span class="result">Charlie 12</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">zip</span>([<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>], strict=<span class="boolean">True</span>))
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">ValueError: zip() argument 2 is shorter than argument 1</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+<div class="code-block">
+
+<div class="code-title">map() : applique une fonction à chaque élément</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">map</span>(<span class="function">str</span>, [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]))
+<span class="result">['1', '2', '3']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">map</span>(<span class="function">abs</span>, [-<span class="number">5</span>, <span class="number">2</span>, -<span class="number">8</span>]))
+<span class="result">[5, 2, 8]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">map</span>(<span class="keyword">lambda</span> x: x * <span class="number">2</span>, [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]))
+<span class="result">[2, 4, 6, 8]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">map</span>(<span class="function">pow</span>, [<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>], [<span class="number">5</span>, <span class="number">2</span>, <span class="number">3</span>]))
+<span class="result">[32, 9, 64]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">map</span>(<span class="function">len</span>, [<span class="string">"Python"</span>, <span class="string">"Java"</span>, <span class="string">"C"</span>]))
+<span class="result">[6, 4, 1]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">filter() : conserve les éléments vérifiant une condition</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">filter</span>(<span class="keyword">lambda</span> x: x % <span class="number">2</span> == <span class="number">0</span>, [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]))
+<span class="result">[2, 4, 6]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">filter</span>(<span class="function">str.isupper</span>, <span class="string">"PyTHon"</span>))
+<span class="result">['P', 'T', 'H']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">filter</span>(<span class="boolean">None</span>, [<span class="number">0</span>, <span class="number">1</span>, <span class="string">""</span>, <span class="string">"Bonjour"</span>, [], [<span class="number">1</span>], <span class="boolean">False</span>, <span class="boolean">True</span>]))
+<span class="result">[1, 'Bonjour', [1], True]</span>
+<span class="prompt" aria-hidden="true"></span>mots = [<span class="string">"chat"</span>, <span class="string">"éléphant"</span>, <span class="string">"lion"</span>, <span class="string">"girafe"</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">filter</span>(<span class="keyword">lambda</span> mot: <span class="function">len</span>(mot) &gt; <span class="number">5</span>, mots))
+<span class="result">['éléphant', 'girafe']</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">all() : tous les éléments sont vrais ?</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>([<span class="boolean">True</span>, <span class="boolean">True</span>, <span class="boolean">True</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>([<span class="boolean">True</span>, <span class="boolean">False</span>, <span class="boolean">True</span>])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>([<span class="number">1</span>, <span class="number">0</span>, <span class="number">3</span>])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>([])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>(x &gt; <span class="number">0</span> <span class="keyword">for</span> x <span class="keyword">in</span> [<span class="number">2</span>, <span class="number">4</span>, <span class="number">6</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">all</span>(x &gt; <span class="number">0</span> <span class="keyword">for</span> x <span class="keyword">in</span> [<span class="number">2</span>, -<span class="number">4</span>, <span class="number">6</span>])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">any() : au moins un élément est vrai ?</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>([<span class="boolean">False</span>, <span class="boolean">False</span>, <span class="boolean">True</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>([<span class="boolean">False</span>, <span class="boolean">False</span>, <span class="boolean">False</span>])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>([<span class="number">0</span>, <span class="string">""</span>, []])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>([<span class="number">0</span>, <span class="string">""</span>, <span class="string">"Python"</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>([])
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">any</span>(x &gt; <span class="number">10</span> <span class="keyword">for</span> x <span class="keyword">in</span> [<span class="number">2</span>, <span class="number">5</span>, <span class="number">15</span>])
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">list() : création d'une liste</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>()
+<span class="result">[]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>((<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))
+<span class="result">[1, 2, 3]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="string">"Python"</span>)
+<span class="result">['P', 'y', 't', 'h', 'o', 'n']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">range</span>(<span class="number">5</span>))
+<span class="result">[0, 1, 2, 3, 4]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>({<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span>}) <span class="comment"># Renvoie les clés du dictionnaire</span>
+<span class="result">['a', 'b']</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">tuple() : création d'un tuple</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>()
+<span class="result">()</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">(1, 2, 3)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>(<span class="string">"Python"</span>)
+<span class="result">('P', 'y', 't', 'h', 'o', 'n')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>(<span class="function">range</span>(<span class="number">4</span>))
+<span class="result">(0, 1, 2, 3)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">tuple</span>({<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span>}) <span class="comment"># Renvoie les clés du dictionnaire</span>
+<span class="result">('a', 'b')</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">set() : création d'un ensemble</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>()
+<span class="result">set()</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">3</span>, <span class="number">4</span>])
+<span class="result">{1, 2, 3, 4}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>(<span class="string">"bonjour"</span>)
+<span class="result">{'b', 'o', 'n', 'j', 'u', 'r'}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>((<span class="number">10</span>, <span class="number">20</span>, <span class="number">10</span>, <span class="number">30</span>))
+<span class="result">{10, 20, 30}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>(<span class="function">range</span>(<span class="number">5</span>))
+<span class="result">{0, 1, 2, 3, 4}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">set</span>({<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span>}) <span class="comment"># Utilise les clés du dictionnaire</span>
+<span class="result">{'a', 'b'}</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">frozenset() : ensemble immuable</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">frozenset</span>()
+<span class="result">frozenset()</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">frozenset</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">frozenset({1, 2, 3})</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">frozenset</span>(<span class="string">"python"</span>)
+<span class="result">frozenset({'p', 'y', 't', 'h', 'o', 'n'})</span>
+<span class="prompt" aria-hidden="true"></span>fs = <span class="function">frozenset</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>])
+<span class="prompt" aria-hidden="true"></span>fs
+<span class="result">frozenset({10, 20, 30})</span>
+<span class="prompt" aria-hidden="true"></span>dict_ensembles = {fs: <span class="string">"valide"</span>} <span class="comment"># Peut servir de clé</span>
+<span class="prompt" aria-hidden="true"></span>dict_ensembles
+<span class="result">{frozenset({10, 20, 30}): 'valide'}</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">dict() : création d'un dictionnaire</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">dict</span>()
+<span class="result">{}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dict</span>(a=<span class="number">1</span>, b=<span class="number">2</span>)
+<span class="result">{'a': 1, 'b': 2}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dict</span>([(<span class="string">"nom"</span>, <span class="string">"Alice"</span>), (<span class="string">"âge"</span>, <span class="number">20</span>)])
+<span class="result">{'nom': 'Alice', 'âge': 20}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dict</span>(<span class="function">zip</span>([<span class="string">"x"</span>, <span class="string">"y"</span>, <span class="string">"z"</span>], [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]))
+<span class="result">{'x': 10, 'y': 20, 'z': 30}</span>
+<span class="prompt" aria-hidden="true"></span>d = {<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span>}
+<span class="prompt" aria-hidden="true"></span><span class="function">dict</span>(d) <span class="comment"># Copie du dictionnaire</span>
+<span class="result">{'a': 1, 'b': 2}</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">print() : affichage</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Hello world !"</span>)
+<span class="result">Hello world !</span>
+<span class="prompt" aria-hidden="true"></span>nom = <span class="string">'Alice'</span> ; age = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Nom :"</span>, nom, <span class="string">"\nAge :"</span>, age)
+<span class="result">Nom : Alice </span>
+<span class="result">Age : 10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"A"</span>, <span class="string">"B"</span>, <span class="string">"C"</span>, sep=<span class="string">"-"</span>)
+<span class="result">A-B-C</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Python"</span>, end=<span class="string">" !"</span>)
+<span class="result">Python !</span> <span class="comment"># Pas de retour à la ligne</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">3</span>):
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(i, end=<span class="string">" "</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">0 1 2 </span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Bonjour !"</span>, file=fichier) <span class="comment"># Écrit dans test.txt "Bonjour !"</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> io
+<span class="prompt" aria-hidden="true"></span>tampon = io.<span class="function">StringIO</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"Bonjour !"</span>, file=tampon) <span class="comment"># Écrit dans un flux mémoire "Bonjour !"</span>
+<span class="prompt" aria-hidden="true"></span>tampon.<span class="function">getvalue</span>()
+<span class="result">'Bonjour !\n'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># affichage avec temporisation</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> time
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> compteur():
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(<span class="number">1</span>, end=<span class="string">""</span>, flush=<span class="boolean">True</span>)
+<span class="retur_line" aria-hidden="true"></span>time.<span class="function">sleep</span>(<span class="number">1</span>)
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"\r2"</span>, end=<span class="string">""</span>, flush=<span class="boolean">True</span>)
+<span class="retur_line" aria-hidden="true"></span>time.<span class="function">sleep</span>(<span class="number">1</span>)
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(<span class="string">"\r3"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">compteur</span>()
+<span class="result">1</span> <span class="comment"># s'affiche immédiatement</span>
+<span class="result">2</span> <span class="comment"># remplace le 1 après 1 s</span>
+<span class="result">3</span> <span class="comment"># remplace le 2 après 1 s</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">input() : lecture d'une saisie utilisateur</div> <pre>
+<span class="prompt" aria-hidden="true"></span>nom = <span class="function">input</span>()
+<span class="result">Alice</span>
+<span class="prompt" aria-hidden="true"></span>nom
+<span class="result">'Alice'</span>
+<span class="prompt" aria-hidden="true"></span>age = <span class="function">int</span>(<span class="function">input</span>(<span class="string">"Votre âge : "</span>))
+<span class="result">Votre âge : 18</span>
+<span class="prompt" aria-hidden="true"></span>age
+<span class="result">18</span>
+<span class="prompt" aria-hidden="true"></span>texte = <span class="function">input</span>(<span class="string">"Écrivez un mot : "</span>).<span class="function">upper</span>()
+<span class="result">Écrivez un mot : python</span>
+<span class="prompt" aria-hidden="true"></span>texte
+<span class="result">'PYTHON'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">open() : ouverture d'un fichier</div> <pre>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="keyword">with</span> <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">'r'</span>) <span class="keyword">as</span> fichier:
+<span class="retur_line" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">read</span>())
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">type() : retourne le type d'un objet</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>(<span class="number">42</span>)
+<span class="result">&lt;class 'int'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>(<span class="number">3.14</span>)
+<span class="result">&lt;class 'float'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>(<span class="string">"Python"</span>)
+<span class="result">&lt;class 'str'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">&lt;class 'list'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>({<span class="string">"a"</span>: <span class="number">1</span>})
+<span class="result">&lt;class 'dict'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>(...)
+<span class="result">&lt;class 'ellipsis'&gt;</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>MaClasse = <span class="function">type</span>(<span class="string">"MaClasse"</span>, (), {<span class="string">"x"</span>: <span class="number">10</span>})
+<span class="prompt" aria-hidden="true"></span>obj = MaClasse()
+<span class="prompt" aria-hidden="true"></span>obj.x
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">isinstance() : vérifie le type d'un objet</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="number">10</span>, <span class="function">int</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="number">3.14</span>, <span class="function">float</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="string">"Bonjour"</span>, <span class="function">str</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="string">"Bonjour"</span>, <span class="function">list</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="number">10</span>, (<span class="function">int</span>, <span class="function">float</span>)) <span class="comment"># Est de type int ou float</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(<span class="string">"10"</span>, (<span class="function">int</span>, <span class="function">float</span>))
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">issubclass() : vérifie l'héritage</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Animal:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">pass</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Chien(Animal):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">pass</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">issubclass</span>(Chien, Animal)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">issubclass</span>(Animal, Chien)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">issubclass</span>(<span class="function">bool</span>, <span class="function">int</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">issubclass</span>(<span class="function">int</span>, (<span class="function">float</span>, <span class="function">object</span>)) <span class="comment"># Hérite de float ou object</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">issubclass</span>(<span class="function">int</span>, <span class="function">object</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">id() : identifiant unique d'un objet</div> <pre>
+<span class="prompt" aria-hidden="true"></span>a = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">id</span>(a)
+<span class="result">140241739482112</span>
+<span class="prompt" aria-hidden="true"></span>b = a
+<span class="prompt" aria-hidden="true"></span><span class="function">id</span>(b) == <span class="function">id</span>(a)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>c = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+<span class="prompt" aria-hidden="true"></span><span class="function">id</span>(c) == <span class="function">id</span>(a)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">hash() : valeur de hachage</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>(<span class="string">"Python"</span>)
+<span class="result">-824857314921345678</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>(<span class="number">123</span>)
+<span class="result">123</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>((<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))
+<span class="result">529344067295497451</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>(<span class="boolean">True</span>)
+<span class="result">1</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>(<span class="function">frozenset</span>({<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}))
+<span class="result">-272375401224217160</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">TypeError: unhashable type: 'list'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">getattr() : récupère un attribut</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Personne:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> __init__(self):
+<span class="retur_line" aria-hidden="true"></span>        self.nom = <span class="string">"Alice"</span>
+<span class="retur_line" aria-hidden="true"></span>        self.age = <span class="number">20</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>p = Personne()
+<span class="prompt" aria-hidden="true"></span><span class="function">getattr</span>(p, <span class="string">"nom"</span>)
+<span class="result">'Alice'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">getattr</span>(p, <span class="string">"age"</span>)
+<span class="result">20</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">getattr</span>(p, <span class="string">"ville"</span>, <span class="string">"Inconnue"</span>) <span class="comment"># Valeur par défaut</span>
+<span class="result">'Inconnue'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">getattr</span>(p, <span class="string">"ville"</span>)
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">AttributeError: 'Personne' object has no attribute 'ville'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">getattr</span>(<span class="function">str</span>, <span class="string">"upper"</span>)
+<span class="result">&lt;method 'upper' of 'str' objects&gt;</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">setattr() : modifie ou crée un attribut</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Personne:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">pass</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>p = Personne()
+<span class="prompt" aria-hidden="true"></span><span class="function">setattr</span>(p, <span class="string">"nom"</span>, <span class="string">"Bob"</span>)
+<span class="prompt" aria-hidden="true"></span>p.nom
+<span class="result">'Bob'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">setattr</span>(p, <span class="string">"age"</span>, <span class="number">30</span>)
+<span class="prompt" aria-hidden="true"></span>p.age
+<span class="result">30</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">setattr</span>(p, <span class="string">"age"</span>, <span class="string">"40"</span>)
+<span class="prompt" aria-hidden="true"></span>p.age
+<span class="result">'40'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">hasattr() : vérifie l'existence d'un attribut</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Personne:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> __init__(self):
+<span class="retur_line" aria-hidden="true"></span>        self.nom = <span class="string">"Alice"</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>p = Personne()
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(p, <span class="string">"nom"</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(p, <span class="string">"age"</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">setattr</span>(p, <span class="string">"age"</span>, <span class="number">20</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(p, <span class="string">"age"</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(<span class="function">str</span>, <span class="string">"upper"</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">delattr() : supprime un attribut</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Personne:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> __init__(self):
+<span class="retur_line" aria-hidden="true"></span>        self.nom = <span class="string">"Alice"</span>
+<span class="retur_line" aria-hidden="true"></span>        self.age = <span class="number">20</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>p = Personne()
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(p, <span class="string">"age"</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">delattr</span>(p, <span class="string">"age"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">hasattr</span>(p, <span class="string">"age"</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>p.age
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">AttributeError: 'Personne' object has no attribute 'age'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">iter() : crée un itérateur</div> <pre>
+<span class="prompt" aria-hidden="true"></span>it = <span class="function">iter</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>])
+<span class="prompt" aria-hidden="true"></span>it
+<span class="result">&lt;list_iterator object at 0x7f8b12345678&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">20</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">30</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it) 
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">StopIteration</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>valeurs = <span class="function">iter</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">0</span>, <span class="number">5</span>].__iter__().__next__, <span class="number">3</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(valeurs)
+<span class="result">[1, 2]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">next() : retourne l'élément suivant d'un itérateur</div> <pre>
+<span class="prompt" aria-hidden="true"></span>it = <span class="function">iter</span>(<span class="string">"ABC"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">'A'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">'B'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">'C'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="error">Traceback (most recent call last):</span>
+<span class="error"> File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">StopIteration</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>it = <span class="function">iter</span>([<span class="number">1</span>])
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it)
+<span class="result">1</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it, <span class="string">"Fin"</span>)
+<span class="result">'Fin'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">next</span>(it, <span class="boolean">None</span>)
+<span class="result">None</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">repr() : représentation technique d'un objet</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">repr</span>(<span class="string">"Bonjour"</span>)
+<span class="result">"'Bonjour'"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">repr</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">'[1, 2, 3]'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">repr</span>({<span class="string">"a"</span>: <span class="number">1</span>})
+<span class="result">"{'a': 1}"</span>
+<span class="prompt" aria-hidden="true"></span>texte = <span class="string">"Python\nJava"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">repr</span>(texte)
+<span class="result">"'Python\\nJava'"</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">ascii() : représentation avec caractères non ASCII échappés</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">ascii</span>(<span class="string">"café"</span>)
+<span class="result">"'caf\\xe9'"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ascii</span>(<span class="string">"élève"</span>)
+<span class="result">"'\\xe9l\\xe8ve'"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ascii</span>(<span class="string">"🐍 Python"</span>)
+<span class="result">"'\\U0001f40d Python'"</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ascii</span>([<span class="string">"é"</span>, <span class="string">"à"</span>, <span class="string">"ç"</span>])
+<span class="result">"['\\xe9', '\\xe0', '\\xe7']"</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">format() : formate une valeur</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"10"</span>) <span class="comment"># Complète avec des espaces par défaut</span>
+<span class="result">' 42'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"chat"</span>, <span class="string">"10"</span>)
+<span class="result">'chat '</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"&lt;10"</span>) <span class="comment"># Aligne à gauche</span>
+<span class="result">'Python '</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"&gt;10"</span>) <span class="comment"># Aligne à droite</span>
+<span class="result">' Python'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"^10"</span>) <span class="comment"># Aligne au centre</span>
+<span class="result">' Python '</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"*&lt;10"</span>)
+<span class="result">'Python****'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"*&gt;10"</span>)
+<span class="result">'****Python'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">"*^10"</span>)
+<span class="result">'**Python**'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">15</span>, <span class="string">"+"</span>)
+<span class="result">'+15'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(-<span class="number">15</span>, <span class="string">"+"</span>)
+<span class="result">'-15'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"05"</span>)
+<span class="result">'00042'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(-<span class="number">42</span>, <span class="string">"05"</span>)
+<span class="result">'-0042'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">123456789</span>, <span class="string">","</span>)
+<span class="result">'123,456,789'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">1234567890.1234</span>, <span class="string">"_"</span>)
+<span class="result">'1_234_567_890.1234'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">3.14159265</span>, <span class="string">".2f"</span>)
+<span class="result">'3.14'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">3.14159265</span>, <span class="string">".4f"</span>)
+<span class="result">'3.1416'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">15</span>, <span class="string">"f"</span>)
+<span class="result">'15.000000'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">12345</span>, <span class="string">"e"</span>)
+<span class="result">'1.234500e+04'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">123456</span>, <span class="string">"g"</span>)
+<span class="result">'123456'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">0.0000123</span>, <span class="string">"g"</span>)
+<span class="result">'1.23e-05'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"b"</span>)
+<span class="result">'101010'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"#b"</span>)
+<span class="result">'0b101010'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"o"</span>)
+<span class="result">'52'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">42</span>, <span class="string">"#o"</span>)
+<span class="result">'0o52'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">255</span>, <span class="string">"x"</span>)
+<span class="result">'ff'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">255</span>, <span class="string">"X"</span>)
+<span class="result">'FF'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">255</span>, <span class="string">"#x"</span>)
+<span class="result">'0xff'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">65</span>, <span class="string">"c"</span>)
+<span class="result">'A'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">8364</span>, <span class="string">"c"</span>)
+<span class="result">'€'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Python"</span>, <span class="string">".3"</span>)
+<span class="result">'Pyt'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="string">"Bonjour"</span>, <span class="string">".5"</span>)
+<span class="result">'Bonjo'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">12345.6789</span>, <span class="string">"*&gt;20,.2f"</span>)
+<span class="result">'***********12,345.68'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">255</span>, <span class="string">"#08x"</span>)
+<span class="result">'0x0000ff'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">255</span>, <span class="string">"#010X"</span>)
+<span class="result">'0X000000FF'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">format</span>(<span class="number">1234.567</span>, <span class="string">"+015.2f"</span>)
+<span class="result">'+0000001234.57'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">bin() : conversion d'un entier en binaire</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">2</span>)
+<span class="result">'0b10'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">10</span>)
+<span class="result">'0b1010'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">255</span>)
+<span class="result">'0b11111111'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(-<span class="number">10</span>)
+<span class="result">'-0b1010'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">42</span>)[<span class="number">2</span>:] <span class="comment"># Suppression du préfixe 0b</span>
+<span class="result">'101010'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">oct() : conversion d'un entier en octal</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(<span class="number">8</span>)
+<span class="result">'0o10'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(<span class="number">10</span>)
+<span class="result">'0o12'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(<span class="number">64</span>)
+<span class="result">'0o100'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(<span class="number">255</span>)
+<span class="result">'0o377'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(-<span class="number">10</span>)
+<span class="result">'-0o12'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">oct</span>(<span class="number">42</span>)[<span class="number">2</span>:] <span class="comment"># Suppression du préfixe 0o</span>
+<span class="result">'52'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">hex() : conversion d'un entier en hexadécimal</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(<span class="number">16</span>)
+<span class="result">'0x10'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(<span class="number">10</span>)
+<span class="result">'0xa'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(<span class="number">255</span>)
+<span class="result">'0xff'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(<span class="number">5495589</span>)
+<span class="result">'0x53db25'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(-<span class="number">42</span>)
+<span class="result">'-0x2a'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hex</span>(<span class="number">255</span>).<span class="function">upper</span>() <span class="comment"># Écriture en majuscules</span>
+<span class="result">'0XFF'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">eval() : évalue une expression Python</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"2 + 3"</span>)
+<span class="result">5</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"10 * 5"</span>)
+<span class="result">50</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"2 ** 8"</span>)
+<span class="result">256</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"'Bonjour' + ' ' + 'Python'"</span>)
+<span class="result">'Bonjour Python'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"len('Python')"</span>)
+<span class="result">6</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"x + 5"</span>) <span class="comment"># Utilisation d'une variable</span>
+<span class="result">15</span>
+<span class="prompt" aria-hidden="true"></span>variables = {<span class="string">"x"</span>: <span class="number">10</span>, <span class="string">"y"</span>: <span class="number">20</span>}
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(<span class="string">"x + y"</span>, variables)
+<span class="result">30</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">exec() : exécute dynamiquement du code Python</div> <pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">exec</span>(<span class="string">"x = 10"</span>)
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">exec</span>(<span class="string">"a = 5\nb = 3\nc = a + b"</span>)
+<span class="prompt" aria-hidden="true"></span>a ; b ; c
+<span class="result">5</span>
+<span class="result">3</span>
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">exec</span>(<span class="string">"""</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">for i in range(3):</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">    print(i)</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">"""</span>)
+<span class="result">0</span>
+<span class="result">1</span>
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">compile() : compile du code Python</div> <pre>
+<span class="prompt" aria-hidden="true"></span>code = <span class="function">compile</span>(<span class="string">"2 + 3"</span>, <span class="string">"&lt;string&gt;"</span>, <span class="string">"eval"</span>) <span class="comment"># Compilation en mode eval</span>
+<span class="prompt" aria-hidden="true"></span>code
+<span class="result">&lt;code object &lt;module&gt; at 0x71f5dd13c510, file "&lt;string&gt;", line 1&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">eval</span>(code)
+<span class="result">5</span>
+<span class="prompt" aria-hidden="true"></span>code = <span class="function">compile</span>(<span class="string">"x = 10\ny = 20\nz = x + y"</span>, <span class="string">"&lt;string&gt;"</span>, <span class="string">"exec"</span>) <span class="comment"># Compilation en mode exec</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">exec</span>(code)
+<span class="prompt" aria-hidden="true"></span>x ; y ; z
+<span class="result">10</span>
+<span class="result">20</span>
+<span class="result">30</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">super() : accède à la classe parente</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Animal</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, nom):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = nom
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Chien</span>(Animal):
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, nom, race):
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">super</span>().<span class="function">__init__</span>(nom)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.race = race
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>rex = <span class="function">Chien</span>(<span class="string">"Rex"</span>, <span class="string">"Labrador"</span>)
+<span class="prompt" aria-hidden="true"></span>rex.nom
+<span class="result">'Rex'</span>
+<span class="prompt" aria-hidden="true"></span>rex.race
+<span class="result">'Labrador'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">super</span>(Chien, rex).nom
+<span class="result">'Rex'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">@property et property() : getter, setter et deleter</div>
+
+<pre>
+<span class="prompt"></span><span class="comment"># 1. @property : getter et setter</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Valider une valeur lors de sa modification</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Produit</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, nom, prix):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = nom
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.prix = prix
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@property</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">prix</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="keyword">self</span>._prix
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@prix.setter</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">prix</span>(<span class="keyword">self</span>, valeur):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">if</span> valeur < <span class="number">0</span>:
+<span class="retur_line" aria-hidden="true"></span>            <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Prix invalide"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._prix = valeur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>produit = <span class="function">Produit</span>(<span class="string">"Pomme"</span>, <span class="number">2.90</span>)
+<span class="prompt"></span>produit.prix
+<span class="result">2.9</span>
+<span class="prompt"></span>produit.prix = <span class="number">1.90</span>
+<span class="prompt"></span>produit.prix
+<span class="result">1.9</span>
+<span class="prompt"></span><span class="comment"># 2. @property : ajouter un deleter</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Contrôler également la suppression d'un attribut</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Temperature</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, celsius):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.celsius = celsius
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@property</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">celsius</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="keyword">self</span>._celsius
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@celsius.setter</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">celsius</span>(<span class="keyword">self</span>, valeur):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">if</span> valeur < -<span class="number">273.15</span>:
+<span class="retur_line" aria-hidden="true"></span>            <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Température impossible"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._celsius = valeur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@celsius.deleter</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">celsius</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">del</span> <span class="keyword">self</span>._celsius
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>t = <span class="function">Temperature</span>(<span class="number">25</span>)
+<span class="prompt"></span>t.celsius
+<span class="result">25</span>
+<span class="prompt"></span><span class="keyword">del</span> t.celsius
+<span class="prompt"></span>t.celsius
+<span class="error">Traceback (most recent call last):</span>
+<span class="error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">AttributeError: 'Temperature' object has no attribute '_celsius'</span>
+<span class="prompt"></span><span class="comment"># 3. @property : propriété calculée en lecture seule</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Calculer une valeur à partir d'autres attributs</span>
+<span class="prompt aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Cercle</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, rayon):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.rayon = rayon
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@property</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">aire</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="number">3.14159</span> * <span class="keyword">self</span>.rayon ** <span class="number">2</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>c = <span class="function">Cercle</span>(<span class="number">5</span>)
+<span class="prompt"></span>c.aire
+<span class="result">78.53975</span>
+<span class="prompt"></span>c.rayon = <span class="number">10</span>
+<span class="prompt"></span>c.aire
+<span class="result">314.159</span>
+<span class="prompt"></span>c.aire = <span class="number">50</span>
+<span class="error">Traceback (most recent call last):</span>
+<span class="error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">AttributeError: property 'aire' of 'Cercle' object has no setter</span>
+<span class="prompt"></span><span class="comment"># 4. property() : définir une propriété sans décorateur</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Les méthodes getter, setter et deleter sont passées en arguments</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">CompteBancaire</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, solde):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._solde = solde
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">get_solde</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="keyword">self</span>._solde
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">set_solde</span>(<span class="keyword">self</span>, valeur):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">if</span> valeur < <span class="number">0</span>:
+<span class="retur_line" aria-hidden="true"></span>            <span class="keyword">raise</span> <span class="function">ValueError</span>(<span class="string">"Solde insuffisant"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._solde = valeur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">del_solde</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">del</span> <span class="keyword">self</span>._solde
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    solde = <span class="function">property</span>(
+<span class="retur_line" aria-hidden="true"></span>        get_solde,
+<span class="retur_line" aria-hidden="true"></span>        set_solde,
+<span class="retur_line" aria-hidden="true"></span>        del_solde,
+<span class="retur_line" aria-hidden="true"></span>        <span class="string">"Solde du compte bancaire"</span>
+<span class="retur_line" aria-hidden="true"></span>    )
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>compte = <span class="function">CompteBancaire</span>(<span class="number">500</span>)
+<span class="prompt"></span>compte.solde
+<span class="result">500</span>
+<span class="prompt"></span>compte.solde = <span class="number">750</span>
+<span class="prompt"></span>compte.solde
+<span class="result">750</span>
+<span class="prompt"></span>CompteBancaire.solde.__doc__
+<span class="result">'Solde du compte bancaire'</span>
+<span class="prompt"></span><span class="keyword">del</span> compte.solde
+<span class="prompt"></span><span class="comment"># 5. property() : utiliser les arguments nommés</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Définir une propriété calculée en lecture seule</span>
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Rectangle</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, largeur, hauteur):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._largeur = largeur
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>._hauteur = hauteur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">calculer_aire</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> <span class="keyword">self</span>._largeur * <span class="keyword">self</span>._hauteur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    aire = <span class="function">property</span>(
+<span class="retur_line" aria-hidden="true"></span>        fget=calculer_aire,
+<span class="retur_line" aria-hidden="true"></span>        doc=<span class="string">"Aire du rectangle (lecture seule)"</span>
+<span class="retur_line" aria-hidden="true"></span>    )
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>r = <span class="function">Rectangle</span>(<span class="number">5</span>, <span class="number">3</span>)
+<span class="prompt"></span>r.aire
+<span class="result">15</span>
+<span class="prompt"></span>Rectangle.aire.__doc__
+<span class="result">'Aire du rectangle (lecture seule)'</span>
+<span class="prompt"></span>r.aire = <span class="number">50</span>
+<span class="error">Traceback (most recent call last):</span>
+<span class="error">  File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="error">AttributeError: property 'aire' of 'Rectangle' object has no setter</span>
+</pre>
+</div>
+
+
+
+<div class="code-block">
+
+<div class="code-title">classmethod() : méthode de classe et constructeur alternatif</div>
+
+<pre>
+<span class="prompt"></span><span class="comment"># 1. Méthode de classe avec un décorateur</span>
+<span class="prompt"></span><span class="comment"># @classmethod transmet automatiquement la classe à la méthode (cls)</span>
+<span class="prompt"></span><span class="keyword">class</span> <span class="function">Personne</span>:
+<span class="retur_line" aria-hidden="true"></span>    population = <span class="number">0</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, nom):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = nom
+<span class="retur_line" aria-hidden="true"></span>        Personne.population += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@classmethod</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">nombre_personnes</span>(cls):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> cls.population
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span><span class="function">Personne</span>(<span class="string">"Alice"</span>)
+<span class="prompt"></span><span class="function">Personne</span>(<span class="string">"Bob"</span>)
+<span class="prompt"></span>Personne.<span class="function">nombre_personnes</span>()
+<span class="result">2</span>
+<span class="prompt"></span><span class="comment"># Une méthode de classe peut aussi être appelée depuis une instance</span>
+<span class="prompt"></span>p = <span class="function">Personne</span>(<span class="string">"Charlie"</span>)
+<span class="prompt"></span>p.<span class="function">nombre_personnes</span>()
+<span class="result">3</span>
+<span class="prompt"></span><span class="comment"># 2. Méthode de classe sans décorateur</span>
+<span class="prompt"></span><span class="comment"># classmethod() permet d'obtenir le même résultat</span>
+<span class="prompt"></span><span class="keyword">class</span> <span class="function">Animal</span>:
+<span class="retur_line" aria-hidden="true"></span>    especes = <span class="number">0</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, nom):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = nom
+<span class="retur_line" aria-hidden="true"></span>        Animal.especes += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">nombre_especes</span>(cls):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> cls.especes
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    nombre_especes = <span class="function">classmethod</span>(nombre_especes)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span><span class="function">Animal</span>(<span class="string">"Chat"</span>)
+<span class="prompt"></span><span class="function">Animal</span>(<span class="string">"Chien"</span>)
+<span class="prompt"></span>Animal.<span class="function">nombre_especes</span>()
+<span class="result">2</span>
+<span class="prompt"></span><span class="comment"># 3. @classmethod : constructeur alternatif</span>
+<span class="prompt"></span><span class="comment"># Créer un objet à partir d'une chaîne de caractères</span>
+<span class="prompt"></span><span class="keyword">class</span> <span class="function">Date</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, jour, mois, annee):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.jour = jour
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.mois = mois
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.annee = annee
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@classmethod</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">depuis_texte</span>(cls, texte):
+<span class="retur_line" aria-hidden="true"></span>        jour, mois, annee = <span class="function">map</span>(<span class="function">int</span>, texte.<span class="function">split</span>(<span class="string">"/"</span>))
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> cls(jour, mois, annee)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>d = Date.<span class="function">depuis_texte</span>(<span class="string">"27/08/2026"</span>)
+<span class="prompt"></span>d.jour
+<span class="result">27</span>
+<span class="prompt"></span>d.mois
+<span class="result">8</span>
+<span class="prompt"></span>d.annee
+<span class="result">2026</span>
+<span class="prompt"></span><span class="comment"># 4. classmethod() : constructeur alternatif sans décorateur</span>
+<span class="prompt"></span><span class="comment"># Même fonctionnement avec la syntaxe explicite</span>
+<span class="prompt"></span><span class="keyword">class</span> <span class="function">Utilisateur</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, prenom, nom):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.prenom = prenom
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = nom
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">depuis_email</span>(cls, email):
+<span class="retur_line" aria-hidden="true"></span>        prenom, domaine = email.<span class="function">split</span>(<span class="string">"@"</span>)
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> cls(prenom, domaine.<span class="function">split</span>(<span class="string">"."</span>)[<span class="number">0</span>])
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    depuis_email = <span class="function">classmethod</span>(depuis_email)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>u = Utilisateur.<span class="function">depuis_email</span>(<span class="string">"alice@example.com"</span>)
+<span class="prompt"></span>u.prenom
+<span class="result">'alice'</span>
+<span class="prompt"></span>u.nom
+<span class="result">'example'</span>
+</pre>
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">staticmethod() : méthode statique et fonction indépendante</div>
+
+<pre>
+<span class="prompt"></span><span class="comment"># 1. @staticmethod : utiliser un décorateur</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Une méthode statique ne reçoit ni self ni cls automatiquement</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Maths</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">@staticmethod</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">addition</span>(a, b):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> a + b
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Une méthode statique peut être appelée sans créer d'instance</span>
+<span class="prompt"></span>Maths.<span class="function">addition</span>(<span class="number">10</span>, <span class="number">5</span>)
+<span class="result">15</span>
+<span class="prompt"></span>m = <span class="function">Maths</span>()
+<span class="prompt"></span>m.<span class="function">addition</span>(<span class="number">3</span>, <span class="number">4</span>)
+<span class="result">7</span>
+<span class="prompt"></span><span class="comment"># 2. staticmethod() : définir une méthode sans décorateur</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># La fonction est transformée explicitement en méthode statique</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Convertisseur</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">euros_en_dollars</span>(euros):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> euros * <span class="number">1.10</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    euros_en_dollars = <span class="function">staticmethod</span>(euros_en_dollars)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt"></span>Convertisseur.<span class="function">euros_en_dollars</span>(<span class="number">100</span>)
+<span class="result">110.00000000000001</span>
+</pre>
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">help() : affiche la documentation</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">help</span>(<span class="function">print</span>)
+<span class="result">Help on built-in function print in module builtins:</span>
+<span class="result">print(...)</span>
+<span class="result">    Prints the values to a stream, or to sys.stdout by default.</span>
+<span class="result">      ...</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">help</span>(<span class="function">str</span>)
+<span class="result">
+Help on class str in module builtins:
+
+class str(object)
+ |  str(object='') -> str
+ |  str(bytes_or_buffer[, encoding[, errors]]) -> str
+ |
+ |  Create a new string object from the given object. If encoding or
+ |  errors is specified, then the object must expose a data buffer
+ |  that will be decoded using the given encoding and error handler.
+ |    ...
+ |
+ |  Methods defined here:
+ |
+ |  __add__(self, value, /)
+ |      Return self+value.
+ |    ...
+</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">help</span>(<span class="string">"modules"</span>)
+<span class="result">
+Please wait a moment while I gather a list of all available modules...
+  ...</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">dir() : retourne les noms définis pour un objet</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">dir</span>(<span class="string">"Python"</span>)
+<span class="result">['__add__', '__class__', '__contains__', ..., 'upper', 'zfill']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dir</span>([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+<span class="result">['__add__', '__class__', ..., 'append', 'clear', 'copy', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dir</span>()
+<span class="result">['__builtins__', '__doc__', '__name__', ...]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">dir</span>(<span class="boolean">None</span>)
+<span class="result">['__bool__', '__class__', '__delattr__', ...]</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">vars() : retourne le dictionnaire des attributs</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> <span class="function">Personne</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.nom = <span class="string">"Alice"</span>
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">self</span>.age = <span class="number">20</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>p = <span class="function">Personne</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">vars</span>(p)
+<span class="result">{'nom': 'Alice', 'age': 20}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">vars</span>(Personne)
+<span class="result">{'__module__': '__main__', '__init__': &lt;function ...&gt;, ...}</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">vars</span>()
+<span class="result">{'p': &lt;__main__.Personne object at ...&gt;, ...}</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">callable() : indique si un objet est appelable</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="function">print</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="function">len</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="function">str</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="number">42</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="string">"Python"</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">callable</span>(<span class="keyword">lambda</span> x: x * <span class="number">2</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">breakpoint() : déclenche le débogueur</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span>y = <span class="number">20</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">breakpoint</span>()
+<span class="result">&gt;&gt;&gt; p x</span>
+<span class="result">10</span>
+<span class="result">&gt;&gt;&gt; p y</span>
+<span class="result">20</span>
+<span class="result">&gt;&gt;&gt; c</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">copyright() : informations de copyright</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">copyright</span>()
+<span class="result">Copyright (c) Python Software Foundation.</span>
+<span class="result">All Rights Reserved.</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">credits() : crédits du projet Python</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">credits</span>()
+<span class="result">Thanks to the Python community and contributors!</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">license() : affiche la licence Python</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">license</span>()
+<span class="result">Type license() to see the full license text.</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">chr() : convertit un point de code Unicode en caractère</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="number">65</span>)
+<span class="result">'A'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="number">97</span>)
+<span class="result">'a'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="number">233</span>)
+<span class="result">'é'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="number">8364</span>)
+<span class="result">'€'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="number">128512</span>)
+<span class="result">'😀'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">range() : crée une séquence immuable d'entiers</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">range</span>(<span class="number">5</span>)
+<span class="result">range(0, 5)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">range</span>(<span class="number">5</span>))
+<span class="result">[0, 1, 2, 3, 4]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">range</span>(<span class="number">2</span>, <span class="number">7</span>))
+<span class="result">[2, 3, 4, 5, 6]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">range</span>(<span class="number">0</span>, <span class="number">10</span>, <span class="number">2</span>))
+<span class="result">[0, 2, 4, 6, 8]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="function">range</span>(<span class="number">10</span>, <span class="number">0</span>, -<span class="number">2</span>))
+<span class="result">[10, 8, 6, 4, 2]</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(<span class="function">range</span>(<span class="number">1000000</span>))
+<span class="result">1000000</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">globals() : dictionnaire de l'espace de noms global</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>nom = <span class="string">"Alice"</span>
+<span class="prompt" aria-hidden="true"></span>age = <span class="number">20</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">globals</span>()[<span class="string">"nom"</span>]
+<span class="result">'Alice'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">globals</span>()[<span class="string">"age"</span>]
+<span class="result">20</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">globals</span>()[<span class="string">"ville"</span>] = <span class="string">"Paris"</span>
+<span class="prompt" aria-hidden="true"></span>ville
+<span class="result">'Paris'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">locals() : dictionnaire de l'espace de noms local</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> <span class="function">exemple</span>():
+<span class="retur_line" aria-hidden="true"></span>    x = <span class="number">10</span>
+<span class="retur_line" aria-hidden="true"></span>    y = <span class="number">20</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">return</span> <span class="function">locals</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">exemple</span>()
+<span class="result">{'x': 10, 'y': 20}</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">memoryview() : crée une vue mémoire sans copier les données</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>donnees = <span class="function">bytearray</span>([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>])
+<span class="prompt" aria-hidden="true"></span>vue = <span class="function">memoryview</span>(donnees)
+<span class="prompt" aria-hidden="true"></span>vue[<span class="number">0</span>]
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span>vue[<span class="number">1</span>] = <span class="number">99</span>
+<span class="prompt" aria-hidden="true"></span>donnees
+<span class="result">bytearray(b'\n\x63\x1e')</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">len</span>(vue)
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bytes</span>(vue)
+<span class="result">b'\n\x63\x1e'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+
+<div class="code-title">object() : crée une nouvelle instance de l'objet de base</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>obj = <span class="function">object</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">type</span>(obj)
+<span class="result">&lt;class 'object'&gt;</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(obj, <span class="function">object</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">str</span>(obj)
+<span class="result">'&lt;object object at 0x...&gt;'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">repr</span>(obj)
+<span class="result">'&lt;object object at 0x...&gt;'</span>
+<span class="prompt" aria-hidden="true"></span>obj2 = <span class="function">object</span>()
+<span class="prompt" aria-hidden="true"></span>obj == obj2
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>obj is obj
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">hash</span>(obj)
+<span class="result">...</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">ord() : retourne le point de code Unicode d'un caractère</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"A"</span>)
+<span class="result">65</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"a"</span>)
+<span class="result">97</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"0"</span>)
+<span class="result">48</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"€"</span>)
+<span class="result">8364</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"é"</span>)
+<span class="result">233</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"🐍"</span>)
+<span class="result">128013</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">chr</span>(<span class="function">ord</span>(<span class="string">"A"</span>))
+<span class="result">'A'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"AB"</span>)
+<span class="error">Traceback (most recent call last):</span>
+<span class="error">TypeError: ord() expected a character, but string of length 2 found</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">slice() : crée un objet représentant une tranche</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>s = <span class="function">slice</span>(<span class="number">5</span>)
+<span class="prompt" aria-hidden="true"></span>s
+<span class="result">slice(None, 5, None)</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">list</span>(<span class="string">"Python"</span>)[s]
+<span class="result">['P', 'y', 't', 'h', 'o']</span>
+<span class="prompt" aria-hidden="true"></span>s = <span class="function">slice</span>(<span class="number">1</span>, <span class="number">5</span>)
+<span class="prompt" aria-hidden="true"></span>s
+<span class="result">slice(1, 5, None)</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"Python"</span>[s]
+<span class="result">'ytho'</span>
+<span class="prompt" aria-hidden="true"></span>s = <span class="function">slice</span>(<span class="number">0</span>, <span class="number">6</span>, <span class="number">2</span>)
+<span class="prompt" aria-hidden="true"></span><span class="string">"Python"</span>[s]
+<span class="result">'Pto'</span>
+<span class="prompt" aria-hidden="true"></span>s = <span class="function">slice</span>(-<span class="number">1</span>, -<span class="number">7</span>, -<span class="number">1</span>)
+<span class="prompt" aria-hidden="true"></span><span class="string">"Python"</span>[s]
+<span class="result">'nohtyP'</span>
+<span class="prompt" aria-hidden="true"></span>texte = <span class="string">"ABCDEFGHIJ"</span>
+<span class="prompt" aria-hidden="true"></span>debut = <span class="number">2</span>
+<span class="prompt" aria-hidden="true"></span>fin = <span class="number">8</span>
+<span class="prompt" aria-hidden="true"></span>pas = <span class="number">2</span>
+<span class="prompt" aria-hidden="true"></span>texte[<span class="function">slice</span>(debut, fin, pas)]
+<span class="result">'CEG'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">aiter() : retourne l'itérateur asynchrone associé à un objet</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Compteur:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(self, maximum):
+<span class="retur_line" aria-hidden="true"></span>        self.maximum = maximum
+<span class="retur_line" aria-hidden="true"></span>        self.valeur = <span class="number">0</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__aiter__</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> self
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">async def</span> <span class="function">__anext__</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">if</span> self.valeur &gt;= self.maximum:
+<span class="retur_line" aria-hidden="true"></span>            <span class="keyword">raise</span> <span class="function">StopAsyncIteration</span>
+<span class="retur_line" aria-hidden="true"></span>        valeur = self.valeur
+<span class="retur_line" aria-hidden="true"></span>        self.valeur += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> valeur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>compteur = <span class="function">Compteur</span>(<span class="number">3</span>)
+<span class="prompt" aria-hidden="true"></span>it = <span class="function">aiter</span>(compteur)
+<span class="prompt" aria-hidden="true"></span>it <span class="comment"># Retourne l'itérateur asynchrone</span>
+<span class="result">&lt;__main__.Compteur object at 0x...&gt;</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">anext() : retourne l'élément suivant d'un itérateur asynchrone</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> Compteur:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        self.valeur = <span class="number">0</span>
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">def</span> <span class="function">__aiter__</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> self
+<span class="retur_line" aria-hidden="true"></span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">async def</span> <span class="function">__anext__</span>(self):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">if</span> self.valeur &gt;= <span class="number">3</span>:
+<span class="retur_line" aria-hidden="true"></span>            <span class="keyword">raise</span> <span class="function">StopAsyncIteration</span>
+<span class="retur_line" aria-hidden="true"></span>        valeur = self.valeur
+<span class="retur_line" aria-hidden="true"></span>        self.valeur += <span class="number">1</span>
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">return</span> valeur
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">async def</span> <span class="function">demo</span>():
+<span class="retur_line" aria-hidden="true"></span>    it = <span class="function">aiter</span>(<span class="function">Compteur</span>())
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="keyword">await</span> <span class="function">anext</span>(it))
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="keyword">await</span> <span class="function">anext</span>(it))
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="keyword">await</span> <span class="function">anext</span>(it))
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> asyncio
+<span class="prompt" aria-hidden="true"></span>asyncio.<span class="function">run</span>(<span class="function">demo</span>())
+<span class="result">0</span>
+<span class="result">1</span>
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Avec une valeur par défaut</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">async def</span> <span class="function">demo_fin</span>():
+<span class="retur_line" aria-hidden="true"></span>    it = <span class="function">aiter</span>(<span class="function">Compteur</span>())
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> <span class="function">anext</span>(it)
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> <span class="function">anext</span>(it)
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">await</span> <span class="function">anext</span>(it)
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="keyword">await</span> <span class="function">anext</span>(it, <span class="string">"Fin"</span>))
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>asyncio.<span class="function">run</span>(<span class="function">demo_fin</span>())
+<span class="result">Fin</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">__import__() : importe dynamiquement un module</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>math = <span class="function">__import__</span>(<span class="string">"math"</span>)
+<span class="prompt" aria-hidden="true"></span>math.<span class="function">sqrt</span>(<span class="number">25</span>)
+<span class="result">5.0</span>
+<span class="prompt" aria-hidden="true"></span>math.pi
+<span class="result">3.141592653589793</span>
+<span class="prompt" aria-hidden="true"></span>json = <span class="function">__import__</span>(<span class="string">"json"</span>)
+<span class="prompt" aria-hidden="true"></span>json.<span class="function">dumps</span>({<span class="string">"nom"</span>: <span class="string">"Alice"</span>})
+<span class="result">'{"nom": "Alice"}'</span>
+<span class="prompt" aria-hidden="true"></span>module = <span class="function">__import__</span>(<span class="string">"datetime"</span>)
+<span class="prompt" aria-hidden="true"></span>module.datetime.<span class="function">now</span>()
+<span class="result">datetime.datetime(...)</span>
+<span class="prompt" aria-hidden="true"></span>os = <span class="function">__import__</span>(<span class="string">"os"</span>)
+<span class="prompt" aria-hidden="true"></span>os.<span class="function">getcwd</span>()
+<span class="result">'...'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Import avec fromlist</span>
+<span class="prompt" aria-hidden="true"></span>sqrt = <span class="function">__import__</span>(<span class="string">"math"</span>, fromlist=[<span class="string">"sqrt"</span>]).sqrt
+<span class="prompt" aria-hidden="true"></span>sqrt(<span class="number">81</span>)
+<span class="result">9.0</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">__import__() : paramètres globals, locals, fromlist et level</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> math
+<span class="prompt" aria-hidden="true"></span>module = <span class="function">__import__</span>(<span class="string">"math"</span>, <span class="function">globals</span>(), <span class="function">locals</span>(), [], <span class="number">0</span>)
+<span class="prompt" aria-hidden="true"></span>module
+<span class="result">&lt;module 'math' (built-in)&gt;</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># fromlist permet de récupérer directement un sous-module ou attribut</span>
+<span class="prompt" aria-hidden="true"></span>module = <span class="function">__import__</span>(<span class="string">"os.path"</span>, fromlist=[<span class="string">"exists"</span>])
+<span class="prompt" aria-hidden="true"></span>module.<span class="function">exists</span>(<span class="string">"test.txt"</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># level=0 : import absolu</span>
+<span class="prompt" aria-hidden="true"></span>math = <span class="function">__import__</span>(<span class="string">"math"</span>, level=<span class="number">0</span>)
+<span class="prompt" aria-hidden="true"></span>math.<span class="function">factorial</span>(<span class="number">5</span>)
+<span class="result">120</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+
+<div class="code-title">Combinaison de object(), ord() et slice()</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span>obj = <span class="function">object</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">isinstance</span>(obj, <span class="function">object</span>)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>texte = <span class="string">"Python"</span>
+<span class="prompt" aria-hidden="true"></span>partie = texte[<span class="function">slice</span>(<span class="number">0</span>, <span class="number">3</span>)]
+<span class="prompt" aria-hidden="true"></span>partie
+<span class="result">'Pyt'</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>codes = [<span class="function">ord</span>(caractere) <span class="keyword">for</span> caractere <span class="keyword">in</span> partie]
+<span class="prompt" aria-hidden="true"></span>codes
+<span class="result">[80, 121, 116]</span>
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span>texte[<span class="function">slice</span>(<span class="number">1</span>, <span class="number">6</span>, <span class="number">2</span>)]
+<span class="result">'yhn'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+
+</div>
+
+
+<div class="code-block">
+<div class="code-title">📁 Les fichiers en python</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ouvrir un fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>) <span class="comment"># Ouvre "test.txt" en mode lecture ("r" par défaut)</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>() <span class="comment"># Ferme le fichier</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ouvrir en mode lecture</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>) <span class="comment"># "r" = read = lecture</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ouvrir en mode écriture</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>) <span class="comment"># "w" = write = écriture</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># ⚠️ Le contenu précédent du fichier est supprimé !</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ouvrir en mode ajout</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"a"</span>) <span class="comment"># "a" = append = ajouter à la fin du fichier</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Le contenu existant est conservé</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ouvrir en mode lecture + écriture</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r+"</span>) <span class="comment"># "r+" = lire ET écrire</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Le fichier doit déjà exister</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Créer un fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"nouveau.txt"</span>, <span class="string">"w"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Si le fichier n'existe pas il est crée automatiquement.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Encodage utf-8</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="comment"># Permet de gérer correctement les accents :</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># é, è, ê, à, ç, etc.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Lire tout le fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>contenu = fichier.<span class="function">read</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(contenu)
+<span class="result">Ceci est le contenu de mon fichier.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Lire seulement une partie</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>contenu = fichier.<span class="function">read</span>(<span class="number">10</span>) <span class="comment"># Lit les 10 premiers caractères</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(contenu)
+<span class="result">Ceci est l</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Lire une seule ligne</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>ligne = fichier.<span class="function">readline</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(ligne)
+<span class="result">Ceci est le contenu de une seule ligne.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Lire plusieurs lignes</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>ligne1 = fichier.<span class="function">readline</span>()
+<span class="prompt" aria-hidden="true"></span>ligne2 = fichier.<span class="function">readline</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(ligne1)
+<span class="result">Ceci est le contenu de la premiere ligne.</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(ligne2)
+<span class="result">Ceci est le contenu de la deuxieme ligne.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Lires toutes les lignes</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>lignes = fichier.<span class="function">readlines</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(lignes)
+<span class="result">['Ceci est le contenu de la premiere ligne.\n', 'Ceci est le contenu de la deuxieme ligne.']</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Parcourir les lignes une pas une</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="keyword">for</span> ligne <span class="keyword">in</span> fichier:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(ligne)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Ceci est le contenu de la premiere ligne.
+Ceci est le contenu de la deuxieme ligne.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Écrir dans un fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">write</span>(<span class="string">"Bonjour !"</span>)
+<span class="result">9</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Le fichier contient maintenant : Bonjour !</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Écrir plusieurs lignes</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">write</span>(<span class="string">"Bonjour\n"</span>)
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">write</span>(<span class="string">"Comment ça va ?\n"</span>)
+<span class="result">16</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">write</span>(<span class="string">"Au revoir !\n"</span>)
+<span class="result">12</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Ajouter du texte</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"a"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">write</span>(<span class="string">"Nouvelle ligne\n"</span>)
+<span class="result">15</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># "a" ajoute le texte à la fin sans suprimer le précédent.</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Écrire une iste de ligne</span>
+<span class="prompt" aria-hidden="true"></span>lignes = [
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">"Bonjour\n"</span>,
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">"Python est génial\n"</span>,
+<span class="retur_line" aria-hidden="true"></span>    <span class="string">"Fin du fichier\n"</span>
+<span class="retur_line" aria-hidden="true"></span>]
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">writelines</span>(lignes)
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Utiliser with</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">with</span> <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> fichier:
+<span class="retur_line" aria-hidden="true"></span>    contenu = fichier.<span class="function">read</span>()
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(contenu)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Ceci est le contenu de mon fichier.</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Pas besoin de fichier.close() Python ferme automatiquement le fichier.</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># C'est plus sécurisé.</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Vérifier si le fichier est fermé</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">close</span>d)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">close</span>d)
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Connaitre le mode d'ouverture du fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.mode)
+<span class="result">r</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Connaître le nom du fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"text.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.name)
+<span class="result">text.txt</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Revenir au début du fichier</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">read</span>())
+<span class="result">Ceci est le contenu de mon fichier.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">seek</span>(<span class="number">0</span>) <span class="comment"># Revient au début du fichier</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">read</span>())
+<span class="result">Ceci est le contenu de mon fichier.</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Connaître la position actuelle du curseur</span>
+<span class="prompt" aria-hidden="true"></span>fichier = <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">tell</span>())
+<span class="result">0</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">read</span>(<span class="number">5</span>)
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(fichier.<span class="function">tell</span>())
+<span class="result">5</span>
+<span class="prompt" aria-hidden="true"></span>fichier.<span class="function">close</span>()
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Vérifier si un fichier existe</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(os.path.exists(<span class="string">"test.txt"</span>))
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Suprimmer un fichier</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span>os.<span class="function">remove</span>(<span class="string">"test.txt"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Renommer un fichier</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span>os.<span class="function">rename</span>(<span class="string">"test.txt"</span>, <span class="string">"nouveau_nom.txt"</span>)
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Créer un dossier</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span>os.mkdir("mon_dossier")
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Voir le contenu d'un dossier</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span><span class="function">print</span>(os.<span class="function">listdir</span>(<span class="string">"."</span>))
+<span class="result">['mon_dossier', 'test.txt', 'nouveau_nom.txt']</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Gérer les erreurs</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">try</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">with</span> <span class="function">open</span>(<span class="string">"test.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> fichier:
+<span class="retur_line" aria-hidden="true"></span>        contenu = fichier.<span class="function">read</span>()
+<span class="retur_line" aria-hidden="true"></span>        <span class="function">print</span>(contenu)
+<span class="retur_line" aria-hidden="true"></span><span class="keyword">except</span> FileNotFoundError:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(<span class="string">"Le fichier n'existe pas."</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="result">Le fichier n'existe pas.</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+</div>

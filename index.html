@@ -1,291 +1,190 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-  <meta name="description" content="Dictionnaire de python. Cherchez ? Trouvez !"/>
-  <meta charset="utf-8">
-  <meta name="google-site-verification" content="U6sedlffHQLWnHdPjkgo3ilcoA9vCjtu2Ma56R9C1Rk" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Python</title>
+    <link rel="stylesheet" href="style.css">
 
-  <title>dico–python</title>
-
-  <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+    
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://paulkrouki-creator.github.io/dico-python/">
 </head>
 
 <body>
-  <!-- =========================
-       OPTIONS
-  ========================== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Guide Python</h1>
+            </div>
+            <div class="search-container">
 
-  <div class="options">
+                <!-- Barre de recherche -->
+                <div class="search-bar">
 
-    <label id="whole-word_only">
-      <input type="checkbox" id="whole-word-only" />
-      Mots entiers uniquement
-    </label>
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Rechercher dans le guide..."
+                        autocomplete="off"
+                        aria-label="Rechercher dans le guide"
+                    >
 
-    <label id="respecter">
-      <input type="checkbox" id="respect-accents" />
-      respecter accents et diacritique
-    </label>
+                    <button class="search-btn" id="searchBtn">
+                        Chercher
+                    </button>
 
-  </div>
+                </div>
 
-  <!-- =========================
-       LAYOUT PRINCIPAL
-  ========================== -->
+                <!-- Suggestions automatiques de recherche -->
+                <div
+                    class="search-suggestions"
+                    id="searchSuggestions"
+                    hidden
+                    role="listbox"
+                    aria-label="Anciennes recherches correspondantes"
+                >
+                </div>
 
-  <div class="layout">
 
-    <!-- =========================
-         GENERAL
-    ========================== -->
+                <!-- Informations sur les résultats -->
+                <span class="search-info" id="searchInfo"></span>
 
-    <div class="panel">
+                <!-- Navigation clavier -->
+                <div class="nav-hint">
+                    <span class="key">↑</span>
+                    <span class="key">↓</span>
+                    pour naviguer
+                </div>
 
-      <div class="search-message" id="message-general"></div>
 
-      <div id="rechercher_generalement" class="search-bar">
+            </div>
 
-        <input
-          type="text"
-          id="searchInput-general"
-          spellcheck="true"
-          placeholder="Chercher généralement"
-          autocomplete="off"
-        />
+        </div>
+    </header>
 
-        <button id="searchButton-general">
-          Chercher
-        </button>
+    <main class="container" id="content">
+        <!-- Colonne 1: Explications générales -->
+        <div class="column col-1"></div>
 
-        <span class="counter" id="counter-general"></span>
+        <!-- Colonne 2: Définitions -->
+        <div class="column col-2"></div>
 
-      </div>
+        <!-- Colonne 3: Exemples de code -->
+        <section class="column col-3"></section>
+    </main>
 
-      <div id="general"></div>
 
-    </div>
+    <div class="scroll-indicator" id="scrollIndicator">↑ ↓ pour naviguer entre les résultats</div>
 
-    <!-- =========================
-         DEFINITIONS
-    ========================== -->
+    <div id="info-errone">⚠️ Il est possible que certaines informations soient erronées.</div>
+    
+    <script src="load_files.js"></script>
+    <script src="search_rapid.js"></script>
+    <script src="select.js"></script>
+    <script>
+    document.addEventListener('wheel', function(event) {
 
-    <div class="panel">
+        // Le zoom fonctionne uniquement avec Ctrl + molette
+        if (!event.ctrlKey) return;
 
-      <div class="search-message" id="message-definitions"></div>
+        const codeBlock = event.target.closest('.code-block');
 
-      <div id="rechercher_definition" class="search-bar">
+        // Pas au-dessus d'un code-block
+        if (!codeBlock) return;
 
-        <input
-          type="text"
-          id="searchInput-definitions"
-          spellcheck="true"
-          placeholder="Chercher une définition"
-          autocomplete="off"
-        />
+        const pre = codeBlock.querySelector('pre');
 
-        <button id="searchButton-definitions">
-          Chercher
-        </button>
+        if (!pre) return;
 
-        <span class="counter" id="counter-definitions"></span>
+        // Empêche le scroll de la colonne
+        event.preventDefault();
+        event.stopPropagation();
 
-      </div>
+        let currentSize = parseFloat(
+            getComputedStyle(pre).fontSize
+        );
 
-      <div id="definitions"></div>
+        const step = 1;
+        const minSize = 8;
+        const maxSize = 24;
 
-    </div>
-
-    <!-- =========================
-         CODE
-    ========================== -->
-
-    <div class="panel", id="code-panel">
-
-      <div class="search-message" id="message-code"></div>
-
-      <div id="rechercher_exemple" class="search-bar">
-
-        <input
-          type="text"
-          id="searchInput-code"
-          spellcheck="true"
-          placeholder="Chercher un exemple"
-          autocomplete="off"
-        />
-
-        <button id="searchButton-code">
-          Chercher
-        </button>
-
-        <span class="counter" id="counter-code"></span>
-
-      </div>
-
-      <div id="code"></div>
-
-    </div>
-
-  </div>
-  
-  <div id="info-errone" >
-
-  ⚠️ Il est possible que certaines informations soient erronées.</div>
-
-  <!-- =========================
-       JAVASCRIPT
-  ========================== -->
-
-  <script>
-
-    // =========================
-    // CHARGEMENT GENERAL.HTML
-    // =========================
-
-    document.addEventListener("DOMContentLoaded", async () => {
-
-      try {
-
-        const response = await fetch("general.html");
-
-        if (!response.ok) {
-          throw new Error("Fichier introuvable ou erreur de chargement.");
+        if (event.deltaY > 0) {
+            // Ctrl + molette vers le bas → réduire
+            currentSize -= step;
+        } else {
+            // Ctrl + molette vers le haut → agrandir
+            currentSize += step;
         }
 
-        const htmlContent = await response.text();
+        currentSize = Math.max(
+            minSize,
+            Math.min(maxSize, currentSize)
+        );
 
-        document.getElementById("general").innerHTML = htmlContent;
+        pre.style.fontSize = `${currentSize}px`;
 
-      } catch (error) {
+    }, { passive: false });
+    </script>
 
-        console.error("Erreur :", error);
+    <script>
+        async function rechercheRapide(texte, numeroColonne) {
+            const input = document.getElementById("searchInput");
+            const button = document.getElementById("searchBtn");
 
-        document.getElementById("general").innerHTML =
-          `<p style="color:red;">Erreur : ${error.message}</p>`;
-      }
-    });
+            if (!input || !button) return;
 
-    // =========================
-    // CHARGEMENT DEFINITIONS
-    // =========================
+            input.value = texte;
+            button.click();
 
-    document.addEventListener("DOMContentLoaded", async () => {
+            // Sélecteurs des trois colonnes
+            const colonnes = {
+                1: '.column.col-1',
+                2: '.column.col-2',
+                3: '.column.col-3'
+            };
 
-      try {
+            const selecteurCible = colonnes[numeroColonne];
+            if (!selecteurCible) {
+                console.error("Le paramètre de colonne doit être 1, 2 ou 3.");
+                return;
+            }
 
-        const response = await fetch("definitions.html");
+            // Fonction utilitaire pour la pause de 0.1s (100ms)
+            const attendre = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-        if (!response.ok) {
-          throw new Error("Fichier introuvable ou erreur de chargement.");
-        }
+            // Sécurité : limite d'itérations pour éviter une boucle infinie si aucun résultat n'est dans cette colonne
+            let tentatives = 0;
+            const maxTentatives = 300; 
 
-        const htmlContent = await response.text();
+            while (tentatives < maxTentatives) {
+                // Vérifie si l'élément actif (<mark class="search-match current">) se trouve dans la colonne cible
+                const estDansLaBonneColonne = document.querySelector(`${selecteurCible} mark.search-match.current`);
+                
+                if (estDansLaBonneColonne) {
+                break; // Trouvé, on arrête la boucle
+                }
 
-        document.getElementById("definitions").innerHTML = htmlContent;
+                // Simule l'appui sur la flèche du bas
+                // (Remplacez 'document' par votre champ input de recherche si nécessaire)
+                const evenementFlecheBas = new KeyboardEvent('keydown', {
+                key: 'ArrowDown',
+                code: 'ArrowDown',
+                keyCode: 40,
+                which: 40,
+                bubbles: true
+                });
+                document.dispatchEvent(evenementFlecheBas);
 
-      } catch (error) {
+                // Attend 0.1 seconde
+                await attendre(20);
+                tentatives++;
+            }
+            }
 
-        console.error("Erreur :", error);
-
-        document.getElementById("definitions").innerHTML =
-          `<p style="color:red;">Erreur : ${error.message}</p>`;
-      }
-    });
-
-    // =========================
-    // CHARGEMENT CODE.HTML
-    // =========================
-
-    document.addEventListener("DOMContentLoaded", async () => {
-
-      try {
-
-        const response = await fetch("code.html");
-
-        if (!response.ok) {
-          throw new Error("Fichier introuvable ou erreur de chargement.");
-        }
-
-        const htmlContent = await response.text();
-
-        document.getElementById("code").innerHTML = htmlContent;
-
-      } catch (error) {
-
-        console.error("Erreur :", error);
-
-        document.getElementById("code").innerHTML =
-          `<p style="color:red;">Erreur : ${error.message}</p>`;
-      }
-    });
-
-  </script>
-
-  <script src="search.js"></script>
-
-  <script>
-
-    // =========================
-    // VOIR AUSSI
-    // =========================
-
-    function voirAussi(classe) {
-      const elements = document.getElementsByClassName(classe);
-
-      if (elements.length === 0) {
-          return;
-      }
-
-      const afficher = elements[0].style.display === "none";
-
-      for (let i = 0; i < elements.length; i++) {
-          elements[i].style.display = afficher ? "inline" : "none";
-      }
-    }
-
-    // =========================
-    // COLORATION CODE
-    // =========================
-
-    const codeDiv = document.getElementById("code");
-
-    let content = codeDiv.textContent;
-
-    // Échapper HTML
-
-    content = content
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-
-    // Coloration
-
-    content = content.replace(
-
-      /(#.*$)|([.\s])([a-zA-Z_-]+)(?=\()|\(([^()\n]*)\)|\[([^[\]\n]*)\]|\{([^{}\n]*)\}/gm,
-
-      (match, comment, prefix, func, p1, p2, p3) => {
-
-        // commentaires
-
-        if (comment) {
-
-          return `
-            <span style="color: purple;">
-              ${comment}
-            </span>
-          `;
-        }
-
-        return match;
-      }
-    );
-
-    codeDiv.innerHTML = content;
-
-  </script>
+    </script>
 
 </body>
 
