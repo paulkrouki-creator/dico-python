@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>404 - Page introuvable | Guide Python</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #191c32;
+            color: #e4e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            height: 89px;
+            background: #25283d;
+            border-bottom: 1px solid #383b50;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #5599b0, #f1d34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* CONTENU PRINCIPAL */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .error-container {
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            background: #1c2038;
+            border: 1px solid #292d45;
+            border-radius: 16px;
+            padding: 25px 40px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* CODE 404 */
+        .error-code {
+            font-size: clamp(75px, 12vw, 120px);
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #438eb8, #f5d348);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .python-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #f0d34f;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #c1c9dc;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 530px;
+            margin: 0 auto 30px;
+        }
+
+
+        /* BOUTON */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: #438bbd;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #56a0d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #292d45;
+            color: #d5d9e5;
+            border: 1px solid #41465d;
+        }
+
+        .btn-secondary:hover {
+            background: #353a55;
+            transform: translateY(-2px);
+        }
+
+        /* MESSAGE D'INFORMATION */
+        .info {
+            margin-top: 35px;
+            padding: 12px 15px;
+            background: rgba(67, 139, 189, 0.15);
+            border-left: 3px solid #438bbd;
+            border-radius: 5px;
+            color: #aebbd0;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #25283d;
+            border-top: 1px solid #383b50;
+            color: #858da5;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #e8cf4b;
+        }
+
+        .code-block {
+            text-align: left;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header {
+                height: 70px;
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .error-container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Guide Python</div>
+    </header>
+
+    <main>
+        <div class="error-container">
+
+            <div class="error-code">404</div>
+
+            <h1>Oups ! Page introuvable</h1>
+
+            <p class="description">
+                On dirait que cette page a pris un mauvais chemin !
+                La ressource que tu recherches n'existe pas,
+                a été déplacée ou n'est plus disponible.
+            </p>
+
+            <pre><div class="code-block"><span class="prompt" aria-hidden="true"></span><div class="comment"># Tentative de recherche de la page...</div><span class="prompt" aria-hidden="true"></span><span class="keyword">import</span> os
+<span class="prompt" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">class</span> PageNotFoundError(Exception): pass
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">def</span> trouver_page():
+<span class="retur_line" aria-hidden="true"></span>    page = <span class="string">"requested_page"</span>
+<span class="retur_line" aria-hidden="true"></span>    <span class="keyword">if</span> page <span class="keyword">not in</span> os.<span class="function">listdir</span>(<span class="string">"."</span>):
+<span class="retur_line" aria-hidden="true"></span>        <span class="keyword">raise</span> <span class="function">PageNotFoundError</span>(<span class="string">"404"</span>)
+<span class="retur_line" aria-hidden="true"></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">trouver_page</span>()
+<span class="error">PageNotFoundError: 404</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Impossible de trouver cette page...</span>
+</div></pre>
+
+            <div class="buttons">
+                <a href="/index.html" class="btn btn-primary">
+                    🏠 Retour à l'accueil
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+
+</body>
+</html>
