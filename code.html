@@ -374,7 +374,7 @@ Au revoir
 <span class="prompt" aria-hidden="true"></span>
 <span class="prompt" aria-hidden="true"></span><span class="comment"># Affichage</span>
 <span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="f-string">f</span><span class="string">"{nom} version {version}"</span>)
-<span class="result">Python vertion 3.12</span>
+<span class="result">Python version 3.12</span>
 <span class="prompt" aria-hidden="true"></span><span class="function">print</span>(<span class="f-string">f</span><span class="string">"Génial: {est_genial}"</span>)
 <span class="result">Génial: True</span>
 </pre>
@@ -390,7 +390,7 @@ Au revoir
 <span class="result">15</span>
 <span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">-3.5</span>)
 <span class="result">3.5</span>
-<span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">3</span> + <span class="number">4j</span>) <span class="a"><span class="comment"># Pour un nombre complexe, retourne le module</span></span><div class="b"><h3>abs(3 + 4j)</h3><p>Le module du nombre complexe 3+4j est 5.Cela se calcule comme suit :<br>|3+4j|= &radic;(3<sup>2</sup>+4<sup>2</sup>) = &radic;(9+16) = &radic;25 = 5</div>
+<span class="prompt" aria-hidden="true"></span><span class="function">abs</span>(<span class="number">3</span> + <span class="number">4j</span>) <span class="a"><span class="comment"># Pour un nombre complexe, retourne le module</span></span><div class="b"><h3>abs(3 + 4j)</h3><p>Le module du nombre complexe 3+4j est 5. Cela se calcule comme suit :<br>|3+4j|= &radic;(3<sup>2</sup>+4<sup>2</sup>) = &radic;(9+16) = &radic;25 = 5</div>
 <span class="result">5.0</span>
 <span class="prompt" aria-hidden="true"></span>
 </pre>
@@ -430,8 +430,8 @@ Au revoir
 <pre>
 <span class="prompt" aria-hidden="true"></span><span class="function">divmod</span>(<span class="number">17</span>, <span class="number">5</span>)
 <span class="result">(3, 2)</span>
-<span class="prompt" aria-hidden="true"></span>quotien, reste = <span class="function">divmod</span>(<span class="number">17</span>, <span class="number">5</span>)
-<span class="prompt" aria-hidden="true"></span>quotien
+<span class="prompt" aria-hidden="true"></span>quotient, reste = <span class="function">divmod</span>(<span class="number">17</span>, <span class="number">5</span>)
+<span class="prompt" aria-hidden="true"></span>quotient
 <span class="result">3</span>
 <span class="prompt" aria-hidden="true"></span>reste
 <span class="result">2</span>
@@ -2055,7 +2055,7 @@ Please wait a moment while I gather a list of all available modules...
 
 <div class="code-block">
 
-<div class="code-title">ord() : retourne le point de code Unicode d'un caractère</div>
+<div class="code-title">ord() : renvoie le code Unicode du caractère</div>
 
 <pre>
 <span class="prompt" aria-hidden="true"></span><span class="function">ord</span>(<span class="string">"A"</span>)
@@ -2271,7 +2271,295 @@ Please wait a moment while I gather a list of all available modules...
 </div>
 
 
+
 <div class="code-block">
+<div class="code-title">Les opérateurs arithmétiques</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Addition (+)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> + <span class="number">3</span>
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"Bonjour"</span> + <span class="string">" monde"</span>
+<span class="result">'Bonjour monde'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Soustraction (-)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> - <span class="number">4</span>
+<span class="result">1</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> - <span class="number">8</span>
+<span class="result">-3</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Multiplication (*)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">4</span> * <span class="number">3</span>
+<span class="result">12</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"ha"</span> * <span class="number">3</span>
+<span class="result">'hahaha'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Exposant (**)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">2</span> ** <span class="number">3</span>
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> ** <span class="number">2</span>
+<span class="result">25</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Division (/)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">17</span> / <span class="number">5</span>
+<span class="result">3.4</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">10</span> / <span class="number">2</span>
+<span class="result">5.0</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Division entière (//)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">17</span> // <span class="number">5</span>
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">20</span> // <span class="number">3</span>
+<span class="result">6</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Modulo (%)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">17</span> % <span class="number">5</span>
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">20</span> % <span class="number">3</span>
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">Les opérateurs de comparaison</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Égal (==)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> == <span class="number">5</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"abc"</span> == <span class="string">"abc"</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> == <span class="number">3</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Différent de (!=)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> != <span class="number">3</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"chat"</span> != <span class="string">"chien"</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">10</span> != <span class="number">10</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Inférieur (&lt;)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">3</span> &lt; <span class="number">5</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">8</span> &lt; <span class="number">2</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Supérieur (&gt;)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">8</span> &gt; <span class="number">2</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">3</span> &gt; <span class="number">5</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Inférieur ou égal (&lt;=)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> &lt;= <span class="number">5</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">4</span> &lt;= <span class="number">3</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Supérieur ou égal (&gt;=)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> &gt;= <span class="number">5</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">2</span> &gt;= <span class="number">8</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+
+<div class="code-block">
+<div class="code-title">Les opérateurs bit à bit</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># ET logique (&amp;)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">12</span> &amp; <span class="number">10</span> <span class="comment"># 1100 &amp; 1010</span>
+<span class="result">8 <span class="comment"># 1000</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span>)
+<span class="result">'0b1100'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">10</span>)
+<span class="result">'0b1010'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span> &amp; <span class="number">10</span>)
+<span class="result">'0b1000'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># OU logique (|)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">12</span> | <span class="number">10</span> <span class="comment"># 1100 | 1010</span>
+<span class="result">14 <span class="comment"># 1110</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span> | <span class="number">10</span>)
+<span class="result">'0b1110'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># OU exclusif logique (XOR) (^)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">12</span> ^ <span class="number">10</span> <span class="comment"># 1100 ^ 1010</span>
+<span class="result">6 <span class="comment"># 0110</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span> ^ <span class="number">10</span>)
+<span class="result">'0b110'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># NON logique (~)</span>
+<span class="prompt" aria-hidden="true"></span>~<span class="number">5</span> <span class="comment"># Inversion des bits de 0101</span>
+<span class="result">-6</span>
+<span class="prompt" aria-hidden="true"></span>~<span class="number">10</span> <span class="comment"># Inversion des bits de 1010</span>
+<span class="result">-11</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Décalage à gauche (&lt;&lt;)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">3</span> &lt;&lt; <span class="number">2</span> <span class="comment"># 0011 devient 1100</span>
+<span class="result">12</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">3</span>)
+<span class="result">'0b11'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">3</span> &lt;&lt; <span class="number">2</span>)
+<span class="result">'0b1100'</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Décalage à droite (&gt;&gt;)</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">12</span> &gt;&gt; <span class="number">2</span> <span class="comment"># 1100 devient 0011</span>
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span>)
+<span class="result">'0b1100'</span>
+<span class="prompt" aria-hidden="true"></span><span class="function">bin</span>(<span class="number">12</span> &gt;&gt; <span class="number">2</span>)
+<span class="result">'0b11'</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">Les opérateurs d'affectation</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Affectation simple (=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">10</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Addition puis affectation (+=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span>x += <span class="number">5</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">15</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Soustraction puis affectation (-=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">10</span>
+<span class="prompt" aria-hidden="true"></span>x -= <span class="number">3</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">7</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Multiplication puis affectation (*=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">4</span>
+<span class="prompt" aria-hidden="true"></span>x *= <span class="number">3</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">12</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Exposant puis affectation (**=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">2</span>
+<span class="prompt" aria-hidden="true"></span>x **= <span class="number">3</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">8</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Division puis affectation (/=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">20</span>
+<span class="prompt" aria-hidden="true"></span>x /= <span class="number">4</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">5.0</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Division entière puis affectation (//=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">17</span>
+<span class="prompt" aria-hidden="true"></span>x //= <span class="number">5</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">3</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Modulo puis affectation (%=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">17</span>
+<span class="prompt" aria-hidden="true"></span>x %= <span class="number">5</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">2</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># ET logique bit à bit puis affectation (&amp;=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">12</span> <span class="comment"># 1100</span>
+<span class="prompt" aria-hidden="true"></span>x &amp;= <span class="number">10</span> <span class="comment"># 1010</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">8 <span class="comment"># 1000</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># XOR logique bit à bit puis affectation (^=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">12</span> <span class="comment"># 1100</span>
+<span class="prompt" aria-hidden="true"></span>x ^= <span class="number">10</span> <span class="comment"># 1010</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">6 <span class="comment"># 0110</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># OU logique bit à bit puis affectation (|=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">12</span> <span class="comment"># 1100</span>
+<span class="prompt" aria-hidden="true"></span>x |= <span class="number">10</span> <span class="comment"># 1010</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">14 <span class="comment"># 1110</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Décalage à gauche puis affectation (&lt;&lt;=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">3</span> <span class="comment"># 0011</span>
+<span class="prompt" aria-hidden="true"></span>x &lt;&lt;= <span class="number">2</span> <span class="comment"># Décalage de 2 bits vers la gauche</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">12 <span class="comment"># 1100</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Décalage à droite puis affectation (&gt;&gt;=)</span>
+<span class="prompt" aria-hidden="true"></span>x = <span class="number">12</span> <span class="comment"># 1100</span>
+<span class="prompt" aria-hidden="true"></span>x &gt;&gt;= <span class="number">2</span> <span class="comment"># Décalage de 2 bits vers la droite</span>
+<span class="prompt" aria-hidden="true"></span>x
+<span class="result">3 <span class="comment"># 0011</span></span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Affectation avec l'opérateur := dans une expression</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">if</span> (n := <span class="function">len</span>(<span class="string">"Python"</span>)) &gt; <span class="number">5</span>:
+<span class="retur_line" aria-hidden="true"></span>    <span class="function">print</span>(n)
+<span class="result">6</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">Les opérateurs booléens</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># ET booléen (and)</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">True</span> <span class="keyword">and</span> <span class="keyword">True</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">True</span> <span class="keyword">and</span> <span class="keyword">False</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> &gt; <span class="number">2</span> <span class="keyword">and</span> <span class="number">10</span> &gt; <span class="number">3</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># OU booléen (or)</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">True</span> <span class="keyword">or</span> <span class="keyword">False</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">False</span> <span class="keyword">or</span> <span class="keyword">False</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">5</span> &gt; <span class="number">10</span> <span class="keyword">or</span> <span class="number">10</span> &gt; <span class="number">3</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># NON booléen (not)</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">not</span> <span class="keyword">True</span>
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">not</span> <span class="keyword">False</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="keyword">not</span> (<span class="number">5</span> &gt; <span class="number">2</span>)
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+
+<div class="code-block">
+<div class="code-title">Les opérateurs d'identité</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Identique (is)</span>
+<span class="prompt" aria-hidden="true"></span>x = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+<span class="prompt" aria-hidden="true"></span>y = x
+<span class="prompt" aria-hidden="true"></span>x <span class="keyword">is</span> y
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>a = <span class="number">1000</span>
+<span class="prompt" aria-hidden="true"></span>b = <span class="number">1000</span>
+<span class="prompt" aria-hidden="true"></span>a <span class="keyword">is</span> b
+<span class="result">False</span>
+<span class="prompt" aria-hidden="true"></span>a == b
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Non identique (is not)</span>
+<span class="prompt" aria-hidden="true"></span>x = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+<span class="prompt" aria-hidden="true"></span>y = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+<span class="prompt" aria-hidden="true"></span>x <span class="keyword">is not</span> y
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+<div class="code-block">
+<div class="code-title">Les opérateurs d'appartenance</div>
+
+<pre>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># Appartient (in)</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"a"</span> <span class="keyword">in</span> <span class="string">"chat"</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">3</span> <span class="keyword">in</span> [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"nom"</span> <span class="keyword">in</span> {<span class="string">"nom"</span>: <span class="string">"Pierre"</span>, <span class="string">"age"</span>: <span class="number">25</span>}
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="comment"># N'appartient pas (not in)</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"z"</span> <span class="keyword">not in</span> <span class="string">"chat"</span>
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="number">10</span> <span class="keyword">not in</span> [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span><span class="string">"ville"</span> <span class="keyword">not in</span> {<span class="string">"nom"</span>: <span class="string">"Pierre"</span>, <span class="string">"age"</span>: <span class="number">25</span>}
+<span class="result">True</span>
+<span class="prompt" aria-hidden="true"></span>
+</pre>
+</div>
+
+
+
+
+ <div class="code-block">
 <div class="code-title">📁 Les fichiers en python</div>
 
 <pre>
